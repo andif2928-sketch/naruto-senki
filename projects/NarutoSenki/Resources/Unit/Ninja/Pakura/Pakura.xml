@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -9,8 +9,18 @@
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>Pakura_Skill03_01</f>
-			<f>Pakura_Skill03_02</f>
+			<f>Pakura_Hover_0</f>
+			<f>Pakura_Hover_0</f>
+			<f>Pakura_Hover_1</f>
+			<f>Pakura_Hover_2</f>
+			<f>Pakura_Hover_4</f>
+			<f>Pakura_Hover_5</f>
+			<f>Pakura_Hover_6</f>
+			<f>Pakura_Hover_6</f>
+			<f>Pakura_Hover_5</f>
+			<f>Pakura_Hover_4</f>
+			<f>Pakura_Hover_2</f>
+			<f>Pakura_Hover_1</f>
 		</frame>
 	</action>
 	<action name="Walk">

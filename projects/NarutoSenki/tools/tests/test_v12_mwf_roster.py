@@ -128,10 +128,11 @@ class V12MwfRosterTests(unittest.TestCase):
         )
         slots = [a or b for a, b in tokens]
         self.assertEqual(len(slots), 120)
-        self.assertEqual(slots[-2:], ["_None"] * 2)
-        self.assertEqual(len(set(slots[:-2])), 118)
+        self.assertEqual(slots[115:117], ["Code", "Eida"])
+        self.assertNotIn("_None", slots)
+        self.assertEqual(len(set(slots)), 120)
         self.assertEqual(slots[48:56], "Gaara YugitoEdo Yagura RoshiEdo HanJinchuriki Utakata Fuu KillerBee".split())
-        for hero in "MetalLee SumireKakei Deepa Code Eida HimawariTBV UzumakiAshina".split():
+        for hero in "MetalLee SumireKakei Deepa HimawariTBV UzumakiAshina".split():
             self.assertNotIn(hero, slots)
             self.assertFalse((UNIT_ROOT / "Ninja" / hero).exists())
 

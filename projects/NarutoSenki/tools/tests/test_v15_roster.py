@@ -9,6 +9,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 import balance
 import narsen_lint
+from frame_truepos import load_frames, placed
 
 UNIT = TOOLS.parent / "Resources/Unit"
 
@@ -51,6 +52,24 @@ class V15RosterTests(unittest.TestCase):
             self.assertTrue(all(e.text.startswith("Audio/Indra/")
                                 for e in root.findall(".//e[@type='setSound']")))
         self.assertEqual(list(ult.iter("f"))[-1].text, "Indra_Idle_01")
+
+    def test_indra_silhouette_during_susanoo_fade(self):
+        # The graft had Indra filenames but the outgoing caster was baked into the pixels.
+        frames = load_frames("Indra")
+        sequence = [f.text for f in actions("Indra")[12].iter("f")]
+
+        def silhouette(name):
+            sprite, (left, bottom) = placed(frames, name)
+            # Compare the fully opaque body in game coordinates, excluding the arrow.
+            x, y = round(-left), round(sprite.height + bottom)
+            alpha = sprite.getchannel("A").crop((x - 26, y - 85, x + 24, y))
+            return {i for i, value in enumerate(alpha.tobytes()) if value == 255}
+
+        pose = silhouette("Indra_Skill03_018")
+        self.assertGreater(len(pose), 1000)
+        for name in sequence[-6:-3]:
+            with self.subTest(frame=name):
+                self.assertLess(len(pose ^ silhouette(name)), 20)
 
     def test_mangetsu_uses_skill_atlas_for_scroll_opening(self):
         frames = {}

@@ -68,7 +68,7 @@ HEROES = {
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the
     # three Paths are stand-alone one-form heroes (there is no Pain -> Nagato transform any more).
     "Pain": "two_form_base", "PainBreakArmor": "two_form_final", "Nagato": "one_form",
-    "PainChikusudo": "one_form", "NagatoKid": "one_form",
+    "NagatoKid": "one_form",
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
     "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",
     "KashinKoji": "one_form",
@@ -103,14 +103,16 @@ HEROES = {
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (adult Sasuke pack, ougi 2 = fire rain)
     "ShindenSasuke": "one_form",
-    # base Boruto left the roster: Borushiki (base) -> BorutoTBV (final)
-    "Borushiki": "two_form_base", "BorutoTBV": "two_form_final",
+    # three forms: Boruto (base) -> Borushiki (mid) -> BorutoTBV (final)
+    "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoTBV": "three_form_final",
     "KonohamaruAdult": "one_form",
     # V6 Boruto-era packages
     "Kawaki": "one_form", "Mitsuki": "one_form", "KillerBee": "one_form",
     "Tenten": "one_form",
     "Kisame": "one_form",
     "Akatsuchi": "one_form",
+    "MechaNaruto": "one_form",
+    "Code": "one_form", "Eida": "one_form",
     "Kinshiki": "one_form", "ObitoKid": "one_form", "KakashiKid": "one_form",
     "Indra": "one_form", "Kurotsuchi": "one_form", "Mangetsu": "one_form", "Shibi": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
@@ -144,14 +146,7 @@ CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 CLONE_SUMMONS = {
     "Muu": "Ninja/Muu/Muu.xml",
 }
-# Heroes whose createClone() picks the summon by the casting skill slot (_currentActionSlot), see
-# Classes/Core/Shinobi/PainChikusudo.hpp: hero -> {skill: unit XML}. Counted like CLONE_SUMMONS.
-SLOT_CLONE_SUMMONS = {"PainChikusudo": {
-    "skill01": "Kuchiyose/PainBanteng/PainBanteng.xml",
-    "skill02": "Kuchiyose/PainBadak/PainBadak.xml",
-    "skill04": "Kuchiyose/PainKadal/PainKadal.xml",
-    "skill05": "Kuchiyose/PainKepiting/PainKepiting.xml",
-}}
+SLOT_CLONE_SUMMONS: dict[str, dict[str, str]] = {}
 # `setSpawn <Unit>,<s>` (CharacterBase::setSpawnHero) copies the master's nAttack value like setClone:
 # the unit's nAttack hits x master nAttack value x swings during <s> (0 = until killed: the skill's cd).
 SPAWN_FOLDERS = ("Kuchiyose", "Ninja", "Kugutsu", "Guardian")

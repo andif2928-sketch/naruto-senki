@@ -13,18 +13,30 @@ class SelectBatchTests(unittest.TestCase):
     def test_select_grid_and_voices(self):
         subprocess.run(["lua", "-"], cwd=PROJECT, check=True, text=True, input="""
 ns = {}
-nswos = {}
+nswos = {u=function(v) return v * 2 end}
 SelectLayer = {}
 class = function() return {} end
 dofile('lua/class/basic.lua')
 dofile('lua/ui/SelectButton.lua')
 dofile('lua/ui/NswosSelect.lua')
+nswos.sprite = function(key, scale)
+    return {key=key, scale=scale, setPosition=function(self,x,y) self.x,self.y=x,y end}
+end
+local standard = NswosSelect.previewSprite('Naruto', 1, 50, -20)
+assert(standard.scale==1 and standard.x==50 and standard.y==-20)
+local player = NswosSelect.previewSprite('Tayuya', 1, 50, -20)
+local com = NswosSelect.previewSprite('Tayuya', 1, 50, -20, true)
+assert(player.x>50 and player.x+com.x==100)
+assert(NswosSelect.previewSprite('Iruka', 1, 0, 0).scale>1)
+assert(NswosSelect.previewSprite('NarutoKCM', 1, 0, 0).scale<1)
 assert(#ns.CharactersLayout == 120 and #ns.RosterPages == 5)
 local seen = {}
 for i, name in ipairs(ns.CharactersLayout) do
-    assert((name == SelectButton.Char_None) == (i > 118))
-    if i <= 118 then assert(not seen[name]) end
-    seen[name] = true
+    assert(name ~= SelectButton.Char_None)
+    if name ~= SelectButton.Char_None then
+        assert(not seen[name])
+        seen[name] = true
+    end
     local c, r, page = NswosSelect.cardGrid(i, #ns.CharactersLayout)
     assert((page-1)*24 + r*8 + c+1 == i)
 end
@@ -47,15 +59,18 @@ save = {isVoice=function() return true end}
 local played = {}
 audio = {playSound=function(p) table.insert(played,p) end, unloadSound=function() end}
 local layer = {performWithDelay=function(self,f) f() end}
-for hero, voice in pairs({Pain='Pain', Suigetsu='Suigetsu', Raikage3='Ay', Hiruzen='HanJinchuriki', ObitoWar='ObitoUnmask',
-                        Indra='Indra', Shibi='Shibi', Mangetsu='Mangetsu', Kurotsuchi='Kurotsuchi'}) do
+for hero, voice in pairs({Kakashi='Kakashi', Hiruko='Hiruko', Code='Code', Eida='Eida', Pain='Pain', Suigetsu='Suigetsu', Hiruzen='HanJinchuriki', ObitoWar='ObitoUnmask',
+                        Indra='Indra', Shibi='Shibi', Mangetsu='Mangetsu', Boruto='Boruto'}) do
     for i=1,12 do
         local n=#played
         SelectButton.playIntroVoice(layer,hero)
         assert(#played==n+1 and played[n+1]=='Audio/Intro/'..voice..'.ogg', hero)
     end
 end
-for _, hero in ipairs({'Hidan','Chiyo','Kinshiki','ObitoKid','KakashiKid'}) do
+local count = #played
+SelectButton.playIntroVoice(layer, 'Kurotsuchi')
+assert(#played == count)
+for _, hero in ipairs({'Hidan','Chiyo','MechaNaruto','Rasa','Raikage3','Jugo','Kinshiki','ObitoKid','KakashiKid'}) do
     for i=1,4 do
         math.random = function(n) assert(n==4) return i end
         SelectButton.playIntroVoice(layer, hero)

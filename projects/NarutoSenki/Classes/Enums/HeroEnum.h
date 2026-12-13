@@ -47,7 +47,6 @@ namespace HeroEnum
 	mk_const(Orochimaru);
 	// Pain
 	mk_const(Pain);
-	mk_const(PainChikusudo);
 	mk_const(NagatoKid);
 
 	// V8 sprite pack batch
@@ -58,6 +57,9 @@ namespace HeroEnum
 	// V9 sprite pack batch
 	mk_const(Indra);
 	mk_const(Kinshiki);
+	mk_const(Code);
+	mk_const(Eida);
+	mk_const(MechaNaruto);
 	mk_const(ObitoKid);
 	mk_const(KakashiKid);
 	mk_const(Kurotsuchi);
@@ -76,12 +78,6 @@ namespace HeroEnum
 	mk_const(Urashiki);
 	mk_const(BorutoTBV);
 
-	// Pain Chikusudo summons (V7 "Chikusudo")
-	mk_const(PainBanteng);
-	mk_const(PainBadak);
-	mk_const(PainKepiting);
-	mk_const(PainKadal);
-	mk_const(PainDevaPath);
 	mk_const(AnimalPath);
 	mk_const(AsuraPath);
 	mk_const(HumanPath);
@@ -181,6 +177,7 @@ namespace HeroEnum
 	mk_const(MomoshikiImmortal);
 	mk_const(NarutoHokage);
 	mk_const(NarutoBaryon);
+	mk_const(Boruto);
 	mk_const(Borushiki);
 	mk_const(KonohamaruAdult);
 	mk_const(Kawaki);
@@ -213,7 +210,7 @@ namespace HeroEnum
 
 	inline bool isGuardianMaster(const std::string &name)
 	{
-		return name == Chiyo;
+		return name == Chiyo || name == Eida;
 	}
 
 	// v1.27 official batch characters

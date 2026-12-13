@@ -4,135 +4,486 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Kakashi_Skill01_04</key>
+		<key>Kakashi_Chidori_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1518,149},{290,130}}</string>
+			<string>{{399,758},{336,180}}</string>
 			<key>offset</key>
-			<string>{127.5,-44}</string>
+			<string>{-13.5,-89.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{148,65},{290,130}}</string>
+			<string>{{6,134},{336,180}}</string>
 			<key>sourceSize</key>
-			<string>{332,172}</string>
+			<string>{374,269}</string>
 		</dict>
-		<key>Kakashi_Skill01_05</key>
+		<key>Kakashi_Gledeg_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1518,1},{286,146}}</string>
+			<string>{{399,1},{212,473}}</string>
 			<key>offset</key>
-			<string>{127.5,-36}</string>
+			<string>{21.5,-103.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{150,49},{286,146}}</string>
+			<string>{{232,167},{212,473}}</string>
 			<key>sourceSize</key>
-			<string>{332,172}</string>
+			<string>{633,600}</string>
 		</dict>
-		<key>Kakashi_Skill02_09</key>
+		<key>Kakashi_Gledeg_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1053,1},{256,166}}</string>
+			<string>{{906,534},{214,474}}</string>
 			<key>offset</key>
-			<string>{-14.5,-67}</string>
+			<string>{21.5,-104}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{19,93},{256,166}}</string>
+			<string>{{231,167},{214,474}}</string>
 			<key>sourceSize</key>
-			<string>{323,218}</string>
+			<string>{633,600}</string>
 		</dict>
-		<key>Kakashi_Skill03_16</key>
+		<key>Kakashi_Jugo Kamui_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1311,1},{205,205}}</string>
+			<string>{{1272,792},{296,294}}</string>
 			<key>offset</key>
-			<string>{-1,-66.5}</string>
+			<string>{-0.5,-204}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,69},{205,205}}</string>
+			<string>{{98,304},{296,294}}</string>
 			<key>sourceSize</key>
-			<string>{210,210}</string>
+			<string>{492,494}</string>
 		</dict>
-		<key>Kakashi_Skill03_19</key>
+		<key>Kakashi_Mangekyou_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{426,1},{207,207}}</string>
+			<string>{{613,1},{370,257}}</string>
 			<key>offset</key>
-			<string>{-1,-66.5}</string>
+			<string>{137.5,-86}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,68},{207,207}}</string>
+			<string>{{146,107},{370,257}}</string>
 			<key>sourceSize</key>
-			<string>{210,210}</string>
+			<string>{386,299}</string>
 		</dict>
-		<key>Kakashi_Skill03_20</key>
+		<key>Kakashi_Mangekyou_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{635,1},{207,207}}</string>
+			<string>{{1006,1276},{364,254}}</string>
 			<key>offset</key>
-			<string>{-1,-66.5}</string>
+			<string>{134.5,-85.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,68},{207,207}}</string>
+			<string>{{146,108},{364,254}}</string>
 			<key>sourceSize</key>
-			<string>{210,210}</string>
+			<string>{386,299}</string>
 		</dict>
-		<key>Kakashi_Skill03_22</key>
+		<key>Kakashi_Mangekyou_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{212,211}}</string>
+			<string>{{1122,534},{370,256}}</string>
 			<key>offset</key>
-			<string>{-1.5,-66.5}</string>
+			<string>{137.5,-86.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-2,66},{212,211}}</string>
+			<string>{{146,108},{370,256}}</string>
 			<key>sourceSize</key>
-			<string>{210,210}</string>
+			<string>{386,299}</string>
 		</dict>
-		<key>Kakashi_Skill03_23</key>
+		<key>Kakashi_Mangekyou_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{844,1},{207,207}}</string>
+			<string>{{613,260},{365,260}}</string>
 			<key>offset</key>
-			<string>{-1,-66.5}</string>
+			<string>{135,-85.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,68},{207,207}}</string>
+			<string>{{146,105},{365,260}}</string>
 			<key>sourceSize</key>
-			<string>{210,210}</string>
+			<string>{386,299}</string>
 		</dict>
-		<key>Kakashi_Skill03_24</key>
+		<key>Kakashi_Mangekyou_08</key>
 		<dict>
 			<key>frame</key>
-			<string>{{215,1},{209,210}}</string>
+			<string>{{906,1010},{364,264}}</string>
 			<key>offset</key>
-			<string>{-1,-67}</string>
+			<string>{135.5,-85.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,67},{209,210}}</string>
+			<string>{{146,103},{364,264}}</string>
 			<key>sourceSize</key>
-			<string>{210,210}</string>
+			<string>{386,299}</string>
 		</dict>
-		<key>Kakashi_Skill05_10</key>
+		<key>Kakashi_Mangekyou_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1053,169},{205,205}}</string>
+			<string>{{1574,1379},{359,297}}</string>
 			<key>offset</key>
-			<string>{-1.5,-207.5}</string>
+			<string>{157,-85}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{118,351},{205,205}}</string>
+			<string>{{170,86},{359,297}}</string>
 			<key>sourceSize</key>
-			<string>{444,492}</string>
+			<string>{386,299}</string>
+		</dict>
+		<key>Kakashi_Mangekyou_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1574,1678},{359,297}}</string>
+			<key>offset</key>
+			<string>{157,-85}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{170,86},{359,297}}</string>
+			<key>sourceSize</key>
+			<string>{386,299}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{399,522},{390,234}}</string>
+			<key>offset</key>
+			<string>{128.5,-107}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{242,170},{390,234}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1574,1133},{447,244}}</string>
+			<key>offset</key>
+			<string>{157,-104}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{242,162},{447,244}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1574,295},{470,270}}</string>
+			<key>offset</key>
+			<string>{174.5,-112}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{248,157},{470,270}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_12</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1425},{511,332}}</string>
+			<key>offset</key>
+			<string>{186,-112}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{238,126},{511,332}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{397,952},{507,330}}</string>
+			<key>offset</key>
+			<string>{187,-112}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{242,127},{507,330}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_14</key>
+		<dict>
+			<key>frame</key>
+			<string>{{514,1284},{490,330}}</string>
+			<key>offset</key>
+			<string>{195.5,-112}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{258,127},{490,330}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_15</key>
+		<dict>
+			<key>frame</key>
+			<string>{{514,1616},{489,328}}</string>
+			<key>offset</key>
+			<string>{195,-112}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{258,128},{489,328}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_17</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1574,1},{452,292}}</string>
+			<key>offset</key>
+			<string>{193.5,-108}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{276,142},{452,292}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_19</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1759},{443,283}}</string>
+			<key>offset</key>
+			<string>{189,-112.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{276,151},{443,283}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_Menyala Abangku_20</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1574,852},{439,279}}</string>
+			<key>offset</key>
+			<string>{187,-114.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{276,155},{439,279}}</string>
+			<key>sourceSize</key>
+			<string>{616,360}</string>
+		</dict>
+		<key>Kakashi_NAttack_09</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1442,403},{128,109}}</string>
+			<key>offset</key>
+			<string>{26.5,-29}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{52,34},{128,109}}</string>
+			<key>sourceSize</key>
+			<string>{179,119}</string>
+		</dict>
+		<key>Kakashi_NAttack_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1442,290},{129,111}}</string>
+			<key>offset</key>
+			<string>{29,-32}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{54,36},{129,111}}</string>
+			<key>sourceSize</key>
+			<string>{179,119}</string>
+		</dict>
+		<key>Kakashi_Rasengan_11</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1272,1088},{294,186}}</string>
+			<key>offset</key>
+			<string>{48.5,-67}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{78,94},{294,186}}</string>
+			<key>sourceSize</key>
+			<string>{354,240}</string>
+		</dict>
+		<key>Kakashi_Soraisin_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1006,290},{434,242}}</string>
+			<key>offset</key>
+			<string>{60.5,-188}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{124,344},{434,242}}</string>
+			<key>sourceSize</key>
+			<string>{560,554}</string>
+		</dict>
+		<key>Kakashi_Soraisin_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1574,567},{435,283}}</string>
+			<key>offset</key>
+			<string>{61,-167.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{124,303},{435,283}}</string>
+			<key>sourceSize</key>
+			<string>{560,554}</string>
+		</dict>
+		<key>Kakashi_Soraisin_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1006,1},{549,287}}</string>
+			<key>offset</key>
+			<string>{8,-165.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{14,299},{549,287}}</string>
+			<key>sourceSize</key>
+			<string>{560,554}</string>
+		</dict>
+		<key>Kakashi_Soraisin_21</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,1},{396,476}}</string>
+			<key>offset</key>
+			<string>{6.5,-100}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{88,139},{396,476}}</string>
+			<key>sourceSize</key>
+			<string>{560,554}</string>
+		</dict>
+		<key>Kakashi_Soraisin_22</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,479},{396,471}}</string>
+			<key>offset</key>
+			<string>{6.5,-100.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{88,142},{396,471}}</string>
+			<key>sourceSize</key>
+			<string>{560,554}</string>
+		</dict>
+		<key>Kakashi_Soraisin_23</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1,952},{394,471}}</string>
+			<key>offset</key>
+			<string>{6.5,-100.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{90,142},{394,471}}</string>
+			<key>sourceSize</key>
+			<string>{560,554}</string>
+		</dict>
+		<key>Kakashi_Suiton_08</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1122,792},{148,162}}</string>
+			<key>offset</key>
+			<string>{-2,-136}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{264,238},{148,162}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
+		</dict>
+		<key>Kakashi_Suiton_10</key>
+		<dict>
+			<key>frame</key>
+			<string>{{737,758},{152,185}}</string>
+			<key>offset</key>
+			<string>{-2,-125.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{262,216},{152,185}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
+		</dict>
+		<key>Kakashi_Suiton_13</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1372,1276},{181,156}}</string>
+			<key>offset</key>
+			<string>{2.5,-116}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{252,221},{181,156}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
+		</dict>
+		<key>Kakashi_Suiton_15</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1372,1434},{186,149}}</string>
+			<key>offset</key>
+			<string>{4,-118.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{250,227},{186,149}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
+		</dict>
+		<key>Kakashi_Suiton_18</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1400,1898},{162,145}}</string>
+			<key>offset</key>
+			<string>{4,-123.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{262,234},{162,145}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
+		</dict>
+		<key>Kakashi_Suiton_29</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1005,1616},{567,280}}</string>
+			<key>offset</key>
+			<string>{222.5,-109}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{278,152},{567,280}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
+		</dict>
+		<key>Kakashi_Suiton_30</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1005,1898},{393,145}}</string>
+			<key>offset</key>
+			<string>{137.5,-123.5}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{280,234},{393,145}}</string>
+			<key>sourceSize</key>
+			<string>{679,366}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -142,7 +493,7 @@
 		<key>realTextureFileName</key>
 		<string>Kakashi_4.png</string>
 		<key>size</key>
-		<string>{1810,376}</string>
+		<string>{2046,2045}</string>
 		<key>textureFileName</key>
 		<string>Kakashi_4.png</string>
 	</dict>

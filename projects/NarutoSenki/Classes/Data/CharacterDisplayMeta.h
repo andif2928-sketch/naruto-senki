@@ -31,9 +31,6 @@ public:
 			{"Kimimaro2", "Kimimaro"},
 			{"Dummy1", "Dummy"},
 			{"Dummy2", "Dummy"},
-			// summons without own portrait art: Has Slain shows the master
-			// PainChikusudo skill05 cameo: the stock Naraka Path re-imported under its own namespace
-			{"PainChikusudoNaraka", "NarakaPath"},
 		};
 		auto aliasIt = kExtraAliases.find(unitId);
 		if (aliasIt != kExtraAliases.end())
@@ -97,7 +94,6 @@ public:
 			{"Konan", "KONAN"},
 			{"Pain", "PAIN TENDO"},
 			{"Nagato", "NAGATO EDO TENSEI"},
-			{"PainChikusudo", "PAIN CHIKUSUDO"},
 			{"NagatoKid", "NAGATO KID"},
 			// V8 sprite pack batch
 			{"Fugaku", "UCHIHA FUGAKU"},
@@ -152,6 +148,7 @@ public:
 			{"NarutoHokage", "UZUMAKI NARUTO"},
 			{"Hamura", "OTSUTSUKI HAMURA"},
 			{"Momoshiki", "OTSUTSUKI MOMOSHIKI"},
+			{"Boruto", "UZUMAKI BORUTO"},
 			{"Borushiki", "UZUMAKI BORUTO"},
 			{"KonohamaruAdult", "SARUTOBI KONOHAMARU"},
 			{"KillerBee", "KILLER BEE"},
@@ -159,6 +156,9 @@ public:
 			{"Mitsuki", "MITSUKI"},
 			{"Indra", "OTSUTSUKI INDRA"},
 			{"Kinshiki", "OTSUTSUKI KINSHIKI"},
+			{"Code", "CODE"},
+			{"Eida", "EIDA"},
+			{"MechaNaruto", "MECHA NARUTO"},
 			{"ObitoKid", "UCHIHA OBITO (KID)"},
 			{"KakashiKid", "HATAKE KAKASHI (KID)"},
 			{"Kurotsuchi", "KUROTSUCHI"},

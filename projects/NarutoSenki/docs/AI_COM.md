@@ -9,7 +9,7 @@ Satu AI melayani COM dan AUTO: AUTO menandai `currentPlayer->_isAI = true` dan m
 Resources/Unit/Ninja/<Hero>/<Hero>.xml  (skill01..05: setBullet/setMon/setAttackBox/setBuff/...)
         │  python3 tools/ai_profile.py   (generated, jangan edit manual)
         ▼
-Classes/Data/AiProfiles.h               (147 unit; reach + flag per skill 1–5, per form)
+Classes/Data/AiProfiles.h               (150 unit; reach + flag per skill 1–5, per form)
         │
         ▼
 Classes/Core/Shinobi/GenericShinobi.hpp (aiEngageHero → aiTryRanged/Skill/Melee/Ougi/Support/GapCloser)
@@ -45,7 +45,7 @@ Kesulitan: `Classes/Data/AiDifficulty.hpp`, key UserDefault `aiSkillLevel`
 | jarak berhenti | `aiApproachRange()` / `aiMeleeRange()` |
 | urutan prioritas skill | `aiEngageHero()` |
 | aturan ougi | `aiOugiWindow()` / `aiTryOugi()` |
-| perilaku hero khusus | override `aiEngageHero()` di class hero (contoh: `MetalLee.hpp`, `Hashirama.hpp`, `PainChikusudo.hpp`) |
+| perilaku hero khusus | override `aiEngageHero()` di class hero (contoh: `NarutoKuramaLink.hpp`, `Hashirama.hpp`, `Boruto.hpp`) |
 
 Contoh override minimal:
 

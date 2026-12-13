@@ -100,9 +100,10 @@ local INTRO_FOLDER_ALIAS = {
     LeeBruceLee = 'Lee',
 }
 
-local SINGLE_INTRO = {Pain = 'Pain', Suigetsu = 'Suigetsu', Raikage3 = 'Ay', Hiruzen = 'HanJinchuriki'}
--- Original NSWOS intros only. Exclude unrelated flat pack overrides.
-local NSWOS_INTRO = {Hidan = true, Chiyo = true, Kinshiki = true, ObitoKid = true, KakashiKid = true}
+local SINGLE_INTRO = {Kakashi = 'Kakashi', Pain = 'Pain', Suigetsu = 'Suigetsu', Hiruzen = 'HanJinchuriki'}
+-- Prefer numbered intros. The flat file may duplicate the first clip.
+local NSWOS_INTRO = {Hidan = true, Chiyo = true, Kinshiki = true, ObitoKid = true, KakashiKid = true,
+                     MechaNaruto = true, Rasa = true, Raikage3 = true, Jugo = true}
 local INTRO_FILE_ALIAS = {ObitoWar = 'ObitoUnmask'}
 
 local introCache = {}
@@ -111,6 +112,7 @@ local function introVoices(charName)
     local cached = introCache[charName]
     if cached then return cached end
 
+    if charName == 'Kurotsuchi' then return {} end
     local candidates = {}
     local function add(path)
         if tools.fileExists(path) then candidates[#candidates + 1] = path end

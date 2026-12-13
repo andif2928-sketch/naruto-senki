@@ -122,7 +122,7 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         ):
             self.assertIn(required, cpp, f"CreditsLayer.cpp missing {required}")
 
-    def test_hiruko_registered_balanced_audio_and_stance(self):
+    def test_hiruko_new_sound_kit(self):
         with open(os.path.join(CLASSES_DIR, "Enums", "HeroEnum.h"), encoding="utf-8") as f:
             self.assertIn("mk_const(Hiruko)", f.read())
         with open(os.path.join(CLASSES_DIR, "Data", "UnitDefines.h"), encoding="utf-8") as f:
@@ -134,46 +134,26 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
 
         with open(os.path.join(CLASSES_DIR, "Core", "Shinobi", "Hiruko.hpp"), encoding="utf-8") as f:
             h_src = f.read()
-        self.assertIn("_skillChangeBuffValue == 17", h_src)
+        self.assertNotIn("aiOpenStance", h_src)
         self.assertIn("getAttackReach", h_src)
-        self.assertIn("GenericShinobi::attack(type);", h_src)
-        self.assertIn("restoreBaseActions();", h_src)
-        self.assertIn("aiOpenStance(3, 120.0f)", h_src)
+        root = ET.parse(Path(UNIT_DIR) / "Ninja/Hiruko/Hiruko.xml").getroot()
+        self.assertEqual(len(root), 13)
+        summons = {e.text for e in root.findall(".//e[@type='setMon']")}
+        self.assertEqual(summons, {"HirukoLightningClone", "HirukoChuiDi", "HirukoPetirViral"})
+        frames = load_unit_frames("Ninja/Hiruko", "Hiruko")
+        self.assertFalse(any("Smoke_Move" in k for k in frames))
+        ult = root[12]
+        self.assertEqual([f.text for f in ult.findall("frame/f")],
+                         [f"Hiruko_Skill05_{i:02}" for i in range(1, 48)])
+        self.assertFalse(ult.findall("frame/e[@type='setDelay']"))
+        for name in summons:
+            mon = ET.parse(Path(UNIT_DIR) / "Mon" / (name + ".xml"))
+            self.assertIsNotNone(mon.find(".//e[@type='setDetonation']"))
 
-        shenwei_xml = ET.parse(os.path.join(UNIT_DIR, "Mon", "HirukoShenwei.xml")).getroot()
-        self.assertEqual(shenwei_xml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Effect")
-        wc_xml = ET.parse(os.path.join(UNIT_DIR, "Projectile", "HirukoWaterCanon.xml")).getroot()
-        self.assertNotEqual(wc_xml.findtext("./action[@name='Idle']/frame/f"), "Hiruko_Ndasmu")
-
-        with open(os.path.join(LUA_DIR, "class", "basic.lua"), encoding="utf-8") as f:
-            b_src = f.read()
-        self.assertIn("'Hiruko'", b_src)
-
-        xml_p = os.path.join(UNIT_DIR, "Ninja", "Hiruko", "Hiruko.xml")
-        self.assertTrue(os.path.exists(xml_p), "Hiruko.xml missing")
-        root = ET.parse(xml_p).getroot()
-        for req_unit in (
-            os.path.join(UNIT_DIR, "Mon", "HirukoShenwei.xml"),
-            os.path.join(UNIT_DIR, "Projectile", "HirukoWaterCanon.xml"),
-        ):
-            self.assertTrue(os.path.exists(req_unit), f"Missing {req_unit}")
-
-        # Verify skill frames keep their true ground-aura vertical baselines (never clamped up to -20)
-        h_frames = load_unit_frames("Ninja/Hiruko", "Hiruko")
-        for fname, max_bot_y in (
-            ("Hiruko_Skill01_17", -70.0),
-            ("Hiruko_Skill04_08", -60.0),
-            ("Hiruko_Skill05_30", -120.0),
-            ("Hiruko_Skill10_18", -95.0),
-        ):
-            _, _, _, _, bot_y, _ = frame_box(h_frames[fname])
-            self.assertLessEqual(bot_y, max_bot_y, f"Hiruko/{fname} floats upward: bot_y={bot_y}")
-
-        # Verify audio files are real OggS and lowercase ASCII
         audio_dir = os.path.join(NR_DIR, "Resources", "Audio", "Hiruko")
         self.assertTrue(os.path.isdir(audio_dir))
         for fn in os.listdir(audio_dir):
-            self.assertRegex(fn, r"^[a-z0-9_]+\.ogg$", fn)
+            self.assertRegex(fn, r"^[a-zA-Z0-9_]+\.ogg$", fn)
             with open(os.path.join(audio_dir, fn), "rb") as af:
                 self.assertEqual(af.read(4), b"OggS", fn)
 

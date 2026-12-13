@@ -1,8 +1,7 @@
-"""Regression tests for replacing MechaNaruto with TobiramaRoninSamurai as a skin."""
+"""Regression tests for MechaNaruto and the independent Tobirama Ronin skin."""
 
 from __future__ import annotations
 
-import os
 import plistlib
 import re
 import unittest
@@ -14,29 +13,24 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 class RosterTobiramaSwapTests(unittest.TestCase):
-    def test_mecha_naruto_completely_removed(self) -> None:
-        hits: list[str] = []
-        for sub in ("Classes", "lua", "tools"):
-            for p in (REPO / sub).rglob("*"):
-                if not p.is_file() or "__pycache__" in p.parts or p.name == "test_roster_tobirama_swap.py":
-                    continue
-                if "MechaNaruto" in p.name or (p.suffix in {".h", ".hpp", ".cpp", ".lua", ".py", ".json", ".toml", ".xml"} and "MechaNaruto" in p.read_text(errors="ignore")):
-                    hits.append(str(p.relative_to(REPO)))
-        for p in (REPO / "Resources").rglob("*"):
-            if "MechaNaruto" in str(p):
-                hits.append(str(p.relative_to(REPO)))
-        list_xml = (REPO / "Resources" / "Audio" / "list.xml").read_text(errors="ignore")
-        if "MechaNaruto" in list_xml:
-            hits.append("Resources/Audio/list.xml")
-        self.assertEqual(hits, [], f"MechaNaruto references remain: {hits}")
+    def test_mecha_naruto_is_a_standalone_hero(self) -> None:
+        self.assertIn("HeroEnum::MechaNaruto,", (REPO / "Classes/Data/UnitDefines.h").read_text())
+        self.assertNotIn("MechaNaruto", (REPO / "lua/class/HeroSkins.lua").read_text())
+        unit = ET.parse(REPO / "Resources/Unit/Ninja/MechaNaruto/MechaNaruto.xml")
+        self.assertEqual(len(unit.findall("action")), 13)
+        self.assertEqual(len(unit.findall("./action[@name='skill05']//e[@type='setOugis']")), 1)
+        self.assertIsNone(unit.find(".//e[@type='setTransform']"))
 
     def test_alternate_kits_are_skins_only(self) -> None:
         basic_lua = (REPO / "lua" / "class" / "basic.lua").read_text(encoding="utf-8")
         m = re.search(r"ns\.CharactersLayout\s*=\s*\{(.*?)\n\}", basic_lua, re.S)
         self.assertIsNotNone(m)
         slots = re.findall(r"'([^']+)'", m.group(1))
-        self.assertEqual(len(slots), 118)
-        self.assertEqual(len(set(slots)), 118)
+        self.assertEqual(len(slots), 120)
+        self.assertEqual(len(set(slots)), 120)
+        self.assertIn("Boruto", slots)
+        self.assertIn("Genma", slots)
+        self.assertNotIn("PainChikusudo", slots)
         skins = (REPO / "lua/class/HeroSkins.lua").read_text()
         pool = (REPO / "Classes/Data/UnitDefines.h").read_text()
         registry = (REPO / "Classes/Data/CharacterRegistry.h").read_text()

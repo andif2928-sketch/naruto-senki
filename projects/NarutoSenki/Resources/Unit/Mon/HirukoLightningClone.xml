@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HirukoLightningClone</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Hiruko_Skill01_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Hiruko_Skill01_04</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">164</p>
+			<p type="attackRangeX">96</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hiruko_Skill01_04</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Skill01_05</f>
+			<f>Hiruko_Skill01_06</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Skill01_07</f>
+			<f>Hiruko_Skill01_08</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Skill01_09</f>
+			<f>Hiruko_Skill01_10</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Skill01_11</f>
+			<f>Hiruko_Skill01_12</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Skill01_13</f>
+			<f>Hiruko_Skill01_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Hiruko_Skill01_15</f>
+			<f>Hiruko_Skill01_16</f>
+			<f>Hiruko_Skill01_17</f>
+			<f>Hiruko_Skill01_18</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

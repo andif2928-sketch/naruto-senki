@@ -367,6 +367,11 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kugutsu_plist("Parents"));
 	}
+	else if (name == HeroEnum::Eida)
+	{
+		addSprites(mk_kugutsu_plist("EidaDaemon"));
+		KTools::prepareFileOGG(KugutsuEnum::EidaDaemon);
+	}
 	else if (name == HeroEnum::Naruto)
 	{
 		addSprites(mk_kuchiyose_plist("Kurama"));
@@ -378,17 +383,6 @@ void LoadLayer::perloadCharIMG(const string &name)
 	else if (name == HeroEnum::Deidara)
 	{
 		addSprites(mk_kuchiyose_plist("Centipede"));
-	}
-	else if (name == HeroEnum::PainChikusudo)
-	{
-		// Animal Path: skill01/02/04/05 setClone one species each and skill05 setSpawn
-		// PainChikusudoNaraka + PainDevaPath, so every summon sheet must be resident up front (one sheet each).
-		addSprites(mk_kuchiyose_plist("PainBanteng"));
-		addSprites(mk_kuchiyose_plist("PainBadak"));
-		addSprites(mk_kuchiyose_plist("PainKepiting"));
-		addSprites(mk_kuchiyose_plist("PainKadal"));
-		addSprites(mk_kuchiyose_plist("PainDevaPath"));
-		addSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
 	}
 	else if (name == HeroEnum::Kiba)
 	{
@@ -501,18 +495,14 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		removeSprites(mk_kuchiyose_plist("Akamaru"));
 	}
-	else if (name == HeroEnum::PainChikusudo)
-	{
-		removeSprites(mk_kuchiyose_plist("PainBanteng"));
-		removeSprites(mk_kuchiyose_plist("PainBadak"));
-		removeSprites(mk_kuchiyose_plist("PainKepiting"));
-		removeSprites(mk_kuchiyose_plist("PainKadal"));
-		removeSprites(mk_kuchiyose_plist("PainDevaPath"));
-		removeSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
-	}
 	else if (name == HeroEnum::Sasori)
 	{
 		removeSprites(mk_kugutsu_plist("ThirdKazekage"));
+	}
+	else if (name == HeroEnum::Eida)
+	{
+		removeSprites(mk_kugutsu_plist("EidaDaemon"));
+		KTools::prepareFileOGG(KugutsuEnum::EidaDaemon, true);
 	}
 	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
 	{
@@ -564,10 +554,12 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::NarutoHokage, true);
 		KTools::prepareFileOGG(HeroEnum::NarutoBaryon, true);
 	}
-	else if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
+	else if (name == HeroEnum::Boruto || name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
 	{
+		toggleCharSheets(HeroEnum::Boruto, true);
 		toggleCharSheets(HeroEnum::Borushiki, true);
 		toggleCharSheets(HeroEnum::BorutoTBV, true);
+		KTools::prepareFileOGG(HeroEnum::Boruto, true);
 		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
 		KTools::prepareFileOGG(HeroEnum::BorutoTBV, true);
 	}

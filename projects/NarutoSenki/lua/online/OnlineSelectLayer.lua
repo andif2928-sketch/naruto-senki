@@ -289,9 +289,8 @@ function OnlineSelectLayer:previewHero(hero)
     local key = 'hero/half/' .. tostring(hero)
     local sp
     if NswosAssets.ratio[key] then
-        sp = nswos.sprite(key, 0.34)
+        sp = NswosSelect.previewSprite(hero, 0.34, self._leftX, -u(18))
         sp:setAnchorPoint(0.5, 0)
-        sp:setPosition(self._leftX, -u(18))
     elseif NswosAssets.ratio['hero/half/Naruto'] then
         sp = nswos.sprite('hero/half/Naruto', 0.34)
         sp:setAnchorPoint(0.5, 0)
