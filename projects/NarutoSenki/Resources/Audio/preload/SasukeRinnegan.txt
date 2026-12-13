@@ -31,7 +31,9 @@ Audio/SasukeRinnegan/BugPillar2.ogg
 Audio/SasukeRinnegan/Skill4.ogg
 Audio/SasukeRinnegan/batu.ogg
 Audio/SasukeRinnegan/sasuje_0_95.ogg
-Audio/SasukeRinnegan/nnj_5_32.ogg
-Audio/SasukeRinnegan/nnj_1_20.ogg
-Audio/SasukeRinnegan/nnj_5_39.ogg
+Audio/SasukeRinnegan/FinalSusano.ogg
+Audio/SasukeRinnegan/FinalArrow.ogg
+Audio/SasukeRinnegan/FinalDamageArrow.ogg
+Audio/SasukeRinnegan/FinalS5.ogg
+Audio/SasukeRinnegan/FinalBrokenArrow.ogg
 Audio/Intro/SasukeRinnegan.ogg

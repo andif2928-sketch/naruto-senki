@@ -183,8 +183,7 @@ CharacterBase::CharacterBase()
 	_dehealBuffEffect = nullptr;
 
 	_buffStartTime = 0;
-	_debuffStartTime = 0;
-	_debuffDurationMs = 10000.0f;
+	_burnTicksLeft = 0;
 	_burnAttackerId = -1;
 	_heartEffect = nullptr;
 
@@ -869,18 +868,6 @@ void CharacterBase::acceptAttack(Ref *object)
 							}
 							setKnockDirection(attacker->_isFlipped);
 							hardHurt(2000, true, false, false, true);
-
-							if (_dehealBuffEffect)
-							{
-								_dehealBuffValue += 1000;
-							}
-							else
-							{
-								_dehealBuffValue = 1000;
-								setBuffEffect("dhBuff");
-								schedule(schedule_selector(CharacterBase::dehealBuff), 1);
-							}
-							scheduleOnce(schedule_selector(CharacterBase::disableBuff), 5);
 						}
 						else if (hitType == "ct_hit")
 						{
@@ -1037,14 +1024,16 @@ void CharacterBase::acceptAttack(Ref *object)
 					if (onHit(attacker))
 					{
 						setDamage(attacker);
-						if (attacker->getName() == HeroEnum::SasukeRinnegan &&
+						if (hitType == "ob_hit" && !_isInvincible)
+							applyBurn(attacker, 200, 5);
+						else if (attacker->getName() == HeroEnum::SasukeRinnegan &&
 							attacker->_skillChangeBuffValue == 17 &&
 							attacker->_state == State::NATTACK &&
 							(isPlayerOrCom() || isClone()) &&
 							!_isInvincible &&
 							_state != State::DEAD)
 						{
-							applyBurn(attacker, 200, 3.0f);
+							applyBurn(attacker, 200, 3);
 						}
 					}
 				}
@@ -3131,9 +3120,14 @@ void CharacterBase::removeBuffEffect(const string &type)
 		removeActiveBuff("dcBuff");
 		removeActiveBuff("tBuff");
 	}
-	else if (type == "dhBuff" && _dehealBuffEffect)
+	else if (type == "dhBuff")
 	{
-		_dehealBuffEffect->removeFromParent();
+		unschedule(schedule_selector(CharacterBase::dehealBuff));
+		_burnTicksLeft = 0;
+		_dehealBuffValue = 0;
+		_burnAttackerId = -1;
+		if (_dehealBuffEffect)
+			_dehealBuffEffect->removeFromParent();
 		_dehealBuffEffect = nullptr;
 	}
 
@@ -3156,15 +3150,7 @@ void CharacterBase::removeBuffEffect(const string &type)
 			_skillBuffEffect->removeFromParent();
 			_skillBuffEffect = nullptr;
 		}
-		if (_dehealBuffEffect)
-		{
-			_dehealBuffEffect->removeFromParent();
-			_dehealBuffValue = 0;
-			_dehealBuffEffect = nullptr;
-			_debuffStartTime = 0;
-			_debuffDurationMs = 10000.0f;
-			_burnAttackerId = -1;
-		}
+		removeBuffEffect("dhBuff");
 	}
 }
 
@@ -3349,75 +3335,46 @@ void CharacterBase::healBuff(float dt)
 	}
 }
 
-void CharacterBase::applyBurn(CharacterBase *attacker, uint32_t dps, float durationSec)
+void CharacterBase::applyBurn(CharacterBase *attacker, uint32_t dps, unsigned int ticks)
 {
-	if (!attacker || _state == State::DEAD)
+	if (!attacker || _state == State::DEAD || !ticks || !dps)
 		return;
 
-	_slayer = attacker;
-	_burnAttackerId = attacker->getCharId();
-
-	cc_timeval timeVal;
-	CCTime::gettimeofdayCocos2d(&timeVal, 0);
-	_debuffStartTime = timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000;
-	_debuffDurationMs = durationSec * 1000.0f;
-	_dehealBuffValue = dps;
-
-	if (!_dehealBuffEffect)
+	// One game-time timer per target. Repeated hits refresh the duration,
+	// without stacking damage or postponing the next tick.
+	if (!_burnTicksLeft)
 	{
 		setBuffEffect("dhBuff");
-		schedule(schedule_selector(CharacterBase::dehealBuff), 1);
+		schedule(schedule_selector(CharacterBase::dehealBuff), 1.0f);
 	}
+	_burnAttackerId = attacker->getCharId();
+	_dehealBuffValue = dps;
+	_burnTicksLeft = ticks;
 }
 
 void CharacterBase::dehealBuff(float dt)
 {
-	if (_state == State::DEAD)
-	{
-		unschedule(schedule_selector(CharacterBase::dehealBuff));
-		return;
-	}
-
-	cc_timeval timeVal;
-	CCTime::gettimeofdayCocos2d(&timeVal, 0);
-	float curTime = timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000;
-
-	if (!_debuffStartTime)
-		_debuffStartTime = curTime;
-
-	const float limitMs = _debuffDurationMs > 0.0f ? _debuffDurationMs : 10000.0f;
-	if (_debuffStartTime && abs(_debuffStartTime - curTime) > limitMs)
-	{
-		unschedule(schedule_selector(CharacterBase::dehealBuff));
-		setWalkSpeed(_originSpeed);
-		removeBuffEffect("dhBuff");
-		_dehealBuffValue = 0;
-		_debuffStartTime = 0;
-		_debuffDurationMs = 10000.0f;
-		_burnAttackerId = -1;
-		return;
-	}
-
+	CharacterBase *source = nullptr;
 	for (auto hero : getGameLayer()->_CharacterArray)
 	{
-		if (_burnAttackerId != -1)
+		if (hero->getCharId() == _burnAttackerId)
 		{
-			if (hero->getCharId() == _burnAttackerId)
-			{
-				_slayer = hero;
-				break;
-			}
-		}
-		else if (hero->getName() == HeroEnum::Asuma)
-		{
-			_slayer = hero;
+			source = hero;
+			break;
 		}
 	}
 
-	if (getHP() <= _dehealBuffValue)
-		setDamage(_slayer, "c_hit", _dehealBuffValue, false);
-	else
-		setDamage(_slayer, "c_hit", _dehealBuffValue, false);
+	if (!source || !_burnTicksLeft || _state == State::DEAD)
+	{
+		removeBuffEffect("dhBuff");
+		return;
+	}
+
+	// setDamage may kill or transform the target, clearing its buffs.
+	const auto damage = _dehealBuffValue;
+	if (--_burnTicksLeft == 0)
+		removeBuffEffect("dhBuff");
+	setDamage(source, "c_hit", damage, false);
 
 	if (isPlayer())
 	{
@@ -3935,7 +3892,6 @@ void CharacterBase::setMon(const string &monFile)
 		monName == "DeidaraBom" ||
 		monName == "ChuiDi" ||
 		monName == "SakuraBom" ||
-		monName == "SasukeRinneganSakuraBom" ||
 		monName == "Shoryu" ||
 		monName == "Stream" ||
 		monName == "FakeMinato" ||
@@ -4225,7 +4181,6 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "Madara_Mokuton" ||
 			 monName == "YugitoEdoApiBiru" ||
 			 monName == "YugitoEdoMatatabiBom" ||
-			 monName == "SasukeRinneganBom" ||
 			 monName == "Gokakyu" ||
 			 monName == "SatetsuShigure" ||
 			 monName == "SatetsuKaihou" ||

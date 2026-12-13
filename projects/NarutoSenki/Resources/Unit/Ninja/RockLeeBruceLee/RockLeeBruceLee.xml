@@ -127,7 +127,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">165</p>
+			<p type="attackValue">141</p>
 			<p type="attackRangeX">50</p>
 			<p type="attackRangeY">50</p>
 			<p type="cd">10</p>

@@ -81,7 +81,7 @@ def silhouette() -> Image.Image:
     return m.filter(ImageFilter.GaussianBlur(2.4))
 
 
-def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult: float = 1.0) -> Image.Image:
+def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult: float = 1.0, eye_x: float = EYES[0]) -> Image.Image:
     art = art.convert("RGBA")
     if art.getbbox():
         art = art.crop(art.getbbox())
@@ -109,7 +109,7 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
         top_y = anchor_y
     rw, rh = max(1, round(w0 * k)), max(1, round(h0 * k))
     resized = art.resize((rw, rh), Image.Resampling.LANCZOS)
-    px = round(EYES[0] - ex * k)
+    px = round(eye_x - ex * k)
     if px + rw > SIZE[0]:
         px -= min(px + rw - SIZE[0], max(0, round(px + ex * k - 435)))
     layer = Image.new("RGBA", SIZE, (0, 0, 0, 0))
@@ -121,6 +121,7 @@ def render_portrait(art: Image.Image, ex: float, ey: float, s: float, scale_mult
 
 DEFAULT_SCALE_MULT = {"Indra": 0.70, "Shibi": 0.91, "Borushiki": 1.24, "MG": 1.12, "Asuma": 1.22, "ShindenSasuke": 1.24, "KabutoSageMode": 1.22}
 CUTIN_SRC_OVERRIDE = {
+    "KinkakuGinkaku": (225, 194, 2.66, "src/KinkakuGinkaku_CutIn.png"),
     "Itachi": (195.0, 120.0, 2.05, "Itachi_EdoCutIn.png"),
     "MinatoHokage": (481.0, 240.0, 3.1, "MinatoHokage_EdoCutIn.png"),
     "MinatoEdoKcm": (483.0, 300.0, 5.2, "MinatoEdoKcm_CutInSrc2.png"),  # KCM art (user, Dec 2026)
@@ -131,33 +132,34 @@ CUTIN_SRC_OVERRIDE = {
 
 def build(hero: str, scale_mult: float | None = None) -> Path:
     import nswos_heroes as H
-    if hero in H.POSES:
-        _, ex, ey, s = H.POSES[hero]
-        art = Image.open(H.pose_source(hero))
-    elif hero in CUTIN_SRC_OVERRIDE:
-        ex, ey, s, fname = CUTIN_SRC_OVERRIDE[hero]
-        src_path = Path(fname)
-        art = Image.open(src_path if src_path.is_absolute() else USER_HEROES / fname)
-    else:
-        faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
-        ex, ey, s = faces[hero][:3]
-        art = Image.open(USER_HEROES / f"{hero}.png")
-    sm = DEFAULT_SCALE_MULT.get(hero, 1.0) if scale_mult is None else scale_mult
-    if hero in ("KinkakuGinkaku", "Akatsuchi"):
-        art = art.convert("RGBA")
-        art = art.crop(art.getbbox())
-        hd = xbr_upscale_rgba(art, factor=3, cas_strength=0.65)
-        factor = hd.width / art.width
-        art, ex, ey, s = hd, ex * factor, ey * factor, s * factor
-    if hero == "KinkakuGinkaku":
-        # Keep the fan attached to the hand and both brothers inside the wide banner.
-        art.thumbnail(SIZE, Image.Resampling.LANCZOS)
+    if hero == "Kakashi":
+        # The v1.27 pose fills a square. Preserve the hand at the left edge.
+        src = USER_HEROES.parents[1] / "v1.27_beta4_sliced/Sliced_Sprites/Ougis2/Kakashi_CutIn.png"
+        art = xbr_upscale_rgba(Image.open(src), factor=3, cas_strength=0.35)
         layer = Image.new("RGBA", SIZE)
         layer.alpha_composite(art, ((SIZE[0] - art.width) // 2, SIZE[1] - art.height))
     else:
-        layer = render_portrait(art, ex, ey, s, scale_mult=sm)
-    if hero == "KinkakuGinkaku":
-        layer = layer.filter(ImageFilter.UnsharpMask(radius=1.5, percent=120, threshold=4))
+        if hero in H.POSES:
+            _, ex, ey, s = H.POSES[hero]
+            art = Image.open(H.pose_source(hero))
+        elif hero in CUTIN_SRC_OVERRIDE:
+            ex, ey, s, fname = CUTIN_SRC_OVERRIDE[hero]
+            src_path = Path(fname)
+            art = Image.open(src_path if src_path.is_absolute() else USER_HEROES / fname)
+        else:
+            faces = json.loads((TOOLS_DIR / "user_hero_faces.json").read_text(encoding="utf-8"))
+            ex, ey, s = faces[hero][:3]
+            art = Image.open(USER_HEROES / f"{hero}.png")
+        sm = DEFAULT_SCALE_MULT.get(hero, 1.0) if scale_mult is None else scale_mult
+        if hero == "Akatsuchi":
+            art = art.convert("RGBA")
+            art = art.crop(art.getbbox())
+            hd = xbr_upscale_rgba(art, factor=3, cas_strength=0.65)
+            factor = hd.width / art.width
+            art, ex, ey, s = hd, ex * factor, ey * factor, s * factor
+        # Kinkaku faces left with the mass of his hair to the right.
+        eye_x = 444.0 if hero == "KinkakuGinkaku" else EYES[0]
+        layer = render_portrait(art, ex, ey, s, scale_mult=sm, eye_x=eye_x)
     dst = OUT / f"{hero}_CutIn.png"
     layer.save(dst, optimize=True)
     return dst

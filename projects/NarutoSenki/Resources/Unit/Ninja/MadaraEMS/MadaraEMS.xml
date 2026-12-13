@@ -4,15 +4,21 @@
 		<data>
 			<p type="attackType">MadaraEMS</p>
 			<p type="attackValue">6500</p>
-			<p type="attackRangeX">55</p>
-			<p type="attackRangeY">70</p>
+			<p type="attackRangeX">24</p>
+			<p type="attackRangeY">84</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
 			<f>MadaraEMS_Idle_01</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Idle_02</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Idle_03</f>
-			<f>MadaraEMS_Idle_02</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Idle_04</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Idle_05</f>
+			<e type="setDelay">-3</e>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -30,12 +36,13 @@
 			<e type="setMove">32</e>
 			<f>MadaraEMS_Hurt_01</f>
 			<f>MadaraEMS_Hurt_02</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<e type="setSound">Audio/MadaraEMS/o2_damage.ogg</e>
 		</frame>
 	</action>
 	<action name="AirHurt">
 		<frame>
 			<f>MadaraEMS_AirHurt_01</f>
+			<f>MadaraEMS_AirHurt_02</f>
 		</frame>
 	</action>
 	<action name="KnockDown">
@@ -45,6 +52,7 @@
 			<f>MadaraEMS_KnockDown_02</f>
 			<e type="setDelay">60</e>
 			<f>MadaraEMS_KnockDown_03</f>
+			<f>MadaraEMS_KnockDown_04</f>
 		</frame>
 	</action>
 	<action name="Float">
@@ -65,334 +73,699 @@
 		<data>
 			<p type="attackType">nAttack</p>
 			<p type="attackValue">80</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">16</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">36</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
+			<f>MadaraEMS_NAttack_00</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_NAttack_01</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_NAttack_02</f>
-			<e type="setMove">8</e>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_NAttack_03</f>
-			<e type="setAttackBox">n_hit</e>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/MadaraEMS/NAttack.ogg</e>
 			<f>MadaraEMS_NAttack_04</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/MadaraEMS/o2_damage.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_NAttack_05</f>
-			<e type="setDelay">10</e>
-			<f>MadaraEMS_NAttack_10</f>
-			<e type="setMove">8</e>
-			<f>MadaraEMS_NAttack_11</f>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
-			<e type="setAttackBox">n_hit</e>
-			<f>MadaraEMS_NAttack_12</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_NAttack_06</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_NAttack_07</f>
-			<e type="setAttackBox">l_hit</e>
-			<e type="setSound">Audio/MadaraEMS/combo.ogg</e>
-			<e type="setMove">16</e>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_NAttack_08</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_NAttack_09</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_10</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_11</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/MadaraEMS/NAttack3.ogg</e>
+			<f>MadaraEMS_NAttack_12</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/MadaraEMS/break_sound2.ogg</e>
+			<f>MadaraEMS_NAttack_13</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_NAttack_14</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_15</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_16</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_17</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_NAttack_18</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_19</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_20</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_21</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_NAttack_22</f>
+			<e type="setDelay">-3</e>
 		</frame>
 	</action>
 	<action name="skill01">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">184</p>
-			<p type="attackRangeX">20</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackType">acAttack</p>
+			<p type="attackValue">100</p>
+			<p type="attackRangeX">286</p>
+			<p type="attackRangeY">65</p>
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<f>MadaraEMS_NAttack_01</f>
-			<f>MadaraEMS_NAttack_02</f>
-			<e type="setMove">16</e>
+			<f>MadaraEMS_Skill01_00</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/special1.ogg</e>
 			<f>MadaraEMS_Skill01_01</f>
-			<e type="setAttackBox">s_hit</e>
-			<e type="setSound">Audio/MadaraEMS/skill1.ogg</e>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_02</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_03</f>
-			<f>MadaraEMS_NAttack_05</f>
-			<e type="setDelay">3</e>
-			<f>MadaraEMS_NAttack_10</f>
-			<e type="setMove">8</e>
-			<f>MadaraEMS_NAttack_11</f>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_04</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<e type="setSound">Audio/MadaraEMS/skill1_1.ogg</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_06</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_07</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_08</f>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_09</f>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill01_10</f>
-			<f>MadaraEMS_NAttack_06</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_11</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_12</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/goukakyu.ogg</e>
+			<f>MadaraEMS_Skill01_13</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_14</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_15</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_16</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_17</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_18</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_19</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_20</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_21</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_22</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_23</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_24</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_25</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_26</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_27</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_28</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_29</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_30</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_31</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/goukakyu.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_32</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_33</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_34</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_35</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_36</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_37</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_38</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_39</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_40</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_41</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_42</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_43</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill01_44</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_45</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_46</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill01_47</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_48</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_49</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_50</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_51</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_52</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_53</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_54</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_55</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_56</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill01_57</f>
+			<e type="setDelay">-5</e>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">138</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackType">abAttack</p>
+			<p type="attackValue">129</p>
+			<p type="attackRangeX">132</p>
+			<p type="attackRangeY">55</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>
-			<f>MadaraEMS_Skill04_01</f>
-			<e type="setSkillEffect">smk</e>
+			<f>MadaraEMS_Skill02_00</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/Skill03_1.ogg</e>
 			<f>MadaraEMS_Skill02_01</f>
-			<e type="setDelay">30</e>
-			<e type="setSound">Audio/MadaraEMS/skill2.ogg</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_02</f>
+			<e type="setMove">26</e>
 			<f>MadaraEMS_Skill02_03</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">26</e>
 			<f>MadaraEMS_Skill02_04</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setMove">26</e>
 			<f>MadaraEMS_Skill02_05</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setSound">Audio/Effect/goukakyu.ogg</e>
+			<e type="setMove">26</e>
 			<f>MadaraEMS_Skill02_06</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/damage_k.ogg</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>MadaraEMS_Skill02_07</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">o_hit</e>
 			<f>MadaraEMS_Skill02_08</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill02_09</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>MadaraEMS_Skill02_10</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>MadaraEMS_Skill02_11</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>MadaraEMS_Skill02_12</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_13</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_14</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_15</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_16</f>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_17</f>
+			<e type="setDelay">-5</e>
 			<f>MadaraEMS_Skill02_18</f>
-			<e type="setSkillEffect">smk</e>
-			<f>MadaraEMS_Skill04_07</f>
+			<f>MadaraEMS_Skill07_00</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/Uchihangaii.ogg</e>
+			<f>MadaraEMS_Skill07_01</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_02</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_03</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_04</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_05</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/bom.ogg</e>
+			<f>MadaraEMS_Skill07_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraEMS_Skill07_08</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraEMS_Skill07_10</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_11</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>MadaraEMS_Skill07_12</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_13</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_14</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_15</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_16</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_17</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_18</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill07_19</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_20</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill07_21</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill07_22</f>
+			<e type="setDelay">-5</e>
 		</frame>
 	</action>
 	<action name="skill03">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">600</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackValue">86</p>
+			<p type="attackRangeX">170</p>
+			<p type="attackRangeY">68</p>
 			<p type="cd">25</p>
 		</data>
 		<frame>
-			<f>MadaraEMS_Skill03_01</f>
-			<e type="setSound">Audio/MadaraEMS/skill3.ogg</e>
-			<f>MadaraEMS_Skill03_02</f>
-			<e type="setDelay">10</e>
 			<e type="setCommand">setInvincible</e>
+			<f>MadaraEMS_Skill06_00</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/a2.ogg</e>
+			<f>MadaraEMS_Skill06_01</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_02</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_03</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_04</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_05</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill06_06</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill06_07</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/SLS1_2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill06_08</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill06_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill06_10</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill06_11</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_12</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill06_13</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill06_14</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill06_15</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_16</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill06_17</f>
+			<e type="setDelay">-5</e>
+			<f>MadaraEMS_Skill06_18</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_00</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/Skill02_2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_01</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_02</f>
+			<e type="setDelay">-5</e>
+			<e type="setSound">Audio/MadaraEMS/SLS1_2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setCommand">reInvincible</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_04</f>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
+			<e type="setDelay">-5</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_05</f>
+			<e type="setDelay">-5</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_06</f>
-			<e type="setDelay">5</e>
-			<e type="setCommand">setInvincible</e>
-			<e type="setFlipped">10</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setCommand">reInvincible</e>
-			<f>MadaraEMS_Skill03_10</f>
-			<e type="setSound">Audio/MadaraEMS/skill3_1.ogg</e>
-			<f>MadaraEMS_Skill03_11</f>
-			<f>MadaraEMS_Skill03_12</f>
-			<e type="setDelay">5</e>
-			<e type="setCommand">setInvincible</e>
-			<e type="setFlipped">10</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setCommand">reInvincible</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_07</f>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
+			<e type="setDelay">-5</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_08</f>
+			<e type="setDelay">-5</e>
 			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_09</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_10</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_11</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill03_12</f>
-			<e type="setDelay">10</e>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_13</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill03_14</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill03_15</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill03_16</f>
+			<e type="setDelay">-5</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill03_17</f>
+			<e type="setDelay">-5</e>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">360</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">367</p>
+			<p type="attackRangeX">296</p>
+			<p type="attackRangeY">86</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>MadaraEMS_NAttack_06</f>
-			<f>MadaraEMS_NAttack_07</f>
-			<e type="setMon">MadaraEMSSansyoBlue</e>
-			<e type="setSound">Audio/Effect/kong.ogg</e>
-			<e type="setMove">16</e>
-			<f>MadaraEMS_NAttack_08</f>
-			<e type="setMon">MadaraEMSSansyoBlue</e>
-			<f>MadaraEMS_NAttack_09</f>
-			<f>MadaraEMS_NAttack_09</f>
-			<f>MadaraEMS_NAttack_09</f>
+			<e type="setSound">Audio/MadaraEMS/Tengaisinsei.ogg</e>
+			<f>MadaraEMS_Skill08_09</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_08</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_07</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_06</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_05</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_04</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_03</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_02</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_01</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_00</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill04_00</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Skill04_01</f>
-			<f>MadaraEMS_Skill04_01</f>
-			<f>MadaraEMS_Skill04_01</f>
-			<e type="setSound">Audio/MadaraEMS/skill4.ogg</e>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Skill04_02</f>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Skill04_03</f>
-			<e type="setSound">Audio/Effect/goukakyu.ogg</e>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Skill04_04</f>
-			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-3</e>
 			<f>MadaraEMS_Skill04_05</f>
-			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
 			<f>MadaraEMS_Skill04_06</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/MadaraEMS/bom.ogg</e>
 			<f>MadaraEMS_Skill04_07</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_08</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_09</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_10</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_11</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_12</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_13</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_14</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_15</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_16</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_17</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_18</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_19</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill04_20</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_21</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill04_22</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_23</f>
+			<e type="setDelay">-3</e>
+			<f>MadaraEMS_Skill04_24</f>
+			<e type="setDelay">-3</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">629</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">352</p>
+			<p type="attackRangeX">282</p>
+			<p type="attackRangeY">110</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
 			<e type="setCommand">setInvincible</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<f>MadaraEMS_Skill03_04</f>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_06</f>
-			<e type="setDelay">5</e>
-			<e type="setFlipped">10</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<f>MadaraEMS_Skill03_04</f>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_06</f>
-			<e type="setDelay">5</e>
-			<e type="setFlipped">10</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<f>MadaraEMS_Skill03_04</f>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_06</f>
-			<e type="setDelay">5</e>
-			<e type="setFlipped">10</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<e type="setMove">250</e>
-			<f>MadaraEMS_Skill03_03</f>
-			<f>MadaraEMS_Skill03_04</f>
-			<e type="setSound">Audio/MadaraEMS/slash.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>MadaraEMS_Skill03_06</f>
-			<e type="setDelay">5</e>
-			<e type="setFlipped">10</e>
-			<f>MadaraEMS_Skill04_01</f>
-			<e type="setDelay">10</e>
-			<f>MadaraEMS_Skill05_01</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_02</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_03</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_04</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_05</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_06</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_07</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_08</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo</f>
+			<f>MadaraEMS_Skill08_09</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_08</f>
+			<e type="setDelay">-4</e>
 			<e type="setOugis">10</e>
-			<e type="setDelay">10</e>
-			<f>MadaraEMS_MadaraSusanoo</f>
-			<e type="setDelay">20</e>
-			<f>MadaraEMS_MadaraSusanoo_Attack_01</f>
-			<e type="setDelay">5</e>
-			<f>MadaraEMS_MadaraSusanoo_Attack_02</f>
-			<e type="setDelay">5</e>
-			<f>MadaraEMS_MadaraSusanoo_Attack_03</f>
-			<e type="setSound">Audio/MadaraEMS/slash1.ogg</e>
+			<f>MadaraEMS_Skill08_07</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_06</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_05</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_04</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_03</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_02</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_01</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_00</f>
+			<e type="setDelay">-4</e>
+			<e type="setMon">MadaraEMSArmor</e>
+			<f>MadaraEMS_Skill08_01</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill08_02</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill08_03</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill08_04</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill08_05</f>
+			<e type="setDelay">-4</e>
+			<e type="setSound">Audio/MadaraEMS/SLS1_2.ogg</e>
+			<f>MadaraEMS_Skill08_06</f>
+			<e type="setDelay">-4</e>
 			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill08_07</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill08_08</f>
+			<e type="setDelay">-4</e>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">5</e>
-			<f>MadaraEMS_MadaraSusanoo_Attack_04</f>
+			<f>MadaraEMS_Skill08_09</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_01</f>
+			<e type="setDelay">-4</e>
 			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Idle_02</f>
+			<e type="setDelay">-4</e>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">5</e>
-			<f>MadaraEMS_MadaraSusanoo_Attack_05</f>
+			<f>MadaraEMS_Idle_03</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_04</f>
+			<e type="setDelay">-4</e>
 			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Idle_05</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_01</f>
+			<e type="setDelay">-4</e>
 			<e type="setAttackBox">ac_hit</e>
-			<e type="setDelay">5</e>
-			<f>MadaraEMS_MadaraSusanoo_Attack_06</f>
-			<e type="setSound">Audio/MadaraEMS/skill5.ogg</e>
-			<e type="setDelay">10</e>
-			<f>MadaraEMS_MadaraSusanoo</f>
-			<e type="setDelay">30</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_01</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_02</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_03</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_MadaraSusanoo_Intro_04</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_05</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_06</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_07</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill05_08</f>
-			<e type="setDelay">-5</e>
-			<f>MadaraEMS_Skill04_01</f>
+			<f>MadaraEMS_Idle_02</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_03</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Idle_04</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_05</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_00</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_01</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_02</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_03</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_04</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_05</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_06</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_07</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/MadaraEMS/SLS1_2.ogg</e>
+			<f>MadaraEMS_Skill07_08</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_09</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_10</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_11</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_12</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill07_13</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_14</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>MadaraEMS_Skill07_15</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_16</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_17</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_18</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_19</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_20</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Skill07_21</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Skill07_22</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Idle_01</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_02</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Idle_03</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_04</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>MadaraEMS_Idle_05</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_01</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_02</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_03</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_04</f>
+			<e type="setDelay">-4</e>
+			<f>MadaraEMS_Idle_05</f>
+			<e type="setDelay">-4</e>
 			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>

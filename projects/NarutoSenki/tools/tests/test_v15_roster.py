@@ -37,15 +37,23 @@ class V15RosterTests(unittest.TestCase):
                 self.assertEqual(len(root[12].findall(".//e[@type='setOugis']")), 1)
 
     def test_indra_arrow_timing_and_ownership(self):
-        def sequence(a):
-            return [(e.tag, e.get("type"), e.text if e.get("type") == "setAttackBox" else None)
-                    for e in a.find("frame")]
+        # Freeze Indra's original timings independently of Sasuke's replacement S5.
+        def events(action):
+            tick = 0
+            for node in action.find("frame"):
+                if node.tag == "f":
+                    tick += 1
+                elif node.get("type") in ("setAttackBox", "setOugis", "setMon"):
+                    yield tick, node.text
+
         ult = actions("Indra")[12]
-        self.assertEqual(sequence(ult), sequence(actions("SasukeRinnegan")[12]))
-        self.assertEqual(ult.findtext(".//e[@type='setMon']"), "IndraArrowImpact")
+        self.assertEqual(list(events(ult)), [
+            (1, "o_hit"), (10, "10"), (12, "f_hit"),
+            *((tick, "c_hit") for tick in (13, 14, 15, 16, 17, 19, 21)),
+            (23, "IndraArrowImpact")])
         impact = ET.parse(UNIT / "Mon/IndraArrowImpact.xml").getroot()
-        self.assertEqual(sequence(impact[7]), sequence(ET.parse(
-            UNIT / "Mon/SasukeRinneganSakuraBom.xml").getroot()[7]))
+        self.assertEqual(list(events(impact[7])), list(enumerate(
+            ("s_hit", "a_hit", "s_hit", "s_hit", "s_hit"), 1)))
         for root in (ult, impact):
             self.assertTrue(all(f.text.startswith("Indra_") and "Sasuke" not in f.text
                                 for f in root.iter("f")))
