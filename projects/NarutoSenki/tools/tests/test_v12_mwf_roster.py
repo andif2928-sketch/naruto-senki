@@ -31,76 +31,8 @@ def _exact_case_exists(root: Path, rel_path: str) -> bool:
 
 
 class V12MwfRosterTests(unittest.TestCase):
-    def test_eida_daemon_templates_and_predicates(self) -> None:
-        hero_enum = (CLASSES_ROOT / "Enums" / "HeroEnum.h").read_text(encoding="utf-8")
-        kugutsu_enum = (CLASSES_ROOT / "Enums" / "KugutsuEnum.h").read_text(encoding="utf-8")
-        chiyo_hpp = (CLASSES_ROOT / "Core" / "Shinobi" / "Chiyo.hpp").read_text(encoding="utf-8")
-        parents_hpp = (CLASSES_ROOT / "Core" / "Kuchiyose" / "Parents.hpp").read_text(encoding="utf-8")
-        eida_hpp = CLASSES_ROOT / "Core" / "Shinobi" / "Eida.hpp"
-        daemon_hpp = CLASSES_ROOT / "Core" / "Kuchiyose" / "EidaDaemon.hpp"
-        char_base = (CLASSES_ROOT / "CharacterBase.cpp").read_text(encoding="utf-8")
-
-        for sym in ("mk_const(Eida);", "mk_const(Mamushi);", "mk_const(Namida);", "isGuardianMaster("):
-            self.assertIn(sym, hero_enum)
-        for sym in ("mk_const(EidaDaemon);", "isGuardianCompanion("):
-            self.assertIn(sym, kugutsu_enum)
-
-        self.assertIn("class GuardianMaster", chiyo_hpp)
-        self.assertIn("class GuardianPuppet", parents_hpp)
-        self.assertTrue(eida_hpp.is_file(), "Eida.hpp missing")
-        self.assertTrue(daemon_hpp.is_file(), "EidaDaemon.hpp missing")
-        self.assertIn("GuardianMaster", eida_hpp.read_text(encoding="utf-8"))
-        self.assertIn("GuardianPuppet", daemon_hpp.read_text(encoding="utf-8"))
-
-        # Ensure CharacterBase.cpp routes guardian logic via predicates rather than Chiyo/Parents alone.
-        self.assertGreaterEqual(char_base.count("HeroEnum::isGuardianMaster("), 9)
-        self.assertGreaterEqual(char_base.count("KugutsuEnum::isGuardianCompanion("), 6)
-        self.assertNotIn("getName() == HeroEnum::Chiyo", char_base)
-        self.assertNotIn("getName() != HeroEnum::Chiyo", char_base)
-        self.assertNotIn("getName() == KugutsuEnum::Parents", char_base)
-        self.assertNotIn("getName() != KugutsuEnum::Parents", char_base)
-
-    def test_eida_daemon_companion_and_hooks(self) -> None:
-        self.test_eida_daemon_templates_and_predicates()
-        load_layer = (CLASSES_ROOT / "LoadLayer.cpp").read_text(encoding="utf-8")
-        provider = (CLASSES_ROOT / "Core" / "Provider.hpp").read_text(encoding="utf-8")
-        has_slain = (CLASSES_ROOT / "UI" / "HasSlainTemplate.cpp").read_text(encoding="utf-8")
-
-        self.assertIn('mk_kugutsu_plist("EidaDaemon")', load_layer)
-        self.assertIn('is("Eida")', provider)
-        self.assertIn('is("EidaDaemon")', provider)
-        self.assertIn('{"EidaDaemon", "Eida"}', has_slain)
-
-        for rel in (
-            UNIT_ROOT / "Ninja" / "Eida" / "Eida.xml",
-            UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.xml",
-            UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.plist",
-            UNIT_ROOT / "Mon" / "EidaSanbao.xml",
-            UNIT_ROOT / "Projectile" / "EidaDmnFx.xml",
-        ):
-            self.assertTrue(rel.is_file(), f"Missing Eida asset: {rel}")
-
-        daemon_plist = (UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.plist").read_text(encoding="utf-8")
-        dmnfx_xml = (UNIT_ROOT / "Projectile" / "EidaDmnFx.xml").read_text(encoding="utf-8")
-        dmn_frames = re.findall(r"<f>([^<]+)</f>", dmnfx_xml)
-        self.assertTrue(dmn_frames, "EidaDmnFx.xml has no frames")
-        for frame in dmn_frames:
-            self.assertIn(frame, daemon_plist, f"{frame} missing from EidaDaemon.plist")
-
     def test_v12_mwf_all_audio_ascii_ogg_and_cased(self) -> None:
         xml_paths = [
-            UNIT_ROOT / "Ninja" / "Eida" / "Eida.xml",
-            UNIT_ROOT / "Kugutsu" / "EidaDaemon" / "EidaDaemon.xml",
-            UNIT_ROOT / "Mon" / "EidaSanbao.xml",
-            UNIT_ROOT / "Projectile" / "EidaDmnFx.xml",
-            UNIT_ROOT / "Ninja" / "Mamushi" / "Mamushi.xml",
-            UNIT_ROOT / "Mon" / "MamushiAkar.xml",
-            UNIT_ROOT / "Mon" / "MamushiCakarX.xml",
-            UNIT_ROOT / "Projectile" / "MamushiBlt01.xml",
-            UNIT_ROOT / "Projectile" / "MamushiBlt02.xml",
-            UNIT_ROOT / "Ninja" / "Namida" / "Namida.xml",
-            UNIT_ROOT / "Projectile" / "NamidaKunai.xml",
-            UNIT_ROOT / "Projectile" / "NamidaSRK.xml",
             UNIT_ROOT / "Ninja" / "Raikage3" / "Raikage3.xml",
             UNIT_ROOT / "Ninja" / "Toneri" / "Toneri.xml",
         ]
@@ -123,21 +55,15 @@ class V12MwfRosterTests(unittest.TestCase):
                 )
 
         for rel in (
-            AUDIO_ROOT / "Intro" / "Eida.ogg",
-            AUDIO_ROOT / "Intro" / "Mamushi.ogg",
-            AUDIO_ROOT / "Intro" / "Namida.ogg",
             AUDIO_ROOT / "Intro" / "Raikage3.ogg",
             AUDIO_ROOT / "Intro" / "Toneri.ogg",
-            AUDIO_ROOT / "Ougis" / "Eida_ougis.ogg",
-            AUDIO_ROOT / "Ougis" / "Mamushi_ougis.ogg",
-            AUDIO_ROOT / "Ougis" / "Namida_ougis.ogg",
             AUDIO_ROOT / "Ougis" / "Raikage3_ougis.ogg",
             AUDIO_ROOT / "Ougis" / "Toneri_ougis.ogg",
         ):
             self.assertTrue(rel.is_file(), f"Missing Intro/Ougis audio: {rel}")
             self.assertEqual(rel.read_bytes()[:4], b"OggS", f"{rel} is not valid Ogg Vorbis (header={rel.read_bytes()[:4]!r})")
 
-        for unit in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
+        for unit in ("Raikage3", "Toneri"):
             udir = AUDIO_ROOT / unit
             self.assertTrue(udir.is_dir(), f"Missing Audio dir: {udir}")
             for af in sorted(udir.iterdir()):
@@ -149,26 +75,16 @@ class V12MwfRosterTests(unittest.TestCase):
 
         audio_list = ET.parse(AUDIO_ROOT / "list.xml").getroot()
         srcs = {node.attrib.get("src") for node in audio_list.findall(".//path")}
-        for unit in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
+        for unit in ("Raikage3", "Toneri"):
             self.assertIn(unit, srcs, f"{unit} missing from Audio/list.xml")
         for node in audio_list.findall(".//path"):
             src = node.attrib.get("src")
-            if src in ("Eida", "EidaDaemon", "Mamushi", "Namida", "Raikage3", "Toneri"):
+            if src in ("Raikage3", "Toneri"):
                 rel_p = (node.text or "").strip().replace("\\", "/")
                 self.assertTrue(rel_p.endswith(".ogg"), f"list.xml non-ogg entry under {src}: {rel_p}")
                 self.assertTrue(_exact_case_exists(AUDIO_ROOT, rel_p.removeprefix("Audio/")), f"Dead list.xml entry {rel_p}")
 
     def test_v12_mwf_no_orphan_actions_or_subunits(self) -> None:
-        namida = ET.parse(UNIT_ROOT / "Ninja" / "Namida" / "Namida.xml").getroot()
-        namida_actions = [a.attrib.get("name") for a in namida.findall("./action")]
-        for forbidden in ("skill09", "skill10", "skill11", "skill12"):
-            self.assertNotIn(forbidden, namida_actions)
-        self.assertEqual(namida.findall(".//e[@type='setMonAttack']"), [])
-
-        mamushi = ET.parse(UNIT_ROOT / "Ninja" / "Mamushi" / "Mamushi.xml").getroot()
-        mamushi_actions = [a.attrib.get("name") for a in mamushi.findall("./action")]
-        self.assertNotIn("skill10", mamushi_actions)
-
         self.assertFalse((UNIT_ROOT / "Projectile" / "Danzo.xml").exists())
         raikage = ET.parse(UNIT_ROOT / "Ninja" / "Raikage3" / "Raikage3.xml").getroot()
         bullets = {ev.text.strip() for ev in raikage.findall(".//e[@type='setBullet']") if ev.text}
@@ -176,7 +92,7 @@ class V12MwfRosterTests(unittest.TestCase):
         self.assertEqual([a.attrib.get("name") for a in raikage.findall("./action") if a.attrib.get("name") == "KnockDownDown"], [])
 
     def test_v12_mwf_drawn_reach_caps(self) -> None:
-        for hero in ("Eida", "Mamushi", "Namida", "Raikage3", "Toneri"):
+        for hero in ("Raikage3", "Toneri"):
             hpp = CLASSES_ROOT / "Core" / "Shinobi" / f"{hero}.hpp"
             self.assertTrue(hpp.is_file(), f"Missing header: {hpp}")
             text = hpp.read_text(encoding="utf-8")
@@ -211,53 +127,25 @@ class V12MwfRosterTests(unittest.TestCase):
             basic_lua.split("ns.CharactersLayout = {")[1].split("}")[0],
         )
         slots = [a or b for a, b in tokens]
-        self.assertEqual(len(slots), 144, f"Expected 144 slots across 6 pages, got {len(slots)}")
-
-        page5 = slots[96:120]
-        page6 = slots[120:144]
-        self.assertEqual(page5[17], "PainRoninSamurai")
-        self.assertEqual(page5[18], "TobiramaRoninSamurai")
-        self.assertEqual(page5[19], "TobiExtermination")
-        self.assertEqual(page5[20], "Namida")
-        self.assertEqual(page6[0], "Borushiki")
-        self.assertEqual(page6[15], "Mamushi")
-        self.assertEqual(page6[16], "KashinKoji")
-        self.assertEqual(page6[23], "Eida")
+        self.assertEqual(len(slots), 120)
+        self.assertEqual(slots[-2:], ["_None"] * 2)
+        self.assertEqual(len(set(slots[:-2])), 118)
+        self.assertEqual(slots[48:56], "Gaara YugitoEdo Yagura RoshiEdo HanJinchuriki Utakata Fuu KillerBee".split())
+        for hero in "MetalLee SumireKakei Deepa Code Eida HimawariTBV UzumakiAshina".split():
+            self.assertNotIn(hero, slots)
+            self.assertFalse((UNIT_ROOT / "Ninja" / hero).exists())
 
         diamonds = json.loads((TOOLS_ROOT / "select_diamond_faces.json").read_text(encoding="utf-8"))
         self.assertEqual(diamonds["Suigetsu"][3], "branding")
 
-    def test_nswos_assets_tables_include_v12_and_companion(self) -> None:
-        nswos_lua = (LUA_ROOT / "ui" / "NswosAssets.lua").read_text(encoding="utf-8")
-        nswos_h = (CLASSES_ROOT / "UI" / "NswosAssets.h").read_text(encoding="utf-8")
-        for hero in ("Eida", "Mamushi", "Namida"):
-            for kind in ("sel", "half", "head", "slain"):
-                key = f"hero/{kind}/{hero}"
-                self.assertIn(key, nswos_lua, f"{key} missing from NswosAssets.lua")
-                self.assertIn(key, nswos_h, f"{key} missing from NswosAssets.h")
-        for kind in ("head", "slain"):
-            key = f"hero/{kind}/EidaDaemon"
-            self.assertIn(key, nswos_lua, f"{key} missing from NswosAssets.lua")
-            self.assertIn(key, nswos_h, f"{key} missing from NswosAssets.h")
-
-    def test_v12_mwf_no_phantom_projectile_damage_and_eida_ougi_cd(self) -> None:
-        for proj in ("ToneriBullet2T", "ToneriWos3", "MamushiBlt01", "MamushiBlt02", "EidaDmnFx"):
+    def test_v12_mwf_no_phantom_projectile_damage(self) -> None:
+        for proj in ("ToneriBullet2T", "ToneriWos3"):
             root = ET.parse(UNIT_ROOT / "Projectile" / f"{proj}.xml").getroot()
             na = root.find("./action[@name='nAttack']")
             boxes = na.findall(".//e[@type='setAttackBox']")
             av = int((na.find("./data/p[@type='attackValue']").text or "0").strip())
             if not boxes:
                 self.assertEqual(av, 0, f"{proj}.xml has attackValue={av} with 0 setAttackBox")
-
-        eida_xml = ET.parse(UNIT_ROOT / "Ninja" / "Eida" / "Eida.xml").getroot()
-        for slot in ("skill04", "skill05"):
-            cd = int((eida_xml.find(f"./action[@name='{slot}']/data/p[@type='cd']").text or "0").strip())
-            self.assertEqual(cd, 1, f"Eida {slot} Ougi cd should be 1 (got {cd})")
-
-        daemon_hpp = (CLASSES_ROOT / "Core" / "Kuchiyose" / "EidaDaemon.hpp").read_text(encoding="utf-8")
-        self.assertIn("getAttackReach(bool front) override", daemon_hpp)
-        self.assertIn("getDrawnAttackReach(front)", daemon_hpp)
-        self.assertIn("riderAttackValue", daemon_hpp)
 
 
 if __name__ == "__main__":

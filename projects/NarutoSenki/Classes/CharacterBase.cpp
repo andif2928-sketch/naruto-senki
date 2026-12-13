@@ -8,7 +8,6 @@
 #include "MyUtils/CCShake.h"
 #include "Systems/CommandSystem.hpp"
 #include "Utils/Debug/UnitDebug.hpp"
-#include "Utils/FormSheets.hpp"
 #include "Utils/Diagnostics.hpp"
 #include "Data/CharacterRegistry.h"
 #include "UI/VoiceSetting.hpp"
@@ -660,7 +659,8 @@ void CharacterBase::acceptAttack(Ref *object)
 		{
 			bool isHitX = false;
 
-			float distanceX = (attacker->getPosition() - getPosition()).x;
+			const Vec2 attackPosition = attacker->getAttackBoxPosition();
+			float distanceX = attackPosition.x - getPositionX();
 
 			// the attacker faces +x unless flipped; distanceX < 0 puts this unit on its +x side
 			const bool inFront = attacker->_isFlipped ? distanceX > 0 : distanceX < 0;
@@ -689,12 +689,8 @@ void CharacterBase::acceptAttack(Ref *object)
 
 			if (isHitX)
 			{
-				float attackerPosY;
+				const float attackerPosY = attackPosition.y;
 				float currentPosY;
-				if (attacker->_state == State::JUMP)
-					attackerPosY = attacker->_originY;
-				else
-					attackerPosY = attacker->getPositionY();
 
 				if (_state == State::FLOAT || _state == State::JUMP || _state == State::AIRHURT)
 					currentPosY = _originY;
@@ -1066,24 +1062,6 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 	Vector<FiniteTimeAction *> list;
 	Animation *tempAnimation;
 
-	// An action that transforms starts loading the form's textures on the loader thread right
-	// away, so setTransform at its end finds them ready (Utils/FormSheets.hpp).
-	{
-		Ref *scanObject;
-		CCARRAY_FOREACH(ationArray, scanObject)
-		{
-			auto scanDic = (CCDictionary *)scanObject;
-			if (scanDic->objectForKey("setTransform"))
-			{
-				if (auto target = CharacterRegistry::getTransformTarget(getName()))
-				{
-					const string form(target);
-					list.pushBack(CallFunc::create([form]() { formsheets::prefetch(form); }));
-				}
-				break;
-			}
-		}
-	}
 	FiniteTimeAction *tempAction;
 	FiniteTimeAction *seq;
 	Ref *tObject;
@@ -1833,8 +1811,7 @@ void CharacterBase::setItem(ABType type)
 
 	if (getName() == HeroEnum::Kankuro ||
 		HeroEnum::isGuardianMaster(getName()) ||
-		getName() == HeroEnum::Kiba ||
-		getName() == HeroEnum::OugaYatsume)
+		getName() == HeroEnum::Kiba)
 	{
 		if (hasMonsterArrayAny())
 		{
@@ -2962,10 +2939,10 @@ void CharacterBase::setBuff(int buffValue)
 				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
 			}
 		}
-		else if (getName() == HeroEnum::Kiba || getName() == HeroEnum::OugaYatsume)
+		else if (getName() == HeroEnum::Kiba)
 		{
-			// rider + summoned beast (Kiba/Akamaru, OugaYatsume/OugaYatsumeDog): buff 17 is the
-			// dismount, which lasts until the beast dies (setActionResume), only 18 is timed
+			// rider + summoned beast (Kiba/Akamaru): buff 17 is the dismount, which lasts until
+			// the beast dies (setActionResume), only 18 is timed
 			if (_skillChangeBuffValue == 18)
 			{
 				scheduleOnce(schedule_selector(CharacterBase::resumeAction), buffStayTime);
@@ -3941,6 +3918,12 @@ void CharacterBase::setMon(const string &monFile)
 	monster->setFlipX(_isFlipped);
 	monster->_isFlipped = _isFlipped;
 
+	// Legacy screen effects also run commands and spawn attacks (Pain's rain).
+	// Hide only the background sprite, leaving gameplay and sound intact.
+	if ((monFile == "PainTuji2" || monFile == "Fog" || monFile == "HizashiHasan") &&
+		!isOwnedByLocalPlayer())
+		monster->setVisible(false);
+
 	if (monster->hasCustomSpawn())
 	{
 		monster->onSpawn(this);
@@ -4279,13 +4262,8 @@ void CharacterBase::setMon(const string &monFile)
 			 monName == "UtaBubble" ||
 			 monName == "UtaTuji" ||
 			 // 2.01 batch entities
-			 monName == "FakeMizuki" ||
-			 monName == "LightningFX" ||
-			 monName == "Lightning" ||
 			 monName == "IronMaiden" ||
 			 monName == "ChainEffect" ||
-			 monName == "KunaiTrap" ||
-			 monName == "Owl1" ||
 			 // v1.27 official batch entities
 			 monName == "Taigyoku" ||
 			 monName == "Baku" ||
@@ -4528,7 +4506,7 @@ void CharacterBase::setMonAttack(int skillNum)
 	{
 		if (mo->getName() != "Traps")
 		{
-			if (getName() == HeroEnum::Kiba || getName() == HeroEnum::OugaYatsume)
+			if (getName() == HeroEnum::Kiba)
 			{
 				mo->attack(SKILL1);
 			}
@@ -4650,11 +4628,8 @@ void CharacterBase::setTransform()
 	if (isPlayer())
 	{
 		getGameLayer()->setHPLose(getHpPercent());
-		if (getGameLayer()->getHudLayer())
-		{
-			getGameLayer()->getHudLayer()->updateSkillButtons();
-		}
-		else
+		// Hero::setID already refreshed the HUD when the name changed.
+		if (!getGameLayer()->getHudLayer())
 		{
 			getGameLayer()->setCKRLose(false);
 			getGameLayer()->setCKRLose(true);

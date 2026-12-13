@@ -6,8 +6,6 @@ namespace SummonEnum
 	// Kiba
 	mk_const(Akamaru);
 
-	// OugaYatsume
-	mk_const(OugaYatsumeDog);
 
 	// Deidara
 	mk_const(Centipede);
@@ -27,6 +25,4 @@ namespace SummonEnum
 	mk_const(PainDevaPath);
 	mk_const(PainChikusudoNaraka);
 
-	// SumireKakei
-	mk_const(SumireKakeiNue);
 } // namespace SummonEnum

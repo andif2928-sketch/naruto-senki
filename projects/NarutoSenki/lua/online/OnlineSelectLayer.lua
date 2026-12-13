@@ -130,13 +130,9 @@ function OnlineSelectLayer:ctor()
     end
 
     self._cardButtons = {}
-    for i = 1, self.pageNum * perPage do
+    for i = 1, #ns.CharactersLayout do
         local charName = ns.CharactersLayout[i] or SelectButton.Char_None
-        local idx = i - 1
-        local col = idx % NswosSelect.COLS
-        local row = toint((idx % perPage) / NswosSelect.COLS)
-        local page = toint(idx / perPage) + 1
-
+        local col, row, page = NswosSelect.cardGrid(i, #ns.CharactersLayout)
         local btn = NswosSelect.createButton(charName)
         btn._charName = charName
         btn._page = page
@@ -233,6 +229,7 @@ function OnlineSelectLayer:onEnterTransitionFinish()
 end
 
 function OnlineSelectLayer:onExit()
+    SelectButton.clearIntroVoice()
     self:unscheduleUpdate()
 end
 
@@ -331,6 +328,7 @@ function OnlineSelectLayer:onCardTapped(btn)
     local heroId = self:effectiveHero(charName)
     self:previewHero(heroId)
     nswos.playUiSfx('click')
+    SelectButton.playIntroVoice(self, heroId)
 
     if btn._clickTime >= 2 then
         btn._clickTime = 0

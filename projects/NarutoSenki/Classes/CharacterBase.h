@@ -570,6 +570,10 @@ public:
 	using Sprite::setPosition;
 	void setPosition(const Vec2 &pos) override;
 	bool hasTempAttackValue1() { return getTempAttackValue1() > 0; }
+	virtual Vec2 getAttackBoxPosition()
+	{
+		return Vec2(getPositionX(), _state == State::JUMP ? _originY : getPositionY());
+	}
 	virtual float getAttackExtentHalfWidth() { return getContentSize().width / 2; }
 	// x reach of the current attack box on the front (facing) or back side of the unit
 	virtual float getAttackReach(bool front) { return _attackRangeX + getAttackExtentHalfWidth(); }

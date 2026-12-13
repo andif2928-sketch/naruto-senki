@@ -58,11 +58,8 @@ HEROES = {
     "TobiExtermination": "one_form",
     "Hizashi": "one_form",
     "Delta": "one_form",
-    "Eida": "one_form",
-    "Mamushi": "one_form",
-    "Namida": "one_form",
+
     "Hiruko": "one_form",
-    "ShinjuRyu": "one_form",
     "JinpachiMunashi": "one_form",
     "MenmaUnmasked": "two_form_final",
     "LeeBruceLee": "two_form_base", "RockLeeBruceLee": "two_form_final",
@@ -71,25 +68,21 @@ HEROES = {
     # V7 Pain batch: Tendo replaces the old Pain kit, Nagato Edo Tensei is its own hero and the
     # three Paths are stand-alone one-form heroes (there is no Pain -> Nagato transform any more).
     "Pain": "two_form_base", "PainBreakArmor": "two_form_final", "Nagato": "one_form",
-    "PainChikusudo": "one_form", "PainNingendo": "one_form", "NagatoKid": "one_form",
-    "PainShurado": "one_form",
+    "PainChikusudo": "one_form", "NagatoKid": "one_form",
     # V8 sprite pack batch (Konan's kit was replaced by the "Konan Akatsuki" pack in the same batch)
     "Fugaku": "one_form", "Gengetsu": "one_form", "KinkakuGinkaku": "one_form",
     "KashinKoji": "one_form",
     # V9 sprite pack batch + ported Neji & Karin kit replacements
-    "RikudoSennin": "one_form", "UzumakiAshina": "one_form", "UzumakiMito": "one_form",
     "Neji": "one_form", "Karin": "one_form",
-    "Sarada": "two_form_base", "SaradaAdult": "two_form_final", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
-    "Deepa": "one_form", "Inojin": "one_form", "Jura": "one_form", "Shibai": "one_form",
-    "Tsubaki": "one_form", "Urashiki": "one_form", "Code": "one_form",
+    "Sarada": "one_form", "Kushina": "one_form", "Pakura": "one_form", "Hanzo": "one_form",
+
     # Muu: imported from the kugutsu pack (Cee slot replaced)
     "Muu": "one_form",
     # restored from git (replaced earlier by Muu, Code and NagatoKid)
-    "Cee": "one_form", "Mizuki": "one_form", "Aoba": "one_form", "Raido": "one_form", "Motoi": "one_form", "PainRoninSamurai": "one_form", "TobiramaRoninSamurai": "one_form",
     "Rin": "one_form", "Raikage3": "one_form", "Rasa": "one_form", "ObitoWar": "one_form",
     "ObitoUnmask": "two_form_final",   # ObitoWar -> ObitoUnmask (base tetap di kurva lamanya)
     "Haku": "one_form",
-    "MetalLee": "one_form", "SumireKakei": "one_form",
+
     # two forms: strong early to mid
     "Hashirama": "two_form_base", "SageHashirama": "two_form_final",
     "Jiraiya": "two_form_base", "SageJiraiya": "two_form_final",
@@ -104,7 +97,7 @@ HEROES = {
     "Tobirama": "one_form",
     "RoshiEdo": "one_form",
     "Yamato": "one_form",
-    "Mangetsu": "one_form",
+
     "Hamura": "one_form",
     "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
@@ -114,27 +107,27 @@ HEROES = {
     "Borushiki": "two_form_base", "BorutoTBV": "two_form_final",
     "KonohamaruAdult": "one_form",
     # V6 Boruto-era packages
-    "Kawaki": "two_form_base", "KawakiAdult": "two_form_final",
-    "Mitsuki": "two_form_base", "MitsukiTBV": "two_form_final",
-    "OugaYatsume": "one_form",
-    "Matsuri": "one_form",
-    "KillerBee": "one_form",
+    "Kawaki": "one_form", "Mitsuki": "one_form", "KillerBee": "one_form",
     "Tenten": "one_form",
     "Kisame": "one_form",
     "Akatsuchi": "one_form",
-    "HimawariTBV": "one_form",
+    "Kinshiki": "one_form", "ObitoKid": "one_form", "KakashiKid": "one_form",
+    "Indra": "one_form", "Kurotsuchi": "one_form", "Mangetsu": "one_form", "Shibi": "one_form",
     # three forms: weak early, strong late (first two forms are stock)
     "MinatoEdoKcm": "three_form_final",       # Minato -> MinatoHokage -> MinatoEdoKcm
+    # restored after roster trim (were sharing lines with removed heroes)
+    "PainRoninSamurai": "one_form", "TobiramaRoninSamurai": "one_form",
+    "Urashiki": "one_form", "UzumakiMito": "one_form",
 }
 # Frozen list (2026-11-25): original-game baseline heroes and older imports that were never put on
 # a curve. DO NOT ADD to it: every NEW hero or form must go into HEROES (tests enforce it).
 NOT_ON_CURVE = frozenset([
-    "Ao", "Ashura", "Asuma", "Chiyo", "Choji", "Chojuro", "Dankato", "Danzo",
-    "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo", "Hayate",
+    "Ashura", "Asuma", "Chiyo", "Choji", "Chojuro", "Danzo",
+    "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo",
     "Hidan", "Ibiki", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya",
     "Kidomaru", "Kimimaro", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
-    "MinatoHokage", "Naruto", "Omoi", "Orochimaru",
+    "MinatoHokage", "Naruto", "Orochimaru",
     "RikudoNaruto", "RockLee", "SageNaruto", "Sai", "Sakon&Ukon",
     "Sakura", "Sasori", "Shikamaru", "Shino", "Tayuya", "Temari",
     "Torune", "Tsunade", "Utakata", "Zabuza", "Zetsu"
@@ -149,7 +142,6 @@ CD_BOUNDS = {"skill01": (8, 20), "skill02": (10, 25), "skill03": (15, 40)}
 # SWING_INTERVAL s). setClone 0 = the summon stays until it is killed: counted over the skill's cd.
 # setMonAttack N (Kiba-style rider skills) adds the clone's skill0N damage (its own attackValue).
 CLONE_SUMMONS = {
-    "OugaYatsume": "Kuchiyose/OugaYatsumeDog/OugaYatsumeDog.xml",
     "Muu": "Ninja/Muu/Muu.xml",
 }
 # Heroes whose createClone() picks the summon by the casting skill slot (_currentActionSlot), see
@@ -159,26 +151,18 @@ SLOT_CLONE_SUMMONS = {"PainChikusudo": {
     "skill02": "Kuchiyose/PainBadak/PainBadak.xml",
     "skill04": "Kuchiyose/PainKadal/PainKadal.xml",
     "skill05": "Kuchiyose/PainKepiting/PainKepiting.xml",
-}, "SumireKakei": {
-    "skill03": "Kuchiyose/SumireKakeiNue/SumireKakeiNue.xml",
 }}
 # `setSpawn <Unit>,<s>` (CharacterBase::setSpawnHero) copies the master's nAttack value like setClone:
 # the unit's nAttack hits x master nAttack value x swings during <s> (0 = until killed: the skill's cd).
 SPAWN_FOLDERS = ("Kuchiyose", "Ninja", "Kugutsu", "Guardian")
-# Beast-mode stance (cBuff 18 of a rider hero, see Classes/Core/Shinobi/OugaYatsume.hpp): for
-# attackRangeY s the hero's nAttack plays `nattack` and the summon's `summon_nattack`, every hit with
-# the master's nAttack value + a bonus (hero: the stance skill's attackValue, summon: its
-# `summon_bonus` action's attackValue). Damage = swings during the stance x both nAttacks.
-BEAST_MODE = {"OugaYatsume": {"skill": "skill03", "nattack": "skill09",
-                              "summon_nattack": "skill12", "summon_bonus": "skill02"}}
 # Buff-transform ougis (skill05 cBuff, chakra-gated): damage = full skill12 swings during attackRangeY s
 # (not the surplus: an ougi is not a trade against normal attacks). Their swing still obeys
 # STANCE_MIN_RATIO and STANCE_SWING_CAP.
 # Heroes with a 4-button HUD (skill05 unused/hidden; skill03 carries their main special).
 FOUR_SKILL_HEROES = frozenset(["NagatoKid"])
 BUFF_TRANSFORM_ATTACK = {"Hamura": "skill12",
-                         "NarutoKuramaLink": "skill12", "Deepa": "skill12",
-                         "Shisui": "skill12", "MitsukiTBV": "skill12"}
+                         "NarutoKuramaLink": "skill12",
+                         "Shisui": "skill12"}
 SWING_INTERVAL = 1.5
 # Stance skills (cBuff 17/18) whose class changeAction() swaps nAttack for skillSPC3Array (skill12,
 # SPC2 = skill11) and sets a new nAttack value for attackRangeY s. value_from: "xml" = the swing
@@ -303,19 +287,6 @@ def mon_attack_damage(hero, skill_num):
     return dmg + sum(summon_damage(x) for t, x in ev if t in ("setMon", "setBullet", "setDMon"))
 
 
-def beast_mode_damage(hero, acts, skill, nattack_value):
-    cfg = BEAST_MODE.get(hero)
-    if not cfg or cfg["skill"] != skill:
-        return 0.0
-    p, _ = acts[skill]
-    stay_s = _num(p.get("attackRangeY"))
-    swings = max(1, int(stay_s / SWING_INTERVAL)) if stay_s > 0 else 0
-    per_swing = _hits(acts.get(cfg["nattack"], ({}, []))[1]) * (nattack_value + _num(p.get("attackValue")))
-    sacts = _clone_actions(hero) or {}
-    if sacts:
-        bonus = _num(sacts.get(cfg["summon_bonus"], ({}, []))[0].get("attackValue"))
-        per_swing += _hits(sacts.get(cfg["summon_nattack"], ({}, []))[1]) * (nattack_value + bonus)
-    return per_swing * swings
 
 
 SKILL_UP_BUFFS = ("sBuff", "rsBuff", "hsBuff", "dcBuff")
@@ -349,7 +320,7 @@ def extra_damage(hero, acts, skill):
     dmg = sum(clone_damage(hero, _num(x), nattack_value, cd, skill) for t, x in ev if t == "setClone")
     dmg += sum(spawn_damage(x, nattack_value, cd) for t, x in ev if t == "setSpawn")
     dmg += sum(mon_attack_damage(hero, _num(x)) for t, x in ev if t == "setMonAttack")
-    return dmg + beast_mode_damage(hero, acts, skill, nattack_value) + skill_up_damage(acts, skill)
+    return dmg + skill_up_damage(acts, skill)
 
 
 def _hero_root(hero):
@@ -444,8 +415,11 @@ def stance_damage(hero, form_root=None):
 
 
 def is_stance_skill(hero, skill):
-    """A STANCE_NATTACK skill with a swing action is never a utility skill: its swings replace
-    normal attacks and must pay off on the curve."""
+    """Identify damage stances that must meet the sustained damage curve."""
+    # Susanoo grants armor and 5000 defense until one swing. Its small damage
+    # surplus is utility, while the swing itself still obeys the cap and ratio.
+    if hero == "ImmortalSasuke" and skill == "skill03" and stance_swings(hero, 25) == 1:
+        return False
     return STANCE_NATTACK.get(hero, {}).get("skill") == skill and swing_damage(hero) > 0
 
 

@@ -7,7 +7,8 @@
 			<p type="attackRangeX">51</p>
 			<p type="attackRangeY">11</p>
 			<p type="cd">224</p>
-			<p type="behaviour">Shoryu</p>
+			<p type="behaviour">ScreenBackdrop</p>
+			<p type="backdropInset">92,92,2,2</p>
 		</data>
 		<frame>
 			<f>Fugaku_Fuga_Inf_00</f>

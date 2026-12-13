@@ -50,7 +50,6 @@ FACE_OVERRIDES: dict[str, tuple[float, float, float]] = {
     "Suigetsu": (55, 47, 0.81), "Jugo": (63, 88, 1.05), "Shisui": (95, 72, 1.27),
     "Zabuza": (88, 99, 1.0), "Jirobo": (110, 71, 1.33), "Kidomaru": (150, 57, 1.17),
     "Sakon&Ukon": (94, 59, 1.23), "Genma": (88, 65, 1.0), "Ibiki": (74, 62, 1.05),
-    "Dankato": (85, 58, 1.2), "Cee": (92, 68, 1.05), "Ao": (73, 76, 1.28),
     "Kushimaru": (150, 82, 1.0), "Menma": (110, 62, 1.2),
     "MinatoHokage": (70, 82, 0.95), "Zetsu": (133, 152, 0.95),
     "Yamato": (106.0, 58.0, 1.38),
@@ -227,6 +226,23 @@ USER_HEROES = WORKSPACE / "raw_assets" / "branding" / "heroes"
 USER_FACE_REFS = WORKSPACE / "raw_assets" / "branding" / "face_refs"
 
 
+# Alternate poses from the workspace's extracted transparent portrait sheets.
+# Eye coordinates are relative to the trimmed alpha bounds, not the 1520x720 canvas.
+POSES = {
+    "Danzo": ("Danzo_ninja4.png", 157., 123., 2.8),
+    "KonohamaruAdult": ("Konohamaru2_ninja4.png", 321., 191., 2.45),
+    "Isshiki": ("Isshiki_ninja4.png", 375., 170., 2.3),
+}
+
+
+def pose_source(hero: str) -> Path:
+    directory = WORKSPACE / "raw_assets/ninja_pixel_4_exclusive_extracted/Standalone_PNG"
+    paths = list(directory.rglob(POSES[hero][0]))
+    if len(paths) != 1:
+        raise FileNotFoundError(f"Expected a unique portrait for {hero} in {directory}")
+    return paths[0]
+
+
 def nswos_art(hero: str, kind: str) -> Path | None:
     name = HERO_MAP.get(hero)
     if name:
@@ -299,10 +315,17 @@ def user_hero_face(hero: str) -> tuple[Image.Image, tuple[float, float, float, f
 
 def _clip_head_protrusions(hero: str, img: Image.Image) -> Image.Image:
     """Trim weapon tips above the head for tight HUD/slain portraits while leaving full-body art intact."""
-    if hero != "Suigetsu":
+    if hero not in ("Suigetsu", "Kurotsuchi", "Borushiki"):
         return img
     arr = np.asarray(img.convert("RGBA")).copy()
-    arr[:138, :166, 3] = 0
+    if hero == "Kurotsuchi":
+        # The raised fist would appear detached beside the face in the HUD crop.
+        arr[:555, :245, 3] = 0
+    elif hero == "Borushiki":
+        # Raised Karma hand sits left of the face and would clip into HUD/slain edge.
+        arr[:220, :120, 3] = 0
+    else:
+        arr[:138, :166, 3] = 0
     return Image.fromarray(arr, "RGBA")
 
 
@@ -465,23 +488,19 @@ DIAMOND_TUNE = {
 # Per-hero (zoom multiplier, dx, dy) on top of the official slain framing, for art whose
 # calibrated face size/position differs from the ImmortalSasuke/Madara badges.
 SLAIN_TUNE = {
-    "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (0.72, 0, 2),
-    "SaradaAdult": (0.78, 0, 2), "Hizashi": (0.80, -4, 4),
-    "Eida": (0.78, 0, 2), "Mamushi": (0.82, 0, 4), "Namida": (0.76, 0, 2), "Toneri": (0.82, 0, 4),
-    "Sarada": (0.7, 0, 0), "Inojin": (0.65, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6),
-    "Ao": (0.8, 0, 0), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
+    "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (0.72, 0, 2), "Hizashi": (0.80, -4, 4),
+    "Toneri": (0.82, 0, 4),
+    "Sarada": (0.7, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),
     "Chojuro": (0.75, -15, 0), "SasukeRinnegan": (0.85, 0, 0),
-    "DanzoAwakened": (0.56, 0, 4), "KawakiAdult": (0.50, 12, 2), "Kawaki": (0.75, 0, 0),
-    "Hidan": (0.85, 0, 0), "Jura": (0.8, 0, 0), "Danzo": (0.78, 8, 4), "Muu": (0.85, 0, 0),
-    "NarutoBaryon": (0.8, 0, 0), "NarutoHokage": (0.75, 0, 0), "PainShurado": (0.8, 0, 0),
+    "DanzoAwakened": (0.56, 0, 4), "Kawaki": (0.75, 0, 0),
+    "Hidan": (0.85, 0, 0), "Danzo": (0.78, 8, 4), "Muu": (0.85, 0, 0),
+    "NarutoBaryon": (0.8, 0, 0), "NarutoHokage": (0.75, 0, 0),
     "Torune": (0.8, 0, 0), "Zabuza": (0.85, 0, 0), "Genma": (0.75, 0, 0), "MinatoEdoKcm": (0.8, 0, 0),
     "Chiyo": (0.85, 0, 0), "Zetsu": (1.02, 0, -2), "Nagato": (0.72, -12, 8), "NagatoKid": (0.70, 2, 2),
-    "Shisui": (0.90, -10, 4), "Pain": (0.78, -16, -6), "MomoshikiImmortal": (0.80, -12, 6),
-    "Cee": (0.7, 0, 4), "Mizuki": (0.7, 0, 4), "Aoba": (0.7, 0, 4), "Raido": (0.7, 0, 4),
-    "Motoi": (0.7, 0, 4), "PainRoninSamurai": (0.7, 0, 4), "TobiramaRoninSamurai": (0.80, 0, 4), "Rin": (0.83, 0, 0),
-    "HimawariTBV": (0.80, 0, 2), "Pakura": (0.83, 0, 2), "MenmaUnmasked": (0.70, 0, 4),
+    "Shisui": (0.90, -10, 4), "Pain": (0.78, -16, -6), "MomoshikiImmortal": (0.80, -12, 6), "PainRoninSamurai": (0.7, 0, 4), "TobiramaRoninSamurai": (0.80, 0, 4), "Rin": (0.83, 0, 0),
+    "Pakura": (0.83, 0, 2), "MenmaUnmasked": (0.70, 0, 4),
     "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0), "KabutoSageMode": (0.86, 0, 2),
-    "Hiruko": (0.88, 0, 2), "ShinjuRyu": (0.72, 0, 4),
+    "Hiruko": (0.88, 0, 2),
     "JinpachiMunashi": (0.85, 0, 2),
     "NarutoSage": (0.75, 0, 0),
     "NarutoKCM": (0.75, 0, 0),
@@ -614,6 +633,14 @@ def small_portrait(hero: str) -> Image.Image | None:
             sel_img = D.build_diamond(candidate)
             if sel_img is not None:
                 break
+    if hero in ("Akatsuchi", "Borushiki", "DanzoAwakened"):
+        art, face = user_hero_face(hero)
+        x, y, scale, _ = face
+        sel_img = framed_face("SelectButton", art, (x, y, scale * 1.14, 1.0))
+    if hero in POSES:
+        art = Image.open(pose_source(hero)).convert("RGBA")
+        _, x, y, scale = POSES[hero]
+        sel_img = framed_face("SelectButton", art.crop(art.getbbox()), (x, y, scale, 1.0))
     if sel_img is None:
         p = nswos_art(hero, "SelectButton") or nswos_art(base_hero, "SelectButton")
         if p is not None:
@@ -644,6 +671,8 @@ def small_portrait(hero: str) -> Image.Image | None:
             side = min(w, h)
             crop = av.crop(((w - side) // 2, 0, (w - side) // 2 + side, side)).resize((72, 72), Image.Resampling.LANCZOS)
 
+    if hero == "KinkakuGinkaku":
+        crop = crop.filter(ImageFilter.UnsharpMask(radius=1.0, percent=105, threshold=3))
     out = Image.new("RGBA", (72, 72), (20, 20, 26, 255))
     out.alpha_composite(crop)
     d = ImageDraw.Draw(out)

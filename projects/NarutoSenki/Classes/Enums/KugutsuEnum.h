@@ -10,10 +10,9 @@ namespace KugutsuEnum
 	mk_const(Saso);
 
 	mk_const(Parents);
-	mk_const(EidaDaemon);
 
 	inline bool isGuardianCompanion(const std::string &name)
 	{
-		return name == Parents || name == EidaDaemon;
+		return name == Parents;
 	}
 } // namespace Kugutsu

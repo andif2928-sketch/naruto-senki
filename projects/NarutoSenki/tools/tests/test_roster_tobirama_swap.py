@@ -1,4 +1,4 @@
-"""Regression tests for replacing MechaNaruto with TobiramaRoninSamurai next to PainRoninSamurai."""
+"""Regression tests for replacing MechaNaruto with TobiramaRoninSamurai as a skin."""
 
 from __future__ import annotations
 
@@ -30,22 +30,27 @@ class RosterTobiramaSwapTests(unittest.TestCase):
             hits.append("Resources/Audio/list.xml")
         self.assertEqual(hits, [], f"MechaNaruto references remain: {hits}")
 
-    def test_tobirama_ronin_placed_beside_pain_ronin_in_144_slot_roster(self) -> None:
+    def test_alternate_kits_are_skins_only(self) -> None:
         basic_lua = (REPO / "lua" / "class" / "basic.lua").read_text(encoding="utf-8")
         m = re.search(r"ns\.CharactersLayout\s*=\s*\{(.*?)\n\}", basic_lua, re.S)
         self.assertIsNotNone(m)
         slots = re.findall(r"'([^']+)'", m.group(1))
-        self.assertEqual(len(slots), 144, f"Expected 6x24=144 slots, got {len(slots)}")
-        self.assertNotIn("MechaNaruto", slots)
-        self.assertIn("PainRoninSamurai", slots)
-        self.assertIn("TobiramaRoninSamurai", slots)
-        self.assertEqual(
-            abs(slots.index("TobiramaRoninSamurai") - slots.index("PainRoninSamurai")),
-            1,
-            "TobiramaRoninSamurai must sit directly adjacent to PainRoninSamurai",
-        )
-        # Page 6 must not shift
-        self.assertEqual(slots[120], "Borushiki")
+        self.assertEqual(len(slots), 118)
+        self.assertEqual(len(set(slots)), 118)
+        skins = (REPO / "lua/class/HeroSkins.lua").read_text()
+        pool = (REPO / "Classes/Data/UnitDefines.h").read_text()
+        registry = (REPO / "Classes/Data/CharacterRegistry.h").read_text()
+        for skin, base in {
+            "PainRoninSamurai": "Pain", "TobiramaRoninSamurai": "Tobirama",
+            "NagatoKid": "Nagato", "TobiExtermination": "ObitoWar",
+        }.items():
+            self.assertIn(base, slots)
+            self.assertNotIn(skin, slots)
+            self.assertNotIn("HeroEnum::" + skin + ",", pool)
+            self.assertIn(f"id = '{skin}'", skins.split(f"    {base} = {{")[1].split("\n    },")[0])
+            self.assertIn(f'{{"{skin}", false}}', registry)
+            self.assertRegex(registry, rf"name == HeroEnum::{skin}\)\s+return HeroEnum::{base};")
+        self.assertIn("Delta", slots[96:])
 
     def test_tobirama_ronin_assets_ascii_audio_and_nswos_ui(self) -> None:
         unit_dir = REPO / "Resources" / "Unit" / "Ninja" / "TobiramaRoninSamurai"

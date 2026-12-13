@@ -113,16 +113,6 @@ class FrameAlignmentTests(unittest.TestCase):
         ]
         self.assertEqual(offenders, [])
 
-    def test_code_skill_vertical_alignment(self):
-        self._assert_hero_skills_grounded("Code", max_bot_y=12.0, min_bot_y=-105.0)
-
-    def test_code_skill_frame_ordering(self):
-        acts = action_frames("Code", {"skill01", "skill04", "skill05"})
-        for aname, flist in acts.items():
-            nums = [int(f.rsplit("_", 1)[1]) for f in flist]
-            self.assertEqual(nums, sorted(nums), f"Code {aname} frames are out of order: {flist}")
-            self.assertEqual(len(set(flist)), len(flist), f"Code {aname} repeats a frame")
-
     def test_menma_unmasked_skill05_pacing(self):
         acts = action_frames("MenmaUnmasked", {"skill05"})
         frames = load_hero_frames("MenmaUnmasked")

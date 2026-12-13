@@ -100,6 +100,11 @@ local INTRO_FOLDER_ALIAS = {
     LeeBruceLee = 'Lee',
 }
 
+local SINGLE_INTRO = {Pain = 'Pain', Suigetsu = 'Suigetsu', Raikage3 = 'Ay', Hiruzen = 'HanJinchuriki'}
+-- Original NSWOS intros only. Exclude unrelated flat pack overrides.
+local NSWOS_INTRO = {Hidan = true, Chiyo = true, Kinshiki = true, ObitoKid = true, KakashiKid = true}
+local INTRO_FILE_ALIAS = {ObitoWar = 'ObitoUnmask'}
+
 local introCache = {}
 
 local function introVoices(charName)
@@ -110,13 +115,23 @@ local function introVoices(charName)
     local function add(path)
         if tools.fileExists(path) then candidates[#candidates + 1] = path end
     end
+    if SINGLE_INTRO[charName] then
+        add(string.format('Audio/Intro/%s.ogg', SINGLE_INTRO[charName]))
+        if #candidates > 0 then
+            introCache[charName] = candidates
+            return candidates
+        end
+    end
     for _, folder in ipairs({charName, INTRO_FOLDER_ALIAS[charName]}) do
         for idx = 1, 4 do
             add(string.format('Audio/Intro/%s/%s%d.ogg', folder, folder, idx))
         end
     end
-    add(string.format('Audio/Intro/%s.ogg', charName))
-    add(string.format('Audio/Intro/%s2.ogg', charName))
+    if not SINGLE_INTRO[charName] and (not NSWOS_INTRO[charName] or #candidates == 0) then
+        local fileHero = INTRO_FILE_ALIAS[charName] or charName
+        add(string.format('Audio/Intro/%s.ogg', fileHero))
+        add(string.format('Audio/Intro/%s2.ogg', fileHero))
+    end
 
     introCache[charName] = candidates
     return candidates
@@ -134,7 +149,7 @@ function SelectButton.clearIntroVoice()
 end
 SelectButton.unloadIntroVoices = SelectButton.clearIntroVoice
 
-local function playIntroVoice(selectLayer, charName)
+function SelectButton.playIntroVoice(selectLayer, charName)
     introToken = introToken + 1
     if not save.isVoice() then return end
     local voices = introVoices(charName)
@@ -187,7 +202,7 @@ function SelectButton:click()
         if self._clickTime == 0 then
             log('Click character ' .. self._charName)
             nswos.playUiSfx('click')
-            playIntroVoice(self._selectLayer, self._charName)
+            SelectButton.playIntroVoice(self._selectLayer, self._charName)
         elseif self._clickTime == 1 then
             log('Selected character ' .. self._charName)
             introToken = introToken + 1

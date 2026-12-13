@@ -34,27 +34,24 @@
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
 #include "Shinobi/PainChikusudo.hpp"
-#include "Shinobi/PainNingendo.hpp"
 #include "Shinobi/NagatoKid.hpp"
-#include "Shinobi/PainShurado.hpp"
 #include "Shinobi/Fugaku.hpp"
 #include "Shinobi/Gengetsu.hpp"
 #include "Shinobi/KinkakuGinkaku.hpp"
 #include "Shinobi/KashinKoji.hpp"
-#include "Shinobi/RikudoSennin.hpp"
-#include "Shinobi/UzumakiAshina.hpp"
+#include "Shinobi/Indra.hpp"
+#include "Shinobi/Kinshiki.hpp"
+#include "Shinobi/ObitoKid.hpp"
+#include "Shinobi/KakashiKid.hpp"
+#include "Shinobi/Kurotsuchi.hpp"
+#include "Shinobi/Mangetsu.hpp"
+#include "Shinobi/Shibi.hpp"
 #include "Shinobi/UzumakiMito.hpp"
 #include "Shinobi/Sarada.hpp"
 #include "Shinobi/Kushina.hpp"
 #include "Shinobi/Pakura.hpp"
 #include "Shinobi/Hanzo.hpp"
-#include "Shinobi/Deepa.hpp"
-#include "Shinobi/Inojin.hpp"
-#include "Shinobi/Jura.hpp"
-#include "Shinobi/Shibai.hpp"
-#include "Shinobi/Tsubaki.hpp"
 #include "Shinobi/Urashiki.hpp"
-#include "Shinobi/HimawariTBV.hpp"
 #include "Kuchiyose/PainBanteng.hpp"
 #include "Kuchiyose/PainBadak.hpp"
 #include "Kuchiyose/PainKepiting.hpp"
@@ -88,28 +85,19 @@
 #include "Shinobi/Menma.hpp"
 #include "Shinobi/MenmaUnmasked.hpp"
 #include "Shinobi/LeeBruceLee.hpp"
-#include "Shinobi/Dankato.hpp"
 #include "Shinobi/Genma.hpp"
 #include "Shinobi/Muu.hpp"
-#include "Shinobi/Cee.hpp"
-#include "Shinobi/Mizuki.hpp"
-#include "Shinobi/Aoba.hpp"
-#include "Shinobi/Raido.hpp"
-#include "Shinobi/Motoi.hpp"
 #include "Shinobi/PainRoninSamurai.hpp"
 #include "Shinobi/Rin.hpp"
 #include "Shinobi/Raikage3.hpp"
 #include "Shinobi/Rasa.hpp"
 #include "Shinobi/ObitoWar.hpp"
 #include "Shinobi/ObitoUnmask.hpp"
-#include "Shinobi/Hayate.hpp"
 #include "Shinobi/Iruka.hpp"
 #include "Shinobi/Darui.hpp"
-#include "Shinobi/Ao.hpp"
 #include "Shinobi/ObitoRikudou.hpp"
 #include "Shinobi/Chojuro.hpp"
 #include "Shinobi/Kushimaru.hpp"
-#include "Shinobi/Omoi.hpp"
 #include "Shinobi/Ibiki.hpp"
 #include "Shinobi/Yagura.hpp"
 #include "Shinobi/Toneri.hpp"
@@ -137,30 +125,20 @@
 #include "Shinobi/Tayuya.hpp"
 #include "Shinobi/Zetsu.hpp"
 #include "Shinobi/Yamato.hpp"
-#include "Shinobi/Mangetsu.hpp"
 #include "Shinobi/Hamura.hpp"
 #include "Shinobi/Momoshiki.hpp"
 #include "Shinobi/NarutoHokage.hpp"
 #include "Shinobi/Borushiki.hpp"
-#include "Shinobi/MetalLee.hpp"
-#include "Shinobi/SumireKakei.hpp"
 #include "Shinobi/KonohamaruAdult.hpp"
 #include "Shinobi/Kawaki.hpp"
 #include "Shinobi/Mitsuki.hpp"
-#include "Shinobi/OugaYatsume.hpp"
-#include "Shinobi/Code.hpp"
-#include "Shinobi/Matsuri.hpp"
 #include "Shinobi/KillerBee.hpp"
 #include "Shinobi/TobiExtermination.hpp"
 #include "Shinobi/Hizashi.hpp"
 #include "Shinobi/Delta.hpp"
-#include "Shinobi/Eida.hpp"
 #include "Shinobi/Hiruko.hpp"
-#include "Shinobi/ShinjuRyu.hpp"
 #include "Shinobi/TobiramaRoninSamurai.hpp"
 #include "Shinobi/JinpachiMunashi.hpp"
-#include "Shinobi/Mamushi.hpp"
-#include "Shinobi/Namida.hpp"
 
 // Bunshin
 #include "Shinobi/Bunshin/NarutoClone.hpp"
@@ -180,10 +158,7 @@
 #include "Kuchiyose/Centipede.hpp"
 #include "Kuchiyose/Karasu.hpp"
 #include "Kuchiyose/Kurama.hpp"
-#include "Kuchiyose/OugaYatsumeDog.hpp"
-#include "Kuchiyose/SumireKakeiNue.hpp"
 #include "Kuchiyose/Parents.hpp"
-#include "Kuchiyose/EidaDaemon.hpp"
 #include "Kuchiyose/Sanshouuo.hpp"
 #include "Kuchiyose/Saso.hpp"
 #include "Kuchiyose/Slug.hpp"
@@ -245,42 +220,30 @@ public:
 		is("Hizashi") ptr = new Hizashi();
 		is("Nagato") ptr = new Nagato();
 		is("PainChikusudo") ptr = new PainChikusudo();
-		is("PainNingendo") ptr = new PainNingendo();
 		is("NagatoKid") ptr = new NagatoKid();
-		is("PainShurado") ptr = new PainShurado();
 		// V8 sprite pack batch
 		is("Fugaku") ptr = new Fugaku();
 		is("Gengetsu") ptr = new Gengetsu();
 		is("KinkakuGinkaku") ptr = new KinkakuGinkaku();
 		is("KashinKoji") ptr = new KashinKoji();
 		// V9 sprite pack batch
-		is("RikudoSennin") ptr = new RikudoSennin();
-		is("UzumakiAshina") ptr = new UzumakiAshina();
+		is("Indra") ptr = new Indra();
+		is("Kinshiki") ptr = new Kinshiki();
+		is("ObitoKid") ptr = new ObitoKid();
+		is("KakashiKid") ptr = new KakashiKid();
+		is("Kurotsuchi") ptr = new Kurotsuchi();
+		is("Mangetsu") ptr = new Mangetsu();
+		is("Shibi") ptr = new Shibi();
 		is("UzumakiMito") ptr = new UzumakiMito();
 		// Ninja Pixel 4 batch
-		else if (name == "Sarada" || name == "SaradaAdult") ptr = new Sarada();
+		else if (name == "Sarada") ptr = new Sarada();
 		is("Delta") ptr = new Delta();
-		is("Eida") ptr = new Eida();
 		is("Hiruko") ptr = new Hiruko();
-		is("EidaDaemon") ptr = new EidaDaemon();
-		is("Mamushi") ptr = new Mamushi();
-		is("Namida") ptr = new Namida();
 		is("Kushina") ptr = new Kushina();
 		is("Pakura") ptr = new Pakura();
 		is("Hanzo") ptr = new Hanzo();
 		// V10 sprite pack batch
-		is("Deepa") ptr = new Deepa();
-		is("Inojin") ptr = new Inojin();
-		is("Jura") ptr = new Jura();
-		is("Shibai") ptr = new Shibai();
-		is("Tsubaki") ptr = new Tsubaki();
 		is("Urashiki") ptr = new Urashiki();
-		is("Code") ptr = new Code();
-		is("Cee") ptr = new Cee();
-		is("Mizuki") ptr = new Mizuki();
-		is("Aoba") ptr = new Aoba();
-		is("Raido") ptr = new Raido();
-		is("Motoi") ptr = new Motoi();
 		is("PainRoninSamurai") ptr = new PainRoninSamurai();
 		is("TobiramaRoninSamurai") ptr = new TobiramaRoninSamurai();
 		is("Rin") ptr = new Rin();
@@ -288,7 +251,6 @@ public:
 		is("Rasa") ptr = new Rasa();
 				is("ObitoWar")						ptr = new ObitoWar();
 		is("ObitoUnmask")					ptr = new ObitoUnmask(); // transform form of ObitoWar: same class
-		is("ShinjuRyu")					ptr = new ShinjuRyu();
 		is("JinpachiMunashi")			ptr = new JinpachiMunashi();
 		is("PainBanteng") ptr = new PainBanteng();
 		is("PainBadak") ptr = new PainBadak();
@@ -355,35 +317,23 @@ public:
 		is("Zabuza")						ptr = new Zabuza();
 		is("Menma")							ptr = new Menma();
 		is("MenmaUnmasked")					ptr = new MenmaUnmasked();
-		is("Dankato")						ptr = new Dankato();
 		is("Genma")							ptr = new Genma();
 		is("Muu")							is_role(Role::Clone) ptr = new MuuClone();		else ptr = new Muu();
-		is("Hayate")						ptr = new Hayate();
 		is("Iruka")							ptr = new Iruka();
 		is("Darui")							ptr = new Darui();
-		is("Ao")							ptr = new Ao();
 		is("ObitoRikudou")					ptr = new ObitoRikudou();
 		is("ObitoZetsu")					ptr = new ObitoRikudou(); // transform form of ObitoRikudou: same class
 		is("Chojuro")						ptr = new Chojuro();
 		is("Kushimaru")						ptr = new Kushimaru();
-		is("Omoi")							ptr = new Omoi();
 		is("Ibiki")							ptr = new Ibiki();
 		is("Yamato")						ptr = new Yamato();
-		is("Mangetsu")						ptr = new Mangetsu();
 		is("Hamura")						ptr = new Hamura();
 		else if (name == "Borushiki" || name == "BorutoTBV") ptr = new Borushiki(); // Borushiki -> BorutoTBV
-		is("MetalLee")						ptr = new MetalLee();
-		is("SumireKakei")					ptr = new SumireKakei();
 		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
-		else if (name == "Kawaki" || name == "KawakiAdult") ptr = new Kawaki(); // Kawaki -> KawakiAdult
-		else if (name == "Mitsuki" || name == "MitsukiTBV") ptr = new Mitsuki();
-		is("OugaYatsume")					ptr = new OugaYatsume();
-		is("OugaYatsumeDog")				ptr = new OugaYatsumeDog();
-		is("SumireKakeiNue")				ptr = new SumireKakeiNue();
-		is("Matsuri")						ptr = new Matsuri();
+		else if (name == "Kawaki") ptr = new Kawaki();
+		else if (name == "Mitsuki") ptr = new Mitsuki();
 		is("NarutoSage")					ptr = new NarutoSage();
 		is("NarutoKCM")						ptr = new NarutoKCM();
-		is("HimawariTBV")					ptr = new HimawariTBV();
 		is("KillerBee")						ptr = new KillerBee();
 		else if (name == "NarutoHokage" || name == "NarutoBaryon") ptr = new NarutoHokage();
 		else if (name == "Momoshiki" || name == "MomoshikiImmortal") ptr = new Momoshiki();

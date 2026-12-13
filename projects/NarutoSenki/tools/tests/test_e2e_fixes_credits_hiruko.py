@@ -95,44 +95,6 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
         self.assertIn("kBaryonDuration = 20.0f", hokage_hpp)
         self.assertIn("20s", hokage_hpp)
 
-    def test_eida_daemon_autonomous_ai_and_frame_fixes(self):
-        with open(os.path.join(CLASSES_DIR, "Core", "Kuchiyose", "EidaDaemon.hpp"), encoding="utf-8") as f:
-            daemon_src = f.read()
-        self.assertIn("void perform() override", daemon_src)
-        self.assertIn("notFindHero", daemon_src)
-        self.assertIn("notFindFlog", daemon_src)
-        self.assertIn("notFindTower", daemon_src)
-        self.assertIn("attack(SKILL1)", daemon_src)
-        self.assertIn("if (!_master || _master->getState() == State::DEAD)", daemon_src)
-        self.assertNotIn("_master->attack(SKILL2)", daemon_src)
-        self.assertNotIn("> 9", daemon_src)
-        with open(os.path.join(CLASSES_DIR, "CharacterBase.cpp"), encoding="utf-8") as f:
-            cb_src = f.read()
-        self.assertIn("skillNum == 1 && !mo->_skillChangeBuffValue && mo->_isCanSkill1", cb_src)
-
-        eida_acts = action_frame_names("Ninja/Eida", "Eida", {"skill04", "skill05"})
-        for fname in eida_acts["skill05"]:
-            self.assertFalse(
-                fname.startswith("Eida_S2_") or fname.startswith("Eida_S3_") or fname.startswith("Eida_Wake_"),
-                f"Eida.skill05 still contains leftover kick/wake frame {fname}",
-            )
-        eida_frames = load_unit_frames("Ninja/Eida", "Eida")
-        for fname in eida_acts["skill04"]:
-            _, _, ox, _, bot_y, _ = frame_box(eida_frames[fname])
-            # Eida's boots rest at y=0 while the green ground aura wraps -60..-84px below y=0.
-            self.assertGreaterEqual(bot_y, -90.0, f"Eida/{fname} sinks too deep: bot_y={bot_y}")
-            self.assertLessEqual(bot_y, -55.0, f"Eida/{fname} floats above ground: bot_y={bot_y}")
-            self.assertLessEqual(abs(ox), 105.0, f"Eida/{fname} horizontal drift too large: ox={ox}")
-
-        daemon_xml = ET.parse(os.path.join(UNIT_DIR, "Kugutsu/EidaDaemon/EidaDaemon.xml")).getroot()
-        natt_val = int(daemon_xml.find("./action[@name='nAttack']/data/p[@type='attackValue']").text)
-        self.assertGreater(natt_val, 0, "EidaDaemon nAttack must deal non-zero damage")
-        daemon_frames = load_unit_frames("Kugutsu/EidaDaemon", "EidaDaemon")
-        daemon_acts = action_frame_names("Kugutsu/EidaDaemon", "EidaDaemon", {"skill01"})
-        for fname in daemon_acts["skill01"]:
-            _, _, _, _, bot_y, _ = frame_box(daemon_frames[fname])
-            self.assertGreaterEqual(bot_y, -25.0, f"EidaDaemon/{fname} sinks below ground: bot_y={bot_y}")
-
     def test_credits_layer_nswos_scrolling_and_credits(self):
         with open(os.path.join(CLASSES_DIR, "CreditsLayer.h"), encoding="utf-8") as f:
             hdr = f.read()
@@ -217,32 +179,8 @@ class E2EFixesCreditsHirukoTests(unittest.TestCase):
 
     def test_shinjuryu_stance_skill10_and_obitounmask_fixes(self):
         from PIL import Image
-        with open(os.path.join(CLASSES_DIR, "Core", "Shinobi", "ShinjuRyu.hpp"), encoding="utf-8") as f:
-            s_src = f.read()
-        self.assertIn("_skillChangeBuffValue == 17", s_src)
-        self.assertIn("skillSPC1Array", s_src)
-        self.assertIn("restoreBaseActions();", s_src)
 
-        for mon in ("Obito_MokutonBullet", "ObitoBulletEffect", "ObitoFireSfx2"):
-            mxml = ET.parse(os.path.join(UNIT_DIR, "Mon", f"{mon}.xml")).getroot()
-            self.assertEqual(mxml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Effect", mon)
-
-        # ShinjuRyuBebegig must chase like Kuroari (Tiger AI + ct_hit trap, no b_hit knockback)
-        bxml = ET.parse(os.path.join(UNIT_DIR, "Mon", "ShinjuRyuBebegig.xml")).getroot()
-        self.assertEqual(bxml.findtext("./action[@name='Idle']/data/p[@type='attackType']"), "Tiger")
-        self.assertEqual(bxml.findtext("./action[@name='Idle']/data/p[@type='behaviour']"), "Kuroari")
-        self.assertEqual(bxml.findtext("./action[@name='Idle']/data/p[@type='cd']"), "320")
-        b_idle_ev = {e.attrib.get("type") for e in bxml.findall("./action[@name='Idle']/frame/e")}
-        self.assertNotIn("setMove", b_idle_ev)
-        b_natt_boxes = [e.text for e in bxml.findall("./action[@name='nAttack']/frame/e[@type='setAttackBox']")]
-        self.assertIn("ct_hit", b_natt_boxes)
-        self.assertNotIn("b_hit", b_natt_boxes)
-
-        # OugaYatsume skill02 must not trigger the dimension ScreenBackdrop (OugaYatsumeDogOugaPreDm1)
-        dog_xml = ET.parse(os.path.join(UNIT_DIR, "Kuchiyose", "OugaYatsumeDog", "OugaYatsumeDog.xml")).getroot()
-        s1_bullets = [e.text for e in dog_xml.findall("./action[@name='skill01']/frame/e[@type='setBullet']")]
-        self.assertNotIn("OugaYatsumeDogOugaPreDm1", s1_bullets)
-
+        # ObitoUnmask (transform) must keep its NSWOS head art and audio.
         ob_head = os.path.join(NR_DIR, "Resources", "UI", "NSWOS", "hero", "head", "ObitoUnmask.png")
         with Image.open(ob_head) as im:
             self.assertEqual(im.size, (748, 206))

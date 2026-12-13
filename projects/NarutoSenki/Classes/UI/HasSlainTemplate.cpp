@@ -26,7 +26,6 @@ static std::string resolveSummonOwnerId(const std::string &unitId)
 		{"Centipede", "Deidara"},
 		{"Karasu", "Kankuro"},
 		{"Kurama", "Naruto"},
-		{"OugaYatsumeDog", "OugaYatsume"},
 		{"PainBadak", "PainChikusudo"},
 		{"PainBanteng", "PainChikusudo"},
 		{"PainChikusudoNaraka", "PainChikusudo"},
@@ -34,13 +33,10 @@ static std::string resolveSummonOwnerId(const std::string &unitId)
 		{"PainKadal", "PainChikusudo"},
 		{"PainKepiting", "PainChikusudo"},
 		{"Parents", "Chiyo"},
-		{"EidaDaemon", "Eida"},
 		{"Sanshouuo", "Kankuro"},
 		{"Saso", "Kankuro"},
 		{"Slug", "Tsunade"},
 		{"SmallSlug", "Tsunade"},
-		{"SumireKakeiNue", "SumireKakei"},
-		{"SumireKakeiNueSmallSlug", "SumireKakei"},
 		{"ThirdKazekage", "Sasori"},
 	};
 	auto it = kSummonOwners.find(unitId);

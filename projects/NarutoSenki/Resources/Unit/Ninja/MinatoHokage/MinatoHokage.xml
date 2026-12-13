@@ -392,7 +392,6 @@
 			<f>MinatoHokage_Skill10_02</f>
 			<f>MinatoHokage_Skill10_03</f>
 			<f>MinatoHokage_Skill10_04</f>
-			<e type="setDelay">10</e>
 			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>

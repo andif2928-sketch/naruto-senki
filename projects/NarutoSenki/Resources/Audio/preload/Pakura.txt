@@ -1,12 +1,11 @@
 Audio/Ougis/Pakura_ougis.ogg
+Audio/Pakura/walk.ogg
 Audio/Pakura/Hit.ogg
 Audio/Pakura/Dead.ogg
-Audio/Pakura/Het.ogg
-Audio/Pakura/Hit00.ogg
-Audio/Pakura/Hat.ogg
-Audio/Pakura/Hit01.ogg
 Audio/Pakura/Sek.ogg
+Audio/Pakura/Hit00.ogg
 Audio/Pakura/Na.ogg
+Audio/Pakura/Hit01.ogg
 Audio/Pakura/Wut.ogg
 Audio/Pakura/Seat.ogg
 Audio/Pakura/Hit02.ogg

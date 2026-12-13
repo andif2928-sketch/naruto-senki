@@ -111,10 +111,13 @@ def match_units(hero):
         if u in out or _unit_xml(u) is None:
             continue
         out.append(u)
-        if u in tmap:
-            stack.append(tmap[u])
+        # Keep the complete transform chain ahead of summons in the audio budget.
+        target = tmap.get(u)
+        while target and target not in out and target not in stack:
+            stack.append(target)
+            target = tmap.get(target)
         for e in L.PRELOAD_EXTRAS.get(u, []):
-            stack.append(e[1] if e[0] in ("char", "deferred") else
+            stack.append(e[1] if e[0] == "char" else
                          Path(e[1]).parent.name if e[0] == "plist" else (e[3] or e[1]))
         stack.extend(linter.spawned_summons(u, _actions(_unit_xml(u))))
     return out

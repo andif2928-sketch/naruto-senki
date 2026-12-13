@@ -1,0 +1,15 @@
+Audio/Ougis/KakashiKid_ougis.ogg
+Audio/KakashiKid/KakashiKid_hurt.ogg
+Audio/KakashiKid/KakashiKid_dead.ogg
+Audio/KakashiKid/KakashiKid_sound1.ogg
+Audio/KakashiKid/KakashiKid_sound2.ogg
+Audio/KakashiKid/KakashiKid_sound6.ogg
+Audio/KakashiKid/KakashiKid_sound7.ogg
+Audio/KakashiKid/KakashiKid_sound3.ogg
+Audio/KakashiKid/KakashiKid_sound8.ogg
+Audio/KakashiKid/KakashiKid_sound11.ogg
+Audio/KakashiKid/KakashiKid_sound9.ogg
+Audio/KakashiKid/KakashiKid_sound10.ogg
+Audio/Effect/thunder_effect.ogg
+Audio/Effect/dash.ogg
+Audio/Intro/KakashiKid.ogg

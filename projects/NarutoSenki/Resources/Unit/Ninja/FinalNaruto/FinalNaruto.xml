@@ -544,7 +544,6 @@
 			<f>FinalNaruto_Skill05_36</f>
 			<e type="setDelay">-2</e>
 			<f>FinalNaruto_Skill05_37</f>
-			<e type="setDelay">10</e>
 			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>

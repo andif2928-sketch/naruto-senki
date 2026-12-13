@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ObitoKid</p>
+			<p type="attackValue">6000</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">71</p>
+			<p type="cd">240</p>
+		</data>
+		<frame>
+			<f>ObitoKid_Idle_01</f>
+			<f>ObitoKid_Idle_02</f>
+			<f>ObitoKid_Idle_03</f>
+			<f>ObitoKid_Idle_04</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>ObitoKid_Walk_01</f>
+			<f>ObitoKid_Walk_02</f>
+			<f>ObitoKid_Walk_03</f>
+			<f>ObitoKid_Walk_04</f>
+			<f>ObitoKid_Walk_05</f>
+			<f>ObitoKid_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>ObitoKid_Hurt_01</f>
+			<f>ObitoKid_Hurt_02</f>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>ObitoKid_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<f>ObitoKid_KnockDown_01</f>
+			<e type="setDelay">10</e>
+			<f>ObitoKid_KnockDown_02</f>
+			<e type="setDelay">60</e>
+			<f>ObitoKid_KnockDown_03</f>
+			<f>ObitoKid_KnockDown_04</f>
+			<f>ObitoKid_KnockDown_05</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>ObitoKid_Float_01</f>
+			<e type="setDelay">10</e>
+			<f>ObitoKid_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>ObitoKid_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>ObitoKid_KnockDown_01</f>
+			<f>ObitoKid_KnockDown_02</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">60</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>ObitoKid_NAttack_01</f>
+			<e type="setSound">Audio/Effect/combo1.ogg</e>
+			<f>ObitoKid_NAttack_02</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+			<f>ObitoKid_NAttack_03</f>
+			<f>ObitoKid_NAttack_04</f>
+			<f>ObitoKid_NAttack_05</f>
+			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+			<f>ObitoKid_NAttack_06</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_combo.ogg</e>
+			<f>ObitoKid_NAttack_07</f>
+			<f>ObitoKid_NAttack_08</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_slash.ogg</e>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">10</e>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">325</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>ObitoKid_Skill01_01</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_02</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_03</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_04</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill1_1.ogg</e>
+			<e type="setDelay">10</e>
+			<f>ObitoKid_Skill01_05</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_06</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill1_2.ogg</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_07</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill1_3.ogg</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_13</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_14</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_15</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_16</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_17</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill01_18</f>
+			<e type="setDelay">2</e>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">2250</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">64</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>ObitoKid_Skill02_01</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_02</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_03</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_04</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_05</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_06</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_07</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_08</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill2.ogg</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_09</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_10</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_11</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_12</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_14</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_15</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_16</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_17</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_18</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_19</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill02_20</f>
+			<e type="setDelay">2</e>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">375</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>ObitoKid_Skill03_01</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill3_1.ogg</e>
+			<e type="setDelay">2</e>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill3_2.ogg</e>
+			<f>ObitoKid_Skill03_02</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill3_3.ogg</e>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_07</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_08</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_10</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_11</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_12</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill03_13</f>
+			<e type="setDelay">2</e>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">825</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>ObitoKid_Skill04_01</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_02</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_03</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_04</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill4_1.ogg</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_05</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_06</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_07</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_08</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_09</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_10</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_11</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill4_2.ogg</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_15</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_16</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_17</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_18</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_19</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill04_20</f>
+			<e type="setDelay">2</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">503</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<e type="setOugis">10</e>
+			<f>ObitoKid_Skill05_01</f>
+			<e type="setCommand">setInvincible</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_02</f>
+			<e type="setSound">Audio/ObitoKid/ObitoKid_skill5.ogg</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_03</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_04</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_06</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_07</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_08</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_10</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_11</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_12</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_13</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_14</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_019</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_020</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_021</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_022</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_023</f>
+			<e type="setDelay">2</e>
+			<f>ObitoKid_Skill05_024</f>
+			<e type="setDelay">2</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

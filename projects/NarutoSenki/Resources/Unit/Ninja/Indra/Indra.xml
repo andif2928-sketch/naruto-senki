@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">Indra</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">55</p>
+			<p type="attackRangeY">80</p>
+			<p type="cd">112</p>
+		</data>
+		<frame>
+			<f>Indra_Idle_01</f>
+			<f>Indra_Idle_02</f>
+			<f>Indra_Idle_03</f>
+			<f>Indra_Idle_04</f>
+			<f>Indra_Idle_03</f>
+			<f>Indra_Idle_02</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Indra_Walk_01</f>
+			<e type="setMove">5</e>
+			<f>Indra_Walk_02</f>
+			<e type="setMove">5</e>
+			<e type="setSound">Audio/Indra/WalkSFX1.ogg</e>
+			<f>Indra_Walk_03</f>
+			<e type="setMove">5</e>
+			<f>Indra_Walk_04</f>
+			<e type="setMove">5</e>
+			<f>Indra_Walk_05</f>
+			<e type="setMove">5</e>
+			<e type="setSound">Audio/Indra/WalkSFX2.ogg</e>
+			<f>Indra_Walk_06</f>
+			<e type="setMove">5</e>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+			<e type="setMove">32</e>
+			<f>Indra_Hurt_01</f>
+			<f>Indra_Hurt_02</f>
+			<e type="setSound">Audio/Indra/Indra_Hurt.ogg</e>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+			<f>Indra_AirHurt_01</f>
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+			<e type="setSound">Audio/Indra/Knockdown.ogg</e>
+			<f>Indra_KnockDown_01</f>
+			<e type="setDelay">60</e>
+			<f>Indra_KnockDown_02</f>
+			<f>Indra_KnockDown_03</f>
+			<f>Indra_KnockDown_04</f>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+			<f>Indra_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Indra_Float_02</f>
+			<e type="setDelay">10</e>
+			<f>Indra_Float_03</f>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<e type="setSound">Audio/Indra/Knockdown.ogg</e>
+			<f>Indra_KnockDown_01</f>
+			<e type="setSound">Audio/Indra/Indra_Dead.ogg</e>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">nAttack</p>
+			<p type="attackValue">80</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">16</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Indra_NAttack_01</f>
+			<e type="setSound">Audio/Indra/EffectCombo1.ogg</e>
+			<f>Indra_NAttack_02</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Indra_NAttack_03</f>
+			<f>Indra_NAttack_04</f>
+			<f>Indra_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setMove">8</e>
+			<e type="setSound">Audio/Indra/EffectCombo2.ogg</e>
+			<f>Indra_NAttack_06</f>
+			<e type="setAttackBox">l_hit</e>
+			<f>Indra_NAttack_07</f>
+			<f>Indra_NAttack_08</f>
+			<f>Indra_NAttack_09</f>
+		</frame>
+	</action>
+	<action name="skill01">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">125</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">32</p>
+			<p type="cd">10</p>
+		</data>
+		<frame>
+			<f>Indra_NAttack_01</f>
+			<e type="setSound">Audio/Indra/EffectCombo1.ogg</e>
+			<f>Indra_NAttack_02</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_NAttack_03</f>
+			<f>Indra_NAttack_04</f>
+			<f>Indra_NAttack_05</f>
+			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">15</e>
+			<e type="setMove">8</e>
+			<e type="setSound">Audio/Indra/EffectCombo2.ogg</e>
+			<f>Indra_NAttack_06</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_NAttack_07</f>
+			<f>Indra_NAttack_08</f>
+			<f>Indra_NAttack_09</f>
+			<e type="setDelay">15</e>
+			<f>Indra_Skill01_01</f>
+			<e type="setMove">130</e>
+			<e type="setSound">Audio/Indra/EffectSkill1.ogg</e>
+			<f>Indra_Skill01_02</f>
+			<e type="setMove">80</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Indra_Skill01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">30</e>
+			<f>Indra_Skill01_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMove">10</e>
+			<f>Indra_Skill01_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill01_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill01_07</f>
+			<f>Indra_Skill01_08</f>
+			<f>Indra_Skill01_09</f>
+			<f>Indra_Skill01_010</f>
+			<e type="setFlipped">10</e>
+			<f>Indra_Skill01_01</f>
+			<e type="setMove">130</e>
+			<e type="setSound">Audio/Indra/EffectSkill1.ogg</e>
+			<f>Indra_Skill01_02</f>
+			<e type="setMove">80</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Indra_Skill01_03</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setMove">30</e>
+			<f>Indra_Skill01_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setMove">10</e>
+			<f>Indra_Skill01_05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill01_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill01_07</f>
+			<f>Indra_Skill01_08</f>
+			<f>Indra_Skill01_09</f>
+			<f>Indra_Skill01_010</f>
+			<e type="setFlipped">10</e>
+			<e type="setSound">Audio/Indra/EffectSkill1_1.ogg</e>
+			<f>Indra_Skill01_012</f>
+			<f>Indra_Skill01_013</f>
+		</frame>
+	</action>
+	<action name="skill02">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">102</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">38</p>
+			<p type="cd">15</p>
+		</data>
+		<frame>
+			<f>Indra_Skill02_01</f>
+			<e type="setSound">Audio/Indra/Indra_Skill02.ogg</e>
+			<f>Indra_Skill02_02</f>
+			<e type="setSound">Audio/Indra/EffectSkill2.ogg</e>
+			<f>Indra_Skill02_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Indra_Skill02_04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill02_06</f>
+			<f>Indra_Skill02_07</f>
+			<f>Indra_Skill02_08</f>
+			<e type="setDelay">10</e>
+			<f>Indra_Handsign_01</f>
+			<e type="setSound">Audio/Indra/EffectOugis.ogg</e>
+			<f>Indra_Handsign_02</f>
+			<e type="setDelay">5</e>
+			<e type="setSound">Audio/Indra/EffectSkill2_1.ogg</e>
+			<f>Indra_Skill02_09</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_Skill02_010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_020</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_021</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_023</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill02_024</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill02_025</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill02_026</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill02_027</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill02_028</f>
+			<f>Indra_Skill02_029</f>
+			<f>Indra_Skill02_030</f>
+		</frame>
+	</action>
+	<action name="skill03">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">115</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">45</p>
+			<p type="cd">25</p>
+		</data>
+		<frame>
+			<f>Indra_Skill03_01</f>
+			<f>Indra_Skill03_02</f>
+			<f>Indra_Skill03_03</f>
+			<e type="setSound">Audio/Indra/Indra_Skill03.ogg</e>
+			<f>Indra_Skill03_04</f>
+			<f>Indra_Skill03_05</f>
+			<f>Indra_Skill03_07</f>
+			<e type="setSound">Audio/Indra/EffectSkill3.ogg</e>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_Skill03_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill03_09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill03_010</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill03_011</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_012</f>
+			<e type="setSound">Audio/Indra/EffectSkill3_4.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_013</f>
+			<f>Indra_Skill03_014</f>
+			<f>Indra_Skill03_015</f>
+			<f>Indra_Skill03_016</f>
+			<f>Indra_Skill03_017</f>
+			<e type="setSound">Audio/Indra/Indra_Skill03_1.ogg</e>
+			<f>Indra_Skill03_018</f>
+			<f>Indra_Skill03_019</f>
+			<e type="setSound">Audio/Indra/EffectSkill3_1.ogg</e>
+			<f>Indra_Skill03_020</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_Skill03_021</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_Skill03_022</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill03_023</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill03_024</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill03_025</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Indra_Skill03_026</f>
+			<e type="setSound">Audio/Indra/EffectSkill3_2.ogg</e>
+			<f>Indra_Skill03_027</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Indra_Skill03_028</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Indra/EffectSkill3_3.ogg</e>
+			<f>Indra_Skill03_029</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_030</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_031</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_032</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Indra/EffectSkill3_3.ogg</e>
+			<f>Indra_Skill03_033</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_034</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_035</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_036</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_037</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_038</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_039</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_040</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Skill03_041</f>
+			<f>Indra_Skill03_042</f>
+			<f>Indra_Skill03_043</f>
+			<f>Indra_Skill03_044</f>
+		</frame>
+	</action>
+	<action name="skill04">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">122</p>
+			<p type="attackRangeX">35</p>
+			<p type="attackRangeY">45</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<f>Indra_Handsign_01</f>
+			<e type="setSound">Audio/Indra/EffectOugis.ogg</e>
+			<f>Indra_Handsign_02</f>
+			<e type="setDelay">10</e>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Indra/EffectSkill4.ogg</e>
+			<f>Indra_Skill04_01</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Indra_Skill04_02</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Indra_Skill04_03</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Indra_Skill04_04</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Indra_Skill04_05</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Indra_Skill04_06</f>
+			<e type="setAttackBox">s_hit</e>
+			<f>Indra_Skill04_07</f>
+			<f>Indra_Skill04_08</f>
+			<f>Indra_Skill04_09</f>
+			<f>Indra_Skill04_010</f>
+			<f>Indra_Skill04_011</f>
+			<e type="setDelay">10</e>
+			<f>Indra_Skill04_012</f>
+			<e type="setDelay">10</e>
+			<e type="setSound">Audio/Indra/EffectSkill4_1.ogg</e>
+			<f>Indra_Skill04_013</f>
+			<f>Indra_Skill04_014</f>
+			<f>Indra_Skill04_015</f>
+			<f>Indra_Skill04_016</f>
+			<f>Indra_Skill04_017</f>
+			<f>Indra_Skill04_018</f>
+			<f>Indra_Skill04_019</f>
+			<e type="setSound">Audio/Indra/EffectSkill4_2.ogg</e>
+			<e type="setSound">Audio/Indra/EffectSkill4_3.ogg</e>
+			<e type="setCommand">reInvincible</e>
+			<f>Indra_Boom01</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Indra_Boom02</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom03</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom04</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom05</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom06</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom07</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom08</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom09</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom010</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom011</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom012</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Boom015</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Boom016</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Boom017</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Indra_Boom018</f>
+			<f>Indra_Boom019</f>
+			<f>Indra_Boom020</f>
+			<e type="setDelay">20</e>
+		</frame>
+	</action>
+	<action name="skill05">
+		<data>
+			<p type="attackType">cAttack</p>
+			<p type="attackValue">616</p>
+			<p type="attackRangeX">48</p>
+			<p type="attackRangeY">40</p>
+			<p type="cd">1</p>
+		</data>
+		<frame>
+			<e type="setCommand">setInvincible</e>
+			<e type="setSound">Audio/Indra/Indra_Skill05.ogg</e>
+			<e type="setSound">Audio/Indra/nnj_5_32.ogg</e>
+			<f>Indra_G05_Skill05_01</f>
+			<e type="setAttackBox">o_hit</e>
+			<f>Indra_G05_Skill05_02</f>
+			<f>Indra_G05_Skill05_03</f>
+			<f>Indra_G05_Skill05_04</f>
+			<f>Indra_G05_Skill05_05</f>
+			<f>Indra_G05_Skill05_06</f>
+			<f>Indra_G05_Skill05_07</f>
+			<f>Indra_G05_Skill05_08</f>
+			<f>Indra_G05_Skill05_09</f>
+			<f>Indra_G05_Skill05_010</f>
+			<e type="setOugis">10</e>
+			<f>Indra_G05_Skill05_011</f>
+			<f>Indra_G05_Skill05_012</f>
+			<e type="setSound">Audio/Indra/nnj_1_20.ogg</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Indra_G05_Skill05_013</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_G05_Skill05_014</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_G05_Skill05_015</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_G05_Skill05_016</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_G05_Skill05_017</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_G05_Skill05_018</f>
+			<f>Indra_G05_Skill05_019</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_G05_Skill05_020</f>
+			<f>Indra_Skill03_018</f>
+			<e type="setAttackBox">c_hit</e>
+			<f>Indra_Skill03_019</f>
+			<f>Indra_Idle_01</f>
+			<e type="setMon">IndraArrowImpact</e>
+			<e type="setCommand">reInvincible</e>
+		</frame>
+	</action>
+</unit>

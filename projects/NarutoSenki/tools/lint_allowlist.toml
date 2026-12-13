@@ -24,13 +24,7 @@ reason = "Kugutsu sheets have no shard loader (mk_kugutsu_plist loads one file).
 hero = "Kiba"
 code = "stance-duration"
 match = "skill01: setBuff 17"
-reason = "Engine-timed dismount: CharacterBase::setBuff special-cases Kiba (and OugaYatsume) so buff 17 lasts until the beast dies; attackRangeY 0 is intentional."
-
-[[allow]]
-hero = "OugaYatsume"
-code = "stance-duration"
-match = "skill01: setBuff 17"
-reason = "Engine-timed dismount: CharacterBase::setBuff special-cases Kiba (and OugaYatsume) so buff 17 lasts until the beast dies; attackRangeY 0 is intentional."
+reason = "Engine-timed dismount: CharacterBase::setBuff special-cases Kiba so buff 17 lasts until the beast dies; attackRangeY 0 is intentional."
 
 [[allow]]
 hero = "MinatoHokage"

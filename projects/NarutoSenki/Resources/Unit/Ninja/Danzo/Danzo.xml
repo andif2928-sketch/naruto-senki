@@ -287,7 +287,6 @@
         <f>Danzo_Skill05_2_16</f>
         <f>Danzo_Skill05_2_17</f>
         <e type="setCommand">reInvincible</e>
-        <f>Danzo_Skill05_2_17</f>
         <e type="setTransform">40</e>
      </frame>
     </action>

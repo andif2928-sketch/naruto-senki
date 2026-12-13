@@ -20,11 +20,8 @@ local transformList = {
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Momoshiki'] = 'MomoshikiImmortal',
     ['Borushiki'] = 'BorutoTBV',
-    ['Kawaki'] = 'KawakiAdult',
     ['Kabuto'] = 'KabutoSageMode',
     ['Pain'] = 'PainBreakArmor',
-    ['Sarada'] = 'SaradaAdult',
-    ['Mitsuki'] = 'MitsukiTBV',
     ['Menma'] = 'MenmaUnmasked'
 }
 

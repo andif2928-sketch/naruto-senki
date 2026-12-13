@@ -36,7 +36,6 @@ bool LoadLayer::init()
 void LoadLayer::preloadIMG()
 {
 	registerCustomHeroUISprites();
-	formsheets::reset();
 	auto herosDataVector = getGameModeHandler()->getHerosArray();
 	int count = herosDataVector.size();
 	if (s_GameMode == GameMode::OneVsOne || s_GameMode == GameMode::Training)
@@ -306,18 +305,32 @@ static void toggleCharSheets(const string &heroName, bool unload)
 		else
 			addSprites(path);
 	});
-	if (unload)
-		formsheets::unmark(heroName);
 }
 
-static void loadFormOnSelectOrDefer(const string &formName)
+// Load only the selected fighters' reachable forms. Android packs textures as
+// PVR.CCZ, which the PNG async decoder cannot read. Resolve the plist, upload
+// the texture and populate the XML cache here, outside the ultimate animation.
+static void preloadTransformChain(const string &base)
 {
-	extern GameMode s_GameMode;
-	if (s_GameMode == GameMode::Online)
-		toggleCharSheets(formName, false);
-	else
-		formsheets::defer(formName);
-	KTools::prepareFileOGG(formName);
+	auto files = FileUtils::sharedFileUtils();
+	std::set<string> seen{base};
+	string current = base;
+	while (auto target = CharacterRegistry::getTransformTarget(current))
+	{
+		if (!seen.insert(target).second) // Lee can switch back to his base form.
+			break;
+		current = target;
+		toggleCharSheets(current, false);
+		const auto xml = format("Unit/Ninja/{}/{}.xml", current, current);
+		if (files->isFileExist(xml))
+		{
+			auto actions = CCArray::create();
+			KTools::readXMLToArray(files->fullPathForFilename(xml.c_str()), actions);
+		}
+		const auto head = nswos::path("hero/head/" + current);
+		if (files->isFileExist(head))
+			TextureCache::sharedTextureCache()->addImage(head.c_str());
+	}
 }
 
 void LoadLayer::perloadCharIMG(const string &name)
@@ -342,13 +355,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	toggleAtlasShards(name, "", false);
 	toggleSkillAtlasShards(name, false);
 	toggleSkill2Atlas(name, false);
+	preloadTransformChain(name);
 	// Add extra sprites
-	if (name == HeroEnum::Jiraiya)
-	{
-		addSprites(mk_ninja_plist("SageJiraiya"));
-		KTools::prepareFileOGG(HeroEnum::SageJiraiya);
-	}
-	else if (name == HeroEnum::Kankuro)
+	if (name == HeroEnum::Kankuro)
 	{
 		addSprites(mk_kugutsu_plist("Karasu"));
 		addSprites(mk_kugutsu_plist("Sanshouuo"));
@@ -358,28 +367,9 @@ void LoadLayer::perloadCharIMG(const string &name)
 	{
 		addSprites(mk_kugutsu_plist("Parents"));
 	}
-	else if (name == HeroEnum::Eida)
-	{
-		addSprites(mk_kugutsu_plist("EidaDaemon"));
-		KTools::prepareFileOGG(KugutsuEnum::EidaDaemon);
-	}
 	else if (name == HeroEnum::Naruto)
 	{
-		addSprites(mk_ninja_plist("RikudoNaruto"));
-		addSprites(mk_ninja_plist("SageNaruto"));
 		addSprites(mk_kuchiyose_plist("Kurama"));
-		KTools::prepareFileOGG(HeroEnum::SageNaruto);
-		KTools::prepareFileOGG(HeroEnum::RikudoNaruto);
-	}
-	else if (name == HeroEnum::NarutoKuramaLink)
-	{
-		// big transform forms load on demand offline (eager in Online to avoid mid-battle UDP hitch)
-		loadFormOnSelectOrDefer(HeroEnum::FinalNaruto);
-		loadFormOnSelectOrDefer(HeroEnum::NarutoRikudou);
-	}
-	else if (name == HeroEnum::Lee)
-	{
-		addSprites(mk_ninja_plist("RockLee"));
 	}
 	else if (name == HeroEnum::Tsunade)
 	{
@@ -400,35 +390,13 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites(mk_kuchiyose_plist("PainDevaPath"));
 		addSprites(mk_kuchiyose_plist("PainChikusudoNaraka"));
 	}
-	else if (name == HeroEnum::ImmortalSasuke)
-	{
-		// Base Sasuke left the roster; the Susanoo/Amaterasu/tBuff frames ImmortalSasuke
-		// used to borrow from Sasuke's sheets are vendored into ImmortalSasuke_2.
-		// SasukeRinnegan is its transform form.
-		loadFormOnSelectOrDefer(HeroEnum::SasukeRinnegan);
-	}
 	else if (name == HeroEnum::Kiba)
 	{
 		addSprites(mk_kuchiyose_plist("Akamaru"));
 	}
-	else if (name == HeroEnum::OugaYatsume)
-	{
-		addSprites(mk_kuchiyose_plist("OugaYatsumeDog"));
-	}
-	else if (name == HeroEnum::SumireKakei)
-	{
-		addSprites(mk_kuchiyose_plist("SumireKakeiNue"));
-	}
 	else if (name == HeroEnum::Sasori)
 	{
 		addSprites(mk_kugutsu_plist("ThirdKazekage"));
-	}
-	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato)
-	{
-		// MinatoEdoKcm (Edo Tensei KCM pack) keeps every frame in its main shards.
-		addSprites(mk_ninja_plist("MinatoEdoKcm"));
-		toggleAtlasShards("MinatoEdoKcm", "", false);
-		KTools::prepareFileOGG(HeroEnum::MinatoEdoKcm);
 	}
 	else if (name == HeroEnum::Guy)
 	{
@@ -437,91 +405,10 @@ void LoadLayer::perloadCharIMG(const string &name)
 		addSprites("Unit/Ninja/Guy/MGRed_Skill.plist");
 		toggleAtlasShards("MGRed_Skill", "", false, "Guy");
 	}
-	else if (name == HeroEnum::MadaraEMS)
-	{
-		KTools::prepareFileOGG(HeroEnum::MadaraUchiha);
-		toggleCharSheets(HeroEnum::MadaraUchiha, false);
-		toggleCharSheets(HeroEnum::MadaraSixPaths, false);
-	}
-	else if (name == HeroEnum::MadaraUchiha)
-	{
-		toggleSkillAtlasShards(HeroEnum::MadaraUchiha, false);
-		addSprites(mk_ninja_plist("MadaraSixPaths"));
-		addSprites("Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist");
-		toggleSkillAtlasShards(HeroEnum::MadaraSixPaths, false);
-	}
-	else if (name == HeroEnum::Hashirama)
-	{
-		// Hashirama -> SageHashirama (setTransform in skill05)
-		toggleCharSheets(HeroEnum::SageHashirama, false);
-		KTools::prepareFileOGG(HeroEnum::SageHashirama);
-	}
-	else if (name == HeroEnum::Danzo)
-	{
-		toggleCharSheets(HeroEnum::DanzoAwakened, false);
-		KTools::prepareFileOGG(HeroEnum::DanzoAwakened);
-	}
 	else if (name == HeroEnum::Fu)
 	{
 		toggleCharSheets(HeroEnum::Torune, false);
 		KTools::prepareFileOGG(HeroEnum::Torune);
-	}
-	else if (name == HeroEnum::ObitoRikudou)
-	{
-		// ObitoRikudou -> ObitoZetsu (setTransform at the end of skill05)
-		loadFormOnSelectOrDefer(HeroEnum::ObitoZetsu);
-	}
-	else if (name == HeroEnum::ObitoWar)
-	{
-		// ObitoWar -> ObitoUnmask (setTransform at the end of skill05); the form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::ObitoUnmask);
-	}
-	else if (name == HeroEnum::NarutoHokage)
-	{
-		loadFormOnSelectOrDefer(HeroEnum::NarutoBaryon);
-	}
-	else if (name == HeroEnum::Borushiki)
-	{
-		// Borushiki -> BorutoTBV (setTransform at the end of skill05); the form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::BorutoTBV);
-	}
-	else if (name == HeroEnum::Kawaki)
-	{
-		// Kawaki -> KawakiAdult (setTransform at the end of skill05); form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::KawakiAdult);
-	}
-	else if (name == HeroEnum::Kabuto)
-	{
-		// Kabuto -> KabutoSageMode (setTransform at the end of skill05); form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::KabutoSageMode);
-	}
-	else if (name == HeroEnum::Pain)
-	{
-		// Pain -> PainBreakArmor (setTransform at the end of skill05); form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::PainBreakArmor);
-	}
-	else if (name == HeroEnum::Sarada)
-	{
-		// Sarada -> SaradaAdult (setTransform at the end of skill05); form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::SaradaAdult);
-	}
-	else if (name == HeroEnum::Mitsuki)
-	{
-		// Mitsuki -> MitsukiTBV (setTransform at the end of skill05); form loads on demand
-		loadFormOnSelectOrDefer(HeroEnum::MitsukiTBV);
-	}
-	else if (name == HeroEnum::Menma)
-	{
-		loadFormOnSelectOrDefer(HeroEnum::MenmaUnmasked);
-	}
-	else if (name == HeroEnum::LeeBruceLee)
-	{
-		loadFormOnSelectOrDefer(HeroEnum::RockLeeBruceLee);
-	}
-	else if (name == HeroEnum::Momoshiki)
-	{
-		toggleCharSheets(HeroEnum::MomoshikiImmortal, false);
-		KTools::prepareFileOGG(HeroEnum::MomoshikiImmortal);
 	}
 }
 
@@ -614,14 +501,6 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	{
 		removeSprites(mk_kuchiyose_plist("Akamaru"));
 	}
-	else if (name == HeroEnum::OugaYatsume)
-	{
-		removeSprites(mk_kuchiyose_plist("OugaYatsumeDog"));
-	}
-	else if (name == HeroEnum::SumireKakei)
-	{
-		removeSprites(mk_kuchiyose_plist("SumireKakeiNue"));
-	}
 	else if (name == HeroEnum::PainChikusudo)
 	{
 		removeSprites(mk_kuchiyose_plist("PainBanteng"));
@@ -634,11 +513,6 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 	else if (name == HeroEnum::Sasori)
 	{
 		removeSprites(mk_kugutsu_plist("ThirdKazekage"));
-	}
-	else if (name == HeroEnum::Eida)
-	{
-		removeSprites(mk_kugutsu_plist("EidaDaemon"));
-		KTools::prepareFileOGG(KugutsuEnum::EidaDaemon, true);
 	}
 	else if (name == HeroEnum::MinatoHokage || name == HeroEnum::HokageMinato || name == HeroEnum::MinatoEdoKcm)
 	{
@@ -697,12 +571,10 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::Borushiki, true);
 		KTools::prepareFileOGG(HeroEnum::BorutoTBV, true);
 	}
-	else if (name == HeroEnum::Kawaki || name == HeroEnum::KawakiAdult)
+	else if (name == HeroEnum::Kawaki)
 	{
 		toggleCharSheets(HeroEnum::Kawaki, true);
-		toggleCharSheets(HeroEnum::KawakiAdult, true);
 		KTools::prepareFileOGG(HeroEnum::Kawaki, true);
-		KTools::prepareFileOGG(HeroEnum::KawakiAdult, true);
 	}
 	else if (name == HeroEnum::Kabuto || name == HeroEnum::KabutoSageMode)
 	{
@@ -732,19 +604,15 @@ void LoadLayer::unloadCharIMG(CharacterBase *c)
 		KTools::prepareFileOGG(HeroEnum::Pain, true);
 		KTools::prepareFileOGG(HeroEnum::PainBreakArmor, true);
 	}
-	else if (name == HeroEnum::Sarada || name == HeroEnum::SaradaAdult)
+	else if (name == HeroEnum::Sarada)
 	{
 		toggleCharSheets(HeroEnum::Sarada, true);
-		toggleCharSheets(HeroEnum::SaradaAdult, true);
 		KTools::prepareFileOGG(HeroEnum::Sarada, true);
-		KTools::prepareFileOGG(HeroEnum::SaradaAdult, true);
 	}
-	else if (name == HeroEnum::Mitsuki || name == HeroEnum::MitsukiTBV)
+	else if (name == HeroEnum::Mitsuki)
 	{
 		toggleCharSheets(HeroEnum::Mitsuki, true);
-		toggleCharSheets(HeroEnum::MitsukiTBV, true);
 		KTools::prepareFileOGG(HeroEnum::Mitsuki, true);
-		KTools::prepareFileOGG(HeroEnum::MitsukiTBV, true);
 	}
 	else if (name == HeroEnum::Fu || name == HeroEnum::Torune)
 	{
