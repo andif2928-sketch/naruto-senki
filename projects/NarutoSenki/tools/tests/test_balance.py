@@ -10,7 +10,7 @@ TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOOLS))
 import balance  # noqa: E402
 
-V6 = ["Kawaki", "KawakiAdult", "Mitsuki", "OugaYatsume", "Matsuri"]
+V6 = ["Kawaki", "Mitsuki"]
 SELECTABLE = ["Kurenai", "Kabuto", "Anko", "Ay", "Mei", "Onoki", "YugitoEdo", "Yagura", "Toneri",
               "Hashirama", "MadaraEMS", "HanJinchuriki", "RoshiEdo"]
 
@@ -145,7 +145,7 @@ class PowerCurveTest(unittest.TestCase):
         h = "ImmortalSasuke"
         p, _ = balance._actions(balance._hero_root(h))["skill03"]
         swings = balance.stance_swings(h, balance._num(p.get("attackRangeY")))
-        self.assertGreater(swings, 1)  # Susanoo is a timed stance (skill12 no longer ends it)
+        self.assertEqual(swings, 1)  # The first Susanoo attack consumes the stance.
         surplus = balance.swing_damage(h) - balance.normal_swing(h)
         self.assertEqual(balance.stance_damage(h), int(surplus * swings + balance.stance_specials(h)))
 

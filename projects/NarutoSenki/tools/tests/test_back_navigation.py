@@ -362,7 +362,14 @@ tools = {{
 }}
 HeroDisplayConfig = {{ resolve = function(h) return h, h end }}
 NswosAssets = {{ ratio = {{}} }}
+SelectLayer = {{}}
+assert(loadfile({str(LUA / "ui" / "NswosSelect.lua")!r}))()
+for i = 118, 120 do
+    local col, row, page = NswosSelect.cardGrid(i, 120)
+    assert(page == 5 and row == 2 and col == i - 113, 'empty diamonds end page five')
+end
 NswosSelect = {{
+    cardGrid = NswosSelect.cardGrid,
     COLS = 8, ROWS = 3, CURSOR_SCALE = 0.3, SEL_SCALE = 0.275,
     cell = function() return 40, 46 end,
     colX = function(c) return 100 + c * 46 end,

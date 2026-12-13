@@ -6,6 +6,22 @@
 HeroSkins = HeroSkins or {}
 
 HeroSkins.ByBase = {
+    Pain = {
+        { id = 'Pain', label = 'DEFAULT' },
+        { id = 'PainRoninSamurai', label = 'RONIN SAMURAI' },
+    },
+    Tobirama = {
+        { id = 'Tobirama', label = 'DEFAULT' },
+        { id = 'TobiramaRoninSamurai', label = 'RONIN SAMURAI' },
+    },
+    Nagato = {
+        { id = 'Nagato', label = 'DEFAULT' },
+        { id = 'NagatoKid', label = 'KID' },
+    },
+    ObitoWar = {
+        { id = 'ObitoWar', label = 'DEFAULT' },
+        { id = 'TobiExtermination', label = 'TOBI EXTERMINATION' },
+    },
     Lee = {
         { id = 'Lee',         label = 'DEFAULT' },
         { id = 'LeeBruceLee', label = 'BRUCE LEE' },

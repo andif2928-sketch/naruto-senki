@@ -579,6 +579,8 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
     import make_select_diamond as D
     # Per-hero bottom crop fraction (keeps thighs/waist up so heads match Naruto SoT scale without flat side clips)
     HALF_CROP_BOTTOM_FRAC = {
+        "Mangetsu": 0.87,
+        "Borushiki": 0.80,
         "Kurenai": 0.67,
         "MinatoEdoKcm": 0.77,
         "Chiyo": 0.77,
@@ -586,50 +588,32 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Zetsu": 0.74,
         "Shisui": 0.67,
         "Kimimaro": 0.65,
-        "Ao": 0.60,
         "Jiraiya": 0.71,
         "SageHashirama": 0.67,
-        "Mangetsu": 0.74,
         "Hamura": 0.78,
         "Momoshiki": 0.88,
-        "Deepa": 0.61,
-        "Inojin": 0.56,
         "Muu": 0.58,
         "Sarada": 0.93,
         "Haku": 0.50,
         "NarutoHokage": 0.62,
         "NarutoSage": 0.50,
         "NarutoKCM": 0.90,
-        "UzumakiAshina": 0.50,
         "ObitoZetsu": 0.48,
         "Kawaki": 0.50,
-        "KawakiAdult": 0.72,
         "Hanzo": 0.52,
         "SasukeRinnegan": 0.50,
-        "Jura": 0.62,
-        "Tsubaki": 0.71,
         "Urashiki": 0.65,
-        "Code": 0.58,
         "Pain": 0.58,
         "PainChikusudo": 0.54,
-        "PainNingendo": 0.56,
         "Sakon&Ukon": 0.55,
-        "MetalLee": 1.0,
-        "SumireKakei": 0.65,
         "Akatsuchi": 1.0,
-        "HimawariTBV": 0.62,
         "Asuma": 1.0,
         "ShindenSasuke": 0.50,
         "KabutoSageMode": 0.56,
         "PainBreakArmor": 1.0,
         "TobiExtermination": 1.0,
         "Hizashi": 0.62,
-        "SaradaAdult": 0.72,
-        "MitsukiTBV": 0.62,
         "Delta": 0.54,
-        "Eida": 0.52,
-        "Mamushi": 0.78,
-        "Namida": 0.62,
         "Toneri": 0.70,
         "Hiruko": 0.85,
     }
@@ -638,32 +622,22 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
     HALF_LAYOUT = {
         "Pain": {"off_x": 15},
         "PainChikusudo": {"off_x": -52},
-        "PainNingendo": {"off_x": 10},
         "Sakon&Ukon": {"off_x": -70},
         "Darui": {"target_h": 670, "off_x": 35, "top": 70, "fade_bottom": 90},
         "Rin": {"target_h": 700, "off_x": 0, "top": 78, "fade_bottom": 100},
         "Haku": {"off_x": -150},
         "Sarada": {"off_x": -22},
         "Urashiki": {"off_x": 75, "fade_right": (515, 625)},
-        "MetalLee": {"target_h": 780, "fade_bottom": 80},
-        "SumireKakei": {"target_h": 780, "fade_bottom": 60},
         "Akatsuchi": {"target_h": 760, "fade_bottom": 60},
-        "HimawariTBV": {"target_h": 780, "fade_bottom": 60},
         "Asuma": {"target_h": 820},
         "ShindenSasuke": {"target_h": 835},
         "KabutoSageMode": {"target_h": 845},
         "PainBreakArmor": {"target_h": 820, "fade_bottom": 40},
         "TobiExtermination": {"target_h": 820, "fade_bottom": 55},
         "Hizashi": {"target_h": 820, "off_x": -55, "fade_bottom": 50},
-        "SaradaAdult": {"target_h": 815, "fade_bottom": 45},
-        "MitsukiTBV": {"target_h": 820, "fade_bottom": 50},
         "Delta": {"target_h": 820, "fade_bottom": 50},
-        "Eida": {"target_h": 820, "fade_bottom": 50},
-        "Mamushi": {"target_h": 800, "fade_bottom": 50},
-        "Namida": {"target_h": 820, "fade_bottom": 50},
         "Toneri": {"target_h": 820, "fade_bottom": 50},
         "Hiruko": {"target_h": 810, "off_x": 20, "fade_bottom": 50},
-        "ShinjuRyu": {"target_h": 870},
         "JinpachiMunashi": {"target_h": 810, "off_x": -10, "fade_bottom": 55},
         "TobiramaRoninSamurai": {"target_h": 845},
         "NarutoKCM": {"crop_top": 125, "off_x": -90, "fade_bottom": 50},
@@ -714,7 +688,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         for unit in H.battle_units():
             if only_heroes is not None and unit not in only_heroes:
                 continue
-            half_src = H.nswos_art(unit, "HeroHalf")
+            half_src = H.pose_source(unit) if unit in H.POSES else H.nswos_art(unit, "HeroHalf")
             # preview-only art that differs from the official set (MinatoHokage = Edo Tensei Minato,
             # "Minato (Edo tensei) render [Naruto Mobile]" by Maxiuchiha22 on DeviantArt)
             override = HALF_ART_OVERRIDE.get(unit)
@@ -747,22 +721,30 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                         im.crop((im.width // 2 - 613, 0, im.width // 2 + 613, min(im.height, 886 - top))), (0, top))
                 half_src = Path(tmp) / f"{unit}_zoomhalf.png"
                 canvas.save(half_src)
-            elif half_src is not None and half_src.parent == H.USER_HEROES:
+            elif half_src is not None and (unit in H.POSES or half_src.parent == H.USER_HEROES):
                 # user art: trim and place cleanly inside the 1226x886 canvas
                 im = Image.open(half_src).convert("RGBA")
                 if im.getbbox():
                     im = im.crop(im.getbbox())
+                if unit == "KinkakuGinkaku":
+                    from nswos_user_cutin import xbr_upscale_rgba
+                    im = xbr_upscale_rgba(im, factor=3, cas_strength=0.65)
+                elif unit in ("Akatsuchi", "DanzoAwakened"):
+                    from nswos_user_cutin import xbr_upscale_rgba
+                    im = xbr_upscale_rgba(im, factor=3, cas_strength=0.5)
                 layout = HALF_LAYOUT.get(unit, {})
                 if layout.get("crop_top"):
                     # drop aura/flames above the hair so the head lands on the SoT head line
                     im = im.crop((0, layout["crop_top"], im.width, im.height))
-                if unit in HALF_CROP_BOTTOM_FRAC:
+                if unit in HALF_CROP_BOTTOM_FRAC and unit not in H.POSES:
                     keep_h = max(1, round(im.height * HALF_CROP_BOTTOM_FRAC[unit]))
                     im = im.crop((0, 0, im.width, keep_h))
                 target_h = layout.get("target_h", 795)
                 k = min(target_h / im.height, 1140 / im.width)
                 nw, nh_px = max(1, round(im.width * k)), max(1, round(im.height * k))
                 im = im.resize((nw, nh_px), Image.Resampling.LANCZOS)
+                if unit == "KinkakuGinkaku":
+                    im = im.filter(ImageFilter.UnsharpMask(radius=1.5, percent=120, threshold=4))
                 if "fade_right" in layout:
                     x0, x1 = layout["fade_right"]
                     span = max(1, x1 - x0)

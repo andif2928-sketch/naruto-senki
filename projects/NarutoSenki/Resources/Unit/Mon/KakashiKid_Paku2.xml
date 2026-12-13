@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">KakashiKid_Paku2</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>KakashiKid_Park_Walk_01</f>
+			<e type="setDelay">1</e>
+			<e type="setChargeB">58</e>
+			<f>KakashiKid_Park_Walk_02</f>
+			<e type="setDelay">1</e>
+			<e type="setChargeB">58</e>
+			<f>KakashiKid_Park_Walk_03</f>
+			<e type="setDelay">1</e>
+			<e type="setChargeB">58</e>
+			<f>KakashiKid_Park_Walk_04</f>
+			<e type="setDelay">1</e>
+			<e type="setChargeB">58</e>
+			<f>KakashiKid_Park_Walk_05</f>
+			<e type="setDelay">1</e>
+			<e type="setChargeB">58</e>
+			<f>KakashiKid_Park_Walk_06</f>
+			<e type="setDelay">1</e>
+			<e type="setChargeB">58</e>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>KakashiKid_Park_Walk_01</f>
+			<f>KakashiKid_Park_Walk_02</f>
+			<f>KakashiKid_Park_Walk_03</f>
+			<f>KakashiKid_Park_Walk_04</f>
+			<f>KakashiKid_Park_Walk_05</f>
+			<f>KakashiKid_Park_Walk_06</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+		</frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+		</frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+		</frame>
+	</action>
+	<action name="Float">
+		<frame>
+		</frame>
+	</action>
+	<action name="Dead">
+		<frame>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">812</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">48</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>KakashiKid_Park_Nattack_01</f>
+			<f>KakashiKid_Park_Nattack_02</f>
+			<e type="setAttackBox">c_hit</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

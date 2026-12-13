@@ -6,6 +6,7 @@
 #include "PaperSpear.hpp"
 #include "HugeSRK.hpp"
 #include "FlyKnife.hpp"
+#include "HizashiFlash.hpp"
 #include "TentenSRK.hpp"
 #include "Shintenshin.hpp"
 #include "PakuraFire.hpp"
@@ -29,6 +30,7 @@ public:
 		if (name == "PaperSpear") return PaperSpear::create();
 		if (name == "HugeSRK") return HugeSRK::create();
 		if (name == "FlyKnife") return FlyKnife::create();
+		if (name == "HizashiFlash") return HizashiFlash::create();
 		if (name == "TentenSRK") return TentenSRK::create();
 		if (name == ProjectileEnum::Shintenshin) return Shintenshin::create();
 		if (name == "Shintenshin2") return Shintenshin2::create();

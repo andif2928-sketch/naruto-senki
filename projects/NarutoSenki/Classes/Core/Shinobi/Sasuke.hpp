@@ -68,8 +68,34 @@ protected:
 			nAttack();
 			return;
 		}
+		const bool startsBasic = type == NAttack && (_state == State::IDLE || _state == State::WALK);
+		const bool startsImmortalSwing = startsBasic && getName() == HeroEnum::ImmortalSasuke &&
+			_skillChangeBuffValue == 17;
 		Hero::attack(type);
+		// The action manager already owns the running swing and attack() has copied
+		// its damage and reach. Restore the next attack now, even if this one is
+		// interrupted by movement before its XML can dispatch setActionResume.
+		if (startsBasic && _state == State::NATTACK)
+		{
+			_fullSusanooSwing = startsImmortalSwing;
+			if (startsImmortalSwing)
+				setActionResume_SasukeImmortal();
+		}
 	}
+
+	// Only the current animation survives consumption. A tap still plays all six hits.
+	bool canCancelNAttackOnRelease() const override
+	{
+		return !_fullSusanooSwing;
+	}
+
+	void idle() override
+	{
+		_fullSusanooSwing = false;
+		Hero::idle();
+	}
+
+	bool _fullSusanooSwing = false;
 
 	// Sasuke
 

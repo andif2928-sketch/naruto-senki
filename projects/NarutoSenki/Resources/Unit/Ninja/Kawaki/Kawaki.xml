@@ -474,7 +474,6 @@
 			<e type="setMon">KawakiKubusB</e>
 			<e type="setMon">KawakiKubusA</e>
 			<e type="setDelay">120</e>
-			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

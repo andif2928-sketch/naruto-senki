@@ -60,14 +60,8 @@ public:
 			return HeroEnum::MomoshikiImmortal;
 		if (currentName == HeroEnum::Borushiki)
 			return HeroEnum::BorutoTBV;
-		if (currentName == HeroEnum::Kawaki)
-			return HeroEnum::KawakiAdult;
 		if (currentName == HeroEnum::Kabuto)
 			return HeroEnum::KabutoSageMode;
-		if (currentName == HeroEnum::Sarada)
-			return HeroEnum::SaradaAdult;
-		if (currentName == HeroEnum::Mitsuki)
-			return HeroEnum::MitsukiTBV;
 		if (currentName == HeroEnum::Menma)
 			return HeroEnum::MenmaUnmasked;
 		if (currentName == HeroEnum::LeeBruceLee)
@@ -91,6 +85,14 @@ public:
 			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::RockLee || name == HeroEnum::LeeBruceLee || name == HeroEnum::RockLeeBruceLee)
 			return HeroEnum::Lee;
+		if (name == HeroEnum::PainRoninSamurai)
+			return HeroEnum::Pain;
+		if (name == HeroEnum::TobiramaRoninSamurai)
+			return HeroEnum::Tobirama;
+		if (name == HeroEnum::NagatoKid)
+			return HeroEnum::Nagato;
+		if (name == HeroEnum::TobiExtermination)
+			return HeroEnum::ObitoWar;
 		if (name == HeroEnum::PainBreakArmor)
 			return HeroEnum::Pain;
 
@@ -114,14 +116,8 @@ public:
 			return HeroEnum::Momoshiki;
 		if (name == HeroEnum::BorutoTBV)
 			return HeroEnum::Borushiki;
-		if (name == HeroEnum::KawakiAdult)
-			return HeroEnum::Kawaki;
 		if (name == HeroEnum::KabutoSageMode)
 			return HeroEnum::Kabuto;
-		if (name == HeroEnum::SaradaAdult)
-			return HeroEnum::Sarada;
-		if (name == HeroEnum::MitsukiTBV)
-			return HeroEnum::Mitsuki;
 		return name.c_str();
 	}
 
@@ -202,24 +198,18 @@ public:
 			{"Shisui", true},
 			{"Zabuza", true},
 			{"Menma", true},
-			{"Dankato", true},
 			{"Genma", true},
 			{"Muu", true},
-			{"Hayate", true},
 			{"Iruka", true},
 			{"Darui", true},
-			{"Ao", true},
 			{"Isshiki", true},
 			{"ObitoRikudou", true},
 			{"ObitoZetsu", false}, // transform form of ObitoRikudou (package "Obito Under Zetsu Control")
 			{"ObitoUnmask", false}, // transform form of ObitoWar ("Obito Unmask" package)
-			{"ShinjuRyu", true}, // "Shinju Ryu" sprite pack (replace Shino, author Vaydra)
 			{"Chojuro", true},
 			{"Kushimaru", true},
-			{"Omoi", true},
 			{"Ibiki", true},
 			{"Yamato", true},
-			{"Mangetsu", true},
 			{"NarutoHokage", true},
 			{"NarutoBaryon", false},
 			{"Hamura", true},
@@ -230,10 +220,7 @@ public:
 			{"BorutoTBV", false},
 			{"KonohamaruAdult", true},
 			{"Kawaki", true},
-			{"KawakiAdult", false},
 			{"Mitsuki", true},
-			{"OugaYatsume", true},
-			{"Matsuri", true},
 			{"KillerBee", true},
 			// v1.27 official batch
 			{"Danzo", true},
@@ -252,17 +239,20 @@ public:
 			// V7 Pain batch: Tendo replaces the old Pain kit; the other Paths + Nagato are roster heroes
 			{"Nagato", true},
 			{"PainChikusudo", true},
-			{"PainNingendo", true},
-			{"NagatoKid", true},
-			{"PainShurado", true},
+			{"NagatoKid", false},
 			// V8 sprite pack batch (Fugaku, Gengetsu ET, Kinkaku & Ginkaku ET, Kashin Koji)
 			{"Fugaku", true},
 			{"Gengetsu", true},
 			{"KinkakuGinkaku", true},
 			{"KashinKoji", true},
 			// V9 sprite pack batch (Rikudo Sennin, Uzumaki Ashina, Uzumaki Mito)
-			{"RikudoSennin", true},
-			{"UzumakiAshina", true},
+			{"Indra", true},
+			{"Kinshiki", true},
+			{"ObitoKid", true},
+			{"KakashiKid", true},
+			{"Kurotsuchi", true},
+			{"Mangetsu", true},
+			{"Shibi", true},
 			{"UzumakiMito", true},
 			// Ninja Pixel 4 batch
 			{"Sarada", true},
@@ -271,30 +261,16 @@ public:
 			{"Hanzo", true},
 			{"Haku", true},
 			// V10 sprite pack batch
-			{"Deepa", true},
-			{"Inojin", true},
-			{"Jura", true},
-			{"Shibai", true},
-			{"Tsubaki", true},
 			{"Urashiki", true},
-			{"Code", true},
-			{"Cee", true},
-			{"Mizuki", true},
-			{"Aoba", true},
-			{"Raido", true},
-			{"Motoi", true},
-			{"PainRoninSamurai", true},
-			{"TobiramaRoninSamurai", true},
+			{"PainRoninSamurai", false},
+			{"TobiramaRoninSamurai", false},
 			{"Rin", true},
 			{"Raikage3", true},
 			{"Rasa", true},
 			{"ObitoWar", true},
 			// V11 late batch
-			{"MetalLee", true},
-			{"SumireKakei", true},
 			{"Kisame", true},
 			{"Akatsuchi", true},
-			{"HimawariTBV", true},
 			{"KabutoSageMode", false},
 			// Naruto revamp: NarutoKuramaLink -> FinalNaruto -> NarutoRikudou
 			{"NarutoKuramaLink", true},
@@ -303,15 +279,10 @@ public:
 			{"NarutoSage", false}, // skin of NarutoKuramaLink
 			{"NarutoKCM", false},  // skin of NarutoKuramaLink
 			{"PainBreakArmor", false},
-			{"TobiExtermination", true},
+			{"TobiExtermination", false},
 			{"Hizashi", true},
-			{"SaradaAdult", false},
-			{"MitsukiTBV", false},
 			{"Delta", true},
 			// V12 batch
-			{"Eida", true},
-			{"Mamushi", true},
-			{"Namida", true},
 			{"Hiruko", true},
 			{"JinpachiMunashi", true},
 			{"MenmaUnmasked", false},

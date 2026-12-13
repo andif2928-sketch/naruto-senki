@@ -335,6 +335,19 @@ class PivotTest(LintFixture):
 class LoaderMirrorTest(unittest.TestCase):
     """PRELOAD_EXTRAS must stay in sync with LoadLayer::perloadCharIMG."""
 
+    def test_transform_chain_is_resident_before_cast(self):
+        loader = L.Loader()
+        for base, forms in (("ObitoRikudou", ["ObitoZetsu"]),
+                            ("NarutoKuramaLink", ["FinalNaruto", "NarutoRikudou"]),
+                            ("MadaraEMS", ["MadaraUchiha", "MadaraSixPaths"]),
+                            ("Lee", ["RockLee"])):
+            sheets = loader.preload(base)
+            for form in forms:
+                expected = loader.char_sheets(form)
+                self.assertTrue(expected, form)
+                self.assertTrue(set(expected).issubset(sheets), form)
+            self.assertEqual(sheets.count(f"Unit/Ninja/{base}/{base}.plist"), 1)
+
     def test_every_loadlayer_branch_is_mirrored(self):
         src = (L.CLASSES_DIR / "LoadLayer.cpp").read_text()
         body = src[src.index("void LoadLayer::perloadCharIMG"):src.index("void LoadLayer::unloadCharIMG")]

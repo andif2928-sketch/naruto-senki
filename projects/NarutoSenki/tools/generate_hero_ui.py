@@ -69,7 +69,6 @@ HEROES = {
     "Gengetsu": (["Gengetsu"], "鬼灯幻月", "HOZUKI GENGETSU"),
     "KinkakuGinkaku": (["KinkakuGinkaku"], "金角银角", "KINKAKU & GINKAKU"),
     "KashinKoji": (["KashinKoji"], "果心居士", "KASHIN KOJI"),
-    "PainShurado": (["PainShurado"], "佩恩 修罗道", "PAIN SHURADO"),
     # Konan's kit was replaced by the "Konan Akatsuki" pack: icons show the new jutsu
     "Konan": (["Konan"], "小南", "KONAN"),
 }

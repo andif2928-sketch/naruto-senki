@@ -1,0 +1,10 @@
+Audio/Ougis/Shibi_ougis.ogg
+Audio/Shibi/New_folder_0_2.ogg
+Audio/Shibi/New_folder_0_14.ogg
+Audio/Shibi/6.ogg
+Audio/Shibi/7.ogg
+Audio/Shibi/12.ogg
+Audio/Shibi/14.ogg
+Audio/Shibi/10.ogg
+Audio/Shibi/New_folder_5_26.ogg
+Audio/Intro/Shibi.ogg

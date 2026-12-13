@@ -42,6 +42,13 @@ class NarutoKcmTest(unittest.TestCase):
             for frame in white_flash_frames:
                 self.assertNotIn(frame, blk, f"{slot}:{frame}")
 
+    def test_impact_frames_keep_advancing(self):
+        for i in range(1, 6):
+            block = action(self.xml, f"skill{i:02d}")
+            frames = re.findall(r"<f>([^<]+)</f>", block)
+            self.assertNotRegex(block, r'<e type="setDelay">[1-9]')
+            self.assertFalse(any(a == b for a, b in zip(frames, frames[1:])), i)
+
     def test_each_skill_voice_is_its_own_clip(self):
         # The package's CJK-named voices all collapsed into Audio/NarutoKCM/sound.ogg on import.
         self.assertFalse((RES / "Audio/NarutoKCM/sound.ogg").exists())

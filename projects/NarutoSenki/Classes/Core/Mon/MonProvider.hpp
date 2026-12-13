@@ -1,5 +1,7 @@
 #pragma once
 #include "MonCommon.hpp"
+#include "SageJiraiyaYominuma.hpp"
+#include "NarutoRikudouRasengan.hpp"
 #include "HiraishinMark.hpp"
 #include "ItachiSusano.hpp"
 #include "SasukeSusano.hpp"
@@ -41,6 +43,8 @@ public:
 	{
 		if (key == SkillEnum::HiraishinMark) return HiraishinMark::create();
 		if (key == "ItachiSusano") return ItachiSusano::create();
+		if (key == "NarutoRikudouRasengan") return NarutoRikudouRasengan::create();
+		if (key == "SageJiraiyaYominuma") return SageJiraiyaYominuma::create();
 		if (key == "Gudodama") return Gudodama::create();
 		if (key == "ScreenBackdrop") return ScreenBackdrop::create();
 		if (key == "ScreenOverlay") return ScreenOverlay::create();

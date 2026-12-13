@@ -49,6 +49,8 @@ def _crop_nz(im: Image.Image) -> Image.Image:
 def diamond_source(hero: str) -> Image.Image | None:
     """Resolve the cropped source artwork matching face calibration coordinate space."""
     src_kind = load_diamond_sources().get(hero)
+    if src_kind == "pose":
+        return _crop_nz(Image.open(H.pose_source(hero)))
     if src_kind == "bs_half":
         im = H.bs_frame(f"{hero}_half", ("Select",))
         if im is not None:

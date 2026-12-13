@@ -19,6 +19,19 @@ function NswosSelect.cell()
     return 176 * NswosSelect.SEL_SCALE * nswos.K, u(46)
 end
 
+-- Both selection screens share the last page and its partially filled row.
+function NswosSelect.cardGrid(index, count)
+    local cols, rows = NswosSelect.COLS, NswosSelect.ROWS
+    local perPage = cols * rows
+    local page = math.floor((index - 1) / perPage)
+    local offset = (index - 1) % perPage
+    local pageCount = math.min(perPage, count - page * perPage)
+    local row = math.floor(offset / cols)
+    local inRow = math.min(cols, pageCount - row * cols)
+    local col = offset % cols + (cols - inRow) / 2
+    return col, row + (rows - math.ceil(pageCount / cols)) / 2, page + 1
+end
+
 function NswosSelect.colX(col)
     local _, pitch = NswosSelect.cell()
     local gap = u(NswosSelect.GROUP_GAP or 0)

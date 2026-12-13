@@ -74,14 +74,7 @@ GLOBAL_SHEETS = [
 #   ("plist", path)         -> addSprites(path)
 #   ("char", name)          -> toggleCharSheets(name)  (main, _Skill, shards, _Skill2)
 #   ("shards", name, suffix, folder) -> toggleAtlasShards(name, suffix, folder)
-#   ("deferred", name)      -> formsheets::defer(name): a transform form whose sheets load on
-#                              demand (Utils/FormSheets.hpp), so they are NOT resident with the
-#                              base hero before setTransform
 # tests/test_narsen_lint.py checks every HeroEnum branch in LoadLayer.cpp is listed here.
-def _ninja(n):
-    return ("plist", f"Unit/Ninja/{n}/{n}.plist")
-
-
 def _kugutsu(n):
     return ("plist", f"Unit/Kugutsu/{n}/{n}.plist")
 
@@ -91,47 +84,20 @@ def _kuchiyose(n):
 
 
 PRELOAD_EXTRAS: dict[str, list[tuple]] = {
-    "Jiraiya": [_ninja("SageJiraiya")],
     "Kankuro": [_kugutsu("Karasu"), _kugutsu("Sanshouuo"), _kugutsu("Saso")],
     "Chiyo": [_kugutsu("Parents")],
-    "Eida": [_kugutsu("EidaDaemon")],
-    "Naruto": [_ninja("RikudoNaruto"), _ninja("SageNaruto"), _kuchiyose("Kurama")],
-    "NarutoKuramaLink": [("deferred", "FinalNaruto"), ("deferred", "NarutoRikudou")],
-    "Lee": [_ninja("RockLee")],
+    "Naruto": [_kuchiyose("Kurama")],
     "Tsunade": [_kuchiyose("Slug")],
     "Deidara": [_kuchiyose("Centipede")],
     "PainChikusudo": [_kuchiyose("PainBanteng"), _kuchiyose("PainBadak"),
                       _kuchiyose("PainKepiting"), _kuchiyose("PainKadal"),
                       _kuchiyose("PainDevaPath"), _kuchiyose("PainChikusudoNaraka")],
-    "ImmortalSasuke": [("deferred", "SasukeRinnegan")],
     "Kiba": [_kuchiyose("Akamaru")],
-    "OugaYatsume": [_kuchiyose("OugaYatsumeDog")],
-    "SumireKakei": [_kuchiyose("SumireKakeiNue")],
     "Sasori": [_kugutsu("ThirdKazekage")],
-    "MinatoHokage": [_ninja("MinatoEdoKcm"), ("shards", "MinatoEdoKcm", "", "")],
     "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),
             ("plist", "Unit/Ninja/Guy/MGRed_Skill.plist"), ("shards", "MGRed_Skill", "", "Guy")],
-    "MadaraEMS": [("char", "MadaraUchiha"), ("char", "MadaraSixPaths")],
-    "MadaraUchiha": [("shards", "MadaraUchiha", "_Skill", ""), _ninja("MadaraSixPaths"),
-                     ("plist", "Unit/Ninja/MadaraSixPaths/MadaraSixPaths_Skill.plist"),
-                     ("shards", "MadaraSixPaths", "_Skill", "")],
-    "Hashirama": [("char", "SageHashirama")],
-    "ObitoRikudou": [("deferred", "ObitoZetsu")],
-    "ObitoWar": [("deferred", "ObitoUnmask")],
-    "NarutoHokage": [("deferred", "NarutoBaryon")],
-    "Borushiki": [("deferred", "BorutoTBV")],
-    "Kawaki": [("deferred", "KawakiAdult")],
-    "Momoshiki": [("char", "MomoshikiImmortal")],
-    "Danzo": [("char", "DanzoAwakened")],
     "Fu": [("char", "Torune")],
-    "Kabuto": [("deferred", "KabutoSageMode")],
-    "Pain": [("deferred", "PainBreakArmor")],
-    "Sarada": [("deferred", "SaradaAdult")],
-    "Mitsuki": [("deferred", "MitsukiTBV")],
-    "Menma": [("deferred", "MenmaUnmasked")],
-    "LeeBruceLee": [("deferred", "RockLeeBruceLee")],
 }
-PRELOAD_EXTRAS["HokageMinato"] = PRELOAD_EXTRAS["MinatoHokage"]
 
 # Sheets holding UI art for original heroes (frames named {Hero}_avatar.png etc.).
 UI_ATLASES = ["UI/HUD.plist"]
@@ -567,7 +533,7 @@ def extras_owner_map() -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     for owner, extras in PRELOAD_EXTRAS.items():
         for e in extras:
-            if e[0] in ("char", "deferred"):
+            if e[0] == "char":
                 unit = e[1]
             elif e[0] == "plist":
                 unit = Path(e[1]).parent.name
@@ -655,6 +621,14 @@ class Loader:
             out.append(f"Unit/Ninja/{name}/{name}_Skill.plist")
         out.append(f"Unit/Ninja/{name}/{name}.plist")
         out += self._shards(name, "") + self._shards(name, "_Skill") + self._skill2(name)
+        # Mirror preloadTransformChain, including chained forms and reversible Lee.
+        forms = transform_map()
+        seen = {name}
+        target = forms.get(name)
+        while target and target not in seen:
+            seen.add(target)
+            out += self.char_sheets(target)
+            target = forms.get(target)
         for extra in PRELOAD_EXTRAS.get(name, []):
             if extra[0] == "plist":
                 out.append(extra[1])

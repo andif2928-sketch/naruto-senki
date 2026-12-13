@@ -109,17 +109,13 @@ function SelectLayer:init()
         table.insert(self.pageLayers, pageLayer)
     end
 
-    for i = 1, self.pageNum * perPage do
+    for i = 1, #ns.CharactersLayout do
         local charName = ns.CharactersLayout[i] or SelectButton.Char_None
         if charName ~= SelectButton.Char_None then
             selectNameList[#selectNameList + 1] = charName
         end
 
-        local idx = i - 1
-        local Column = idx % NswosSelect.COLS
-        local Row = toint((idx % perPage) / NswosSelect.COLS)
-        local Page = toint(idx / perPage)
-
+        local Column, Row, Page = NswosSelect.cardGrid(i, #ns.CharactersLayout)
         local select_btn = NswosSelect.createButton(charName)
         select_btn._selectLayer = self
         select_btn._charName = charName
@@ -129,8 +125,8 @@ function SelectLayer:init()
             select_btn:setOpacity(170)
         end
 
-        select_btn._page = Page + 1
-        self.pageLayers[Page + 1]:addWidget(select_btn)
+        select_btn._page = Page
+        self.pageLayers[Page]:addWidget(select_btn)
 
         selectButtons[#selectButtons + 1] = select_btn
     end

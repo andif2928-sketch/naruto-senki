@@ -92,7 +92,7 @@ def glass_overlay() -> Image.Image | None:
     return Image.fromarray((np.dstack([rgb, g]) * 255).round().astype("uint8"), "RGBA")
 
 
-def tiles(sheet: Image.Image, n: int) -> list[Image.Image]:
+def tiles(sheet: Image.Image, n: int, padding: float = 0.04) -> list[Image.Image]:
     import numpy as np
 
     im = sheet.convert("RGB")
@@ -148,7 +148,7 @@ def tiles(sheet: Image.Image, n: int) -> list[Image.Image]:
                 top, bot, s, e = top2, bot2, s2, e2
         crop = im.crop((s, top, e, bot))
         side = max(crop.width, crop.height)
-        pad = int(side * 0.04)
+        pad = int(side * padding)
         canvas = Image.new("RGB", (side + 2 * pad, side + 2 * pad), (255, 255, 255))
         canvas.paste(crop, (pad + (side - crop.width) // 2, pad + (side - crop.height) // 2))
         out.append(canvas)
@@ -180,10 +180,13 @@ def main() -> int:
     ap.add_argument("hero")
     ap.add_argument("sheet", type=Path)
     ap.add_argument("--slots", default="1,2,3,4,5", help="skill slot of each tile, left to right")
+    ap.add_argument("--padding", type=float, default=0.04, help="white margin per side as a fraction of tile size")
     a = ap.parse_args()
+    if not 0 <= a.padding <= 0.5:
+        ap.error("--padding must be between 0 and 0.5")
     slots = [int(x) for x in a.slots.split(",")]
     ring = official_ring()
-    parts = tiles(Image.open(a.sheet), len(slots))
+    parts = tiles(Image.open(a.sheet), len(slots), a.padding)
     if len(parts) != len(slots):
         print(f"[SKILL_ICONS] expected {len(slots)} tiles, found {len(parts)}")
         return 1

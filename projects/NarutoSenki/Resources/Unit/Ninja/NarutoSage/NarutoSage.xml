@@ -111,8 +111,8 @@
 		<data>
 			<p type="attackType">cAttack</p>
 			<p type="attackValue">87</p>
-			<p type="attackRangeX">102</p>
-			<p type="attackRangeY">62</p>
+			<p type="attackRangeX">90</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">8</p>
 		</data>
 		<frame>
@@ -212,8 +212,8 @@ kagebunshin
 		<data>
 			<p type="attackType">cAttack</p>
 			<p type="attackValue">128</p>
-			<p type="attackRangeX">150</p>
-			<p type="attackRangeY">150</p>
+			<p type="attackRangeX">52</p>
+			<p type="attackRangeY">30</p>
 			<p type="cd">16</p>
 		</data>
 		<frame>

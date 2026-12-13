@@ -9,18 +9,20 @@
 			<p type="cd">224</p>
 		</data>
 		<frame>
-			<f>Pakura_Idle_01</f>
-			<f>Pakura_Idle_02</f>
-			<f>Pakura_Idle_03</f>
-			<f>Pakura_Idle_04</f>
+			<f>Pakura_Skill03_01</f>
+			<f>Pakura_Skill03_02</f>
 		</frame>
 	</action>
 	<action name="Walk">
 		<frame>
+			<e type="setSound">Audio/Pakura/walk.ogg</e>
 			<f>Pakura_Walk_01</f>
 			<f>Pakura_Walk_02</f>
 			<f>Pakura_Walk_03</f>
+			<e type="setSound">Audio/Pakura/walk.ogg</e>
 			<f>Pakura_Walk_04</f>
+			<f>Pakura_Walk_05</f>
+			<f>Pakura_Walk_06</f>
 		</frame>
 	</action>
 	<action name="Hurt">
@@ -75,47 +77,27 @@
 			<p type="cd">0</p>
 		</data>
 		<frame>
-			<f>Pakura_NAttack_01</f>
-			<e type="setSound">Audio/Pakura/Het.ogg</e>
-			<e type="setMove">16</e>
-			<f>Pakura_NAttack_02</f>
-			<e type="setAttackBox">l_hit</e>
-			<f>Pakura_NAttack_03</f>
-			<e type="setAttackBox">n_hit</e>
-			<f>Pakura_NAttack_04</f>
-			<e type="setSound">Audio/Pakura/Hit00.ogg</e>
-			<f>Pakura_NAttack_05</f>
-			<f>Pakura_NAttack_06</f>
-			<e type="setMove">16</e>
-			<e type="setSound">Audio/Pakura/Hat.ogg</e>
-			<f>Pakura_NAttack_07</f>
-			<e type="setAttackBox">n_hit</e>
-			<f>Pakura_NAttack_08</f>
-			<e type="setSound">Audio/Pakura/Hit01.ogg</e>
-			<e type="setAttackBox">l_hit</e>
-			<f>Pakura_NAttack_09</f>
-			<f>Pakura_NAttack_10</f>
-			<f>Pakura_NAttack_11</f>
 			<f>Pakura_NAttack_12</f>
 			<f>Pakura_NAttack_13</f>
 			<f>Pakura_NAttack_14</f>
-			<e type="setMove">5</e>
+			<e type="setMove">8</e>
 			<f>Pakura_NAttack_15</f>
 			<e type="setMove">8</e>
 			<e type="setSound">Audio/Pakura/Sek.ogg</e>
+			<e type="setSound">Audio/Pakura/Hit00.ogg</e>
 			<e type="setAttackBox">l_hit</e>
 			<f>Pakura_NAttack_16</f>
 			<e type="setSound">Audio/Pakura/Na.ogg</e>
-			<e type="setMove">-3</e>
+			<e type="setMove">8</e>
 			<e type="setAttackBox">n_hit</e>
 			<f>Pakura_NAttack_17</f>
+			<e type="setSound">Audio/Pakura/Hit01.ogg</e>
 			<e type="setAttackBox">n_hit</e>
-			<e type="setMove">-5</e>
+			<e type="setMove">4</e>
 			<f>Pakura_NAttack_18</f>
-			<e type="setMove">-8</e>
+			<e type="setMove">4</e>
 			<e type="setSound">Audio/Pakura/Wut.ogg</e>
 			<f>Pakura_NAttack_19</f>
-			<e type="setMove">-16</e>
 			<f>Pakura_NAttack_20</f>
 			<e type="setSound">Audio/Pakura/Seat.ogg</e>
 			<f>Pakura_NAttack_21</f>
@@ -123,7 +105,7 @@
 			<e type="setAttackBox">l_hit</e>
 			<f>Pakura_NAttack_22</f>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setMove">-16</e>
+			<e type="setMove">8</e>
 			<f>Pakura_NAttack_23</f>
 			<e type="setAttackBox">n_hit</e>
 			<f>Pakura_NAttack_24</f>
@@ -365,10 +347,10 @@
 			<p type="cd">15</p>
 		</data>
 		<frame>
-			<f>Pakura_Walk_01</f>
-			<f>Pakura_Walk_02</f>
-			<f>Pakura_Walk_03</f>
-			<f>Pakura_Walk_04</f>
+			<f>Pakura_StanceWalk_01</f>
+			<f>Pakura_StanceWalk_02</f>
+			<f>Pakura_StanceWalk_03</f>
+			<f>Pakura_StanceWalk_04</f>
 		</frame>
 	</action>
 	<action name="skill12">

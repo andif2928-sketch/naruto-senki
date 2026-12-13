@@ -376,6 +376,7 @@
 			<f>ImmortalSasuke_Skill12_015</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>ImmortalSasuke_Skill12_016</f>
+			<e type="setActionResume">0</e>
 		</frame>
 	</action>
 </unit>

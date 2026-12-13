@@ -432,7 +432,6 @@
 			<e type="setMon">NarutoHokageStream</e>
 			<e type="setBullet">NarutoHokageRA</e>
 			<f>NarutoHokage_Idle_03</f>
-			<e type="setDelay">10</e>
 			<f>NarutoHokage_Idle_02</f>
 			<e type="setTransform">40</e>
 			<e type="setCommand">reInvincible</e>

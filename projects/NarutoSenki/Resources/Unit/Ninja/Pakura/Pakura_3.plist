@@ -143,7 +143,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{76,96},{133,107}}</string>
+			<string>{{76,78},{133,107}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
@@ -156,7 +156,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{70,91},{157,110}}</string>
+			<string>{{70,73},{157,110}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
@@ -169,7 +169,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{34,70},{225,145}}</string>
+			<string>{{34,52},{225,145}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
@@ -182,7 +182,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{2,70},{278,155}}</string>
+			<string>{{2,52},{278,155}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
@@ -195,7 +195,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-4,70},{290,154}}</string>
+			<string>{{-4,52},{290,154}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
@@ -208,7 +208,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-2,73},{282,148}}</string>
+			<string>{{-2,55},{282,148}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
@@ -221,14 +221,14 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,75},{279,140}}</string>
+			<string>{{0,57},{279,140}}</string>
 			<key>sourceSize</key>
 			<string>{288,182}</string>
 		</dict>
 		<key>Pakura_Float_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1031},{44,64}}</string>
+			<string>{{431,798},{44,64}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -241,7 +241,7 @@
 		<key>Pakura_Hurt_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{114,938},{44,64}}</string>
+			<string>{{477,798},{44,64}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -319,7 +319,7 @@
 		<key>Pakura_KnockDown_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,804},{51,71}}</string>
+			<string>{{1027,794},{51,71}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -345,7 +345,7 @@
 		<key>Pakura_KnockDown_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{61,994},{44,64}}</string>
+			<string>{{523,816},{44,64}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -358,7 +358,7 @@
 		<key>Pakura_Lari_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1073,785},{45,73}}</string>
+			<string>{{647,752},{45,73}}</string>
 			<key>offset</key>
 			<string>{-7.5,0}</string>
 			<key>rotated</key>
@@ -371,7 +371,7 @@
 		<key>Pakura_Lari_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1008,817},{45,73}}</string>
+			<string>{{694,792},{45,73}}</string>
 			<key>offset</key>
 			<string>{-7.5,0}</string>
 			<key>rotated</key>
@@ -384,7 +384,7 @@
 		<key>Pakura_Lari_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{357,716},{45,73}}</string>
+			<string>{{819,751},{45,73}}</string>
 			<key>offset</key>
 			<string>{-7.5,0}</string>
 			<key>rotated</key>
@@ -397,7 +397,7 @@
 		<key>Pakura_Lari_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{404,716},{45,73}}</string>
+			<string>{{741,806},{45,73}}</string>
 			<key>offset</key>
 			<string>{-7.5,0}</string>
 			<key>rotated</key>
@@ -514,7 +514,7 @@
 		<key>Pakura_Laser06_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1563,575},{143,49}}</string>
+			<string>{{1418,575},{143,49}}</string>
 			<key>offset</key>
 			<string>{41,-44.5}</string>
 			<key>rotated</key>
@@ -527,7 +527,7 @@
 		<key>Pakura_Laser06_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1203,471},{264,44}}</string>
+			<string>{{596,506},{264,44}}</string>
 			<key>offset</key>
 			<string>{115.5,-41}</string>
 			<key>rotated</key>
@@ -540,7 +540,7 @@
 		<key>Pakura_Laser06_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,563},{319,32}}</string>
+			<string>{{1128,517},{319,32}}</string>
 			<key>offset</key>
 			<string>{133,-43}</string>
 			<key>rotated</key>
@@ -553,7 +553,7 @@
 		<key>Pakura_Laser07_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1418,575},{143,49}}</string>
+			<string>{{1563,575},{143,49}}</string>
 			<key>offset</key>
 			<string>{101,-3.5}</string>
 			<key>rotated</key>
@@ -566,7 +566,7 @@
 		<key>Pakura_Laser07_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{596,506},{264,44}}</string>
+			<string>{{1203,471},{264,44}}</string>
 			<key>offset</key>
 			<string>{175.5,0}</string>
 			<key>rotated</key>
@@ -579,7 +579,7 @@
 		<key>Pakura_Laser07_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1128,517},{319,32}}</string>
+			<string>{{1,563},{319,32}}</string>
 			<key>offset</key>
 			<string>{193,-2}</string>
 			<key>rotated</key>
@@ -637,14 +637,14 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{178,138},{63,79}}</string>
+			<string>{{178,19},{63,79}}</string>
 			<key>sourceSize</key>
 			<string>{430,96}</string>
 		</dict>
 		<key>Pakura_NAttack_12</key>
 		<dict>
 			<key>frame</key>
-			<string>{{65,931},{47,61}}</string>
+			<string>{{967,863},{47,61}}</string>
 			<key>offset</key>
 			<string>{-5.5,-15}</string>
 			<key>rotated</key>
@@ -657,7 +657,7 @@
 		<key>Pakura_NAttack_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{285,778},{52,61}}</string>
+			<string>{{866,793},{52,61}}</string>
 			<key>offset</key>
 			<string>{-30,-16}</string>
 			<key>rotated</key>
@@ -670,7 +670,7 @@
 		<key>Pakura_NAttack_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{169,871},{42,68}}</string>
+			<string>{{903,909},{42,68}}</string>
 			<key>offset</key>
 			<string>{-8,-11.5}</string>
 			<key>rotated</key>
@@ -696,7 +696,7 @@
 		<key>Pakura_NAttack_18</key>
 		<dict>
 			<key>frame</key>
-			<string>{{295,715},{60,61}}</string>
+			<string>{{1161,729},{60,61}}</string>
 			<key>offset</key>
 			<string>{-22,-16}</string>
 			<key>rotated</key>
@@ -709,7 +709,7 @@
 		<key>Pakura_NAttack_19</key>
 		<dict>
 			<key>frame</key>
-			<string>{{946,801},{60,56}}</string>
+			<string>{{647,694},{60,56}}</string>
 			<key>offset</key>
 			<string>{-18,-18.5}</string>
 			<key>rotated</key>
@@ -722,7 +722,7 @@
 		<key>Pakura_NAttack_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{813,691},{65,58}}</string>
+			<string>{{1027,734},{65,58}}</string>
 			<key>offset</key>
 			<string>{-17.5,-16.5}</string>
 			<key>rotated</key>
@@ -735,7 +735,7 @@
 		<key>Pakura_NAttack_23</key>
 		<dict>
 			<key>frame</key>
-			<string>{{54,817},{63,56}}</string>
+			<string>{{152,757},{63,56}}</string>
 			<key>offset</key>
 			<string>{-31.5,0.5}</string>
 			<key>rotated</key>
@@ -748,7 +748,7 @@
 		<key>Pakura_NAttack_24</key>
 		<dict>
 			<key>frame</key>
-			<string>{{54,875},{56,54}}</string>
+			<string>{{845,856},{56,54}}</string>
 			<key>offset</key>
 			<string>{-36,-16.5}</string>
 			<key>rotated</key>
@@ -793,7 +793,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{254,97},{295,149}}</string>
+			<string>{{254,147},{295,149}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -806,7 +806,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{358,56},{227,200}}</string>
+			<string>{{358,106},{227,200}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -819,7 +819,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{352,53},{235,205}}</string>
+			<string>{{352,103},{235,205}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -832,7 +832,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{194,145},{172,83}}</string>
+			<string>{{194,195},{172,83}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -845,7 +845,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{294,117},{145,116}}</string>
+			<string>{{294,167},{145,116}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -858,7 +858,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{302,119},{138,115}}</string>
+			<string>{{302,169},{138,115}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -871,7 +871,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{298,115},{143,117}}</string>
+			<string>{{298,165},{143,117}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -884,7 +884,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{298,114},{98,92}}</string>
+			<string>{{298,164},{98,92}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -897,7 +897,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{298,114},{98,92}}</string>
+			<string>{{298,164},{98,92}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -910,7 +910,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{170,139},{172,83}}</string>
+			<string>{{170,189},{172,83}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -923,7 +923,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{186,138},{184,86}}</string>
+			<string>{{186,188},{184,86}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -936,7 +936,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{178,140},{247,88}}</string>
+			<string>{{178,190},{247,88}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -949,7 +949,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{244,129},{166,101}}</string>
+			<string>{{244,179},{166,101}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -962,7 +962,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{272,111},{145,116}}</string>
+			<string>{{272,161},{145,116}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -975,7 +975,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{278,113},{138,115}}</string>
+			<string>{{278,163},{138,115}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -988,7 +988,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{274,109},{143,117}}</string>
+			<string>{{274,159},{143,117}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -1001,7 +1001,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{274,108},{98,92}}</string>
+			<string>{{274,158},{98,92}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -1014,7 +1014,7 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{274,111},{95,90}}</string>
+			<string>{{274,161},{95,90}}</string>
 			<key>sourceSize</key>
 			<string>{430,215}</string>
 		</dict>
@@ -1034,7 +1034,7 @@
 		<key>Pakura_Penghitaman_010</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1580,151},{318,56}}</string>
+			<string>{{1,414},{318,56}}</string>
 			<key>offset</key>
 			<string>{161.5,-37}</string>
 			<key>rotated</key>
@@ -1099,7 +1099,7 @@
 		<key>Pakura_Penghitaman_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,414},{318,56}}</string>
+			<string>{{1580,151},{318,56}}</string>
 			<key>offset</key>
 			<string>{161.5,-37}</string>
 			<key>rotated</key>
@@ -1112,7 +1112,7 @@
 		<key>Pakura_Skill02_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{758,712},{32,85}}</string>
+			<string>{{605,816},{32,85}}</string>
 			<key>offset</key>
 			<string>{2.5,-16}</string>
 			<key>rotated</key>
@@ -1125,7 +1125,7 @@
 		<key>Pakura_Skill02_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1080,713},{50,70}}</string>
+			<string>{{1,804},{50,70}}</string>
 			<key>offset</key>
 			<string>{5,-51}</string>
 			<key>rotated</key>
@@ -1190,7 +1190,7 @@
 		<key>Pakura_Skill02_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{119,871},{48,65}}</string>
+			<string>{{920,793},{48,65}}</string>
 			<key>offset</key>
 			<string>{10,-52.5}</string>
 			<key>rotated</key>
@@ -1268,7 +1268,7 @@
 		<key>Pakura_Skill02_17</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1198,713},{43,78}}</string>
+			<string>{{709,712},{43,78}}</string>
 			<key>offset</key>
 			<string>{5,-20.5}</string>
 			<key>rotated</key>
@@ -1281,7 +1281,7 @@
 		<key>Pakura_Skill03_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{722,712},{34,82}}</string>
+			<string>{{569,816},{34,82}}</string>
 			<key>offset</key>
 			<string>{0.5,0}</string>
 			<key>rotated</key>
@@ -1294,7 +1294,7 @@
 		<key>Pakura_Skill04_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{792,751},{36,64}}</string>
+			<string>{{639,827},{36,64}}</string>
 			<key>offset</key>
 			<string>{0,-118}</string>
 			<key>rotated</key>
@@ -1333,7 +1333,7 @@
 		<key>Pakura_Skill04_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1022,746},{49,69}}</string>
+			<string>{{596,694},{49,69}}</string>
 			<key>offset</key>
 			<string>{-6.5,-115.5}</string>
 			<key>rotated</key>
@@ -1372,7 +1372,7 @@
 		<key>Pakura_Skill04_07</key>
 		<dict>
 			<key>frame</key>
-			<string>{{231,715},{62,60}}</string>
+			<string>{{1243,682},{62,60}}</string>
 			<key>offset</key>
 			<string>{6,-121}</string>
 			<key>rotated</key>
@@ -1391,20 +1391,20 @@
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{216,220},{63,79}}</string>
+			<string>{{236,220},{63,79}}</string>
 			<key>sourceSize</key>
 			<string>{534,296}</string>
 		</dict>
 		<key>Pakura_Skill04_10</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1258,682},{61,62}}</string>
+			<string>{{1045,670},{61,62}}</string>
 			<key>offset</key>
 			<string>{0,-110}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{250,227},{61,62}}</string>
+			<string>{{236,227},{61,62}}</string>
 			<key>sourceSize</key>
 			<string>{534,296}</string>
 		</dict>
@@ -1437,7 +1437,7 @@
 		<key>Pakura_Spark01_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,980},{58,49}}</string>
+			<string>{{561,765},{58,49}}</string>
 			<key>offset</key>
 			<string>{129.5,20.5}</string>
 			<key>rotated</key>
@@ -1450,7 +1450,7 @@
 		<key>Pakura_Spark01_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1132,768},{63,53}}</string>
+			<string>{{754,751},{63,53}}</string>
 			<key>offset</key>
 			<string>{134,20.5}</string>
 			<key>rotated</key>
@@ -1463,7 +1463,7 @@
 		<key>Pakura_Spark02_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{530,694},{62,47}}</string>
+			<string>{{903,860},{62,47}}</string>
 			<key>offset</key>
 			<string>{140.5,-10.5}</string>
 			<key>rotated</key>
@@ -1476,7 +1476,7 @@
 		<key>Pakura_Spark02_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{149,757},{66,55}}</string>
+			<string>{{231,715},{66,55}}</string>
 			<key>offset</key>
 			<string>{147.5,-5.5}</string>
 			<key>rotated</key>
@@ -1489,7 +1489,7 @@
 		<key>Pakura_Spark02_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{880,749},{64,53}}</string>
+			<string>{{53,814},{64,53}}</string>
 			<key>offset</key>
 			<string>{148.5,-5.5}</string>
 			<key>rotated</key>
@@ -1502,7 +1502,7 @@
 		<key>Pakura_Spark02_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1045,610},{69,58}}</string>
+			<string>{{1047,610},{69,58}}</string>
 			<key>offset</key>
 			<string>{154,-5}</string>
 			<key>rotated</key>
@@ -1515,7 +1515,7 @@
 		<key>Pakura_Spark03_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{594,694},{62,47}}</string>
+			<string>{{433,749},{62,47}}</string>
 			<key>offset</key>
 			<string>{95.5,9.5}</string>
 			<key>rotated</key>
@@ -1528,7 +1528,7 @@
 		<key>Pakura_Spark03_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{217,777},{66,55}}</string>
+			<string>{{299,715},{66,55}}</string>
 			<key>offset</key>
 			<string>{102.5,14.5}</string>
 			<key>rotated</key>
@@ -1541,7 +1541,7 @@
 		<key>Pakura_Spark03_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1132,713},{64,53}}</string>
+			<string>{{464,694},{64,53}}</string>
 			<key>offset</key>
 			<string>{103.5,14.5}</string>
 			<key>rotated</key>
@@ -1554,7 +1554,7 @@
 		<key>Pakura_Spark03_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1116,653},{69,58}}</string>
+			<string>{{974,669},{69,58}}</string>
 			<key>offset</key>
 			<string>{109,15}</string>
 			<key>rotated</key>
@@ -1567,7 +1567,7 @@
 		<key>Pakura_Spark04_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,931},{62,47}}</string>
+			<string>{{367,771},{62,47}}</string>
 			<key>offset</key>
 			<string>{191.5,-33.5}</string>
 			<key>rotated</key>
@@ -1580,7 +1580,7 @@
 		<key>Pakura_Spark04_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{956,746},{64,53}}</string>
+			<string>{{367,716},{64,53}}</string>
 			<key>offset</key>
 			<string>{199.5,-28.5}</string>
 			<key>rotated</key>
@@ -1593,7 +1593,7 @@
 		<key>Pakura_Spark04_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{974,610},{69,58}}</string>
+			<string>{{903,673},{69,58}}</string>
 			<key>offset</key>
 			<string>{205,-28}</string>
 			<key>rotated</key>
@@ -1606,7 +1606,7 @@
 		<key>Pakura_Spark05_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{658,694},{62,47}}</string>
+			<string>{{497,749},{62,47}}</string>
 			<key>offset</key>
 			<string>{177.5,-1.5}</string>
 			<key>rotated</key>
@@ -1619,7 +1619,7 @@
 		<key>Pakura_Spark05_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{149,814},{66,55}}</string>
+			<string>{{84,757},{66,55}}</string>
 			<key>offset</key>
 			<string>{184.5,3.5}</string>
 			<key>rotated</key>
@@ -1632,7 +1632,7 @@
 		<key>Pakura_Spark05_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{464,694},{64,53}}</string>
+			<string>{{530,694},{64,53}}</string>
 			<key>offset</key>
 			<string>{185.5,3.5}</string>
 			<key>rotated</key>
@@ -1645,7 +1645,7 @@
 		<key>Pakura_Spark05_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1187,653},{69,58}}</string>
+			<string>{{813,691},{69,58}}</string>
 			<key>offset</key>
 			<string>{191,4}</string>
 			<key>rotated</key>
@@ -1654,6 +1654,58 @@
 			<string>{{352,24},{69,58}}</string>
 			<key>sourceSize</key>
 			<string>{390,114}</string>
+		</dict>
+		<key>Pakura_StanceWalk_01</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1708,575},{51,74}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{51,74}}</string>
+			<key>sourceSize</key>
+			<string>{49,72}</string>
+		</dict>
+		<key>Pakura_StanceWalk_02</key>
+		<dict>
+			<key>frame</key>
+			<string>{{974,729},{51,74}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{51,74}}</string>
+			<key>sourceSize</key>
+			<string>{49,72}</string>
+		</dict>
+		<key>Pakura_StanceWalk_03</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1190,653},{51,74}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{51,74}}</string>
+			<key>sourceSize</key>
+			<string>{49,72}</string>
+		</dict>
+		<key>Pakura_StanceWalk_04</key>
+		<dict>
+			<key>frame</key>
+			<string>{{1108,712},{51,74}}</string>
+			<key>offset</key>
+			<string>{0,0}</string>
+			<key>rotated</key>
+			<false/>
+			<key>sourceColorRect</key>
+			<string>{{-1,-1},{51,74}}</string>
+			<key>sourceSize</key>
+			<string>{49,72}</string>
 		</dict>
 		<key>Pakura_TukuLemper_01</key>
 		<dict>
@@ -1671,59 +1723,59 @@
 		<key>Pakura_Walk_01</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1708,575},{51,74}}</string>
+			<string>{{1118,653},{70,57}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{51,74}}</string>
+			<string>{{-1,-1},{70,57}}</string>
 			<key>sourceSize</key>
-			<string>{49,72}</string>
+			<string>{68,55}</string>
 		</dict>
 		<key>Pakura_Walk_02</key>
 		<dict>
 			<key>frame</key>
-			<string>{{974,670},{51,74}}</string>
+			<string>{{884,733},{65,58}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{51,74}}</string>
+			<string>{{-1,-1},{65,58}}</string>
 			<key>sourceSize</key>
-			<string>{49,72}</string>
+			<string>{63,56}</string>
 		</dict>
 		<key>Pakura_Walk_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{903,673},{51,74}}</string>
+			<string>{{970,805},{55,56}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{51,74}}</string>
+			<string>{{-1,-1},{55,56}}</string>
 			<key>sourceSize</key>
-			<string>{49,72}</string>
+			<string>{53,54}</string>
 		</dict>
 		<key>Pakura_Walk_04</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1027,670},{51,74}}</string>
+			<string>{{974,610},{71,57}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-1,-1},{51,74}}</string>
+			<string>{{-1,-1},{71,57}}</string>
 			<key>sourceSize</key>
-			<string>{49,72}</string>
+			<string>{69,55}</string>
 		</dict>
 		<key>Pakura_Walk_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{84,757},{63,58}}</string>
+			<string>{{1094,788},{63,58}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -1736,7 +1788,7 @@
 		<key>Pakura_Walk_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{217,834},{55,57}}</string>
+			<string>{{788,826},{55,57}}</string>
 			<key>offset</key>
 			<string>{0,0}</string>
 			<key>rotated</key>
@@ -1754,7 +1806,7 @@
 		<key>realTextureFileName</key>
 		<string>Pakura_3.png</string>
 		<key>size</key>
-		<string>{2048,1097}</string>
+		<string>{2048,979}</string>
 		<key>textureFileName</key>
 		<string>Pakura_3.png</string>
 	</dict>

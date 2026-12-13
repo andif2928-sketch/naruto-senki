@@ -9,10 +9,7 @@ import render_name_plate as R  # noqa: E402
 
 V6_PLATES = (
     ("Kawaki", "カワキ", "KAWAKI"),
-    ("KawakiAdult", "カワキ", "KAWAKI ADULT"),
     ("Mitsuki", "ミツキ", "MITSUKI"),
-    ("OugaYatsume", "オウガ ヤツメ", "OUGA YATSUME"),
-    ("Matsuri", "マツリ", "MATSURI"),
 )
 
 

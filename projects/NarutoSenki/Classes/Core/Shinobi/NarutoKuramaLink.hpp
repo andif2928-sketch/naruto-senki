@@ -1,6 +1,5 @@
 #pragma once
 #include "GenericShinobi.hpp"
-#include "Utils/FormSheets.hpp"
 
 /**
  * NarutoKuramaLink — own class (player and COM). AI: data-driven GenericShinobi profile built
@@ -142,7 +141,6 @@ public:
 			if (!_inKuramaMode)
 			{
 				_inKuramaMode = true;
-				formsheets::prefetch(HeroEnum::FinalNaruto);
 				if (skillSPC1Array)
 					setIdleAction(createAnimation(skillSPC1Array, 8, true, false));
 				if (skillSPC2Array)
@@ -218,7 +216,6 @@ public:
 			if (_state != State::DEAD)
 			{
 				setSkillEffect("smk2");
-				setSound("Audio/NarutoKuramaLink/KURAMA.ogg");
 				setTransform();
 				if (_state != State::DEAD)
 				{

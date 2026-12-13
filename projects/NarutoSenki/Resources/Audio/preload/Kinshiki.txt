@@ -1,0 +1,16 @@
+Audio/Kinshiki/Kinshiki_dead.ogg
+Audio/Kinshiki/nslash1.ogg
+Audio/Kinshiki/nslash2.ogg
+Audio/Kinshiki/nslash3.ogg
+Audio/Kinshiki/EX_3_3.ogg
+Audio/Kinshiki/2.ogg
+Audio/Kinshiki/21.ogg
+Audio/Kinshiki/ES3_1.ogg
+Audio/Kinshiki/ES3.ogg
+Audio/Kinshiki/ES4_1.ogg
+Audio/Kinshiki/UsR_s3_02.ogg
+Audio/Kinshiki/susanoSword.ogg
+Audio/Kinshiki/SFX_Skill04_05.ogg
+Audio/Kinshiki/Kiero.ogg
+Audio/Effect/combo2.ogg
+Audio/Intro/Kinshiki.ogg

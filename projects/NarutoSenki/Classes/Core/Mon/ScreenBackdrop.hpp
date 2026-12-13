@@ -12,8 +12,7 @@
  * that panorama is centred on the screen. The other frames (the opening curtain) keep their
  * placement relative to it. Drawn just above the map, behind every unit. No hitboxes.
  *
- * Art whose edges fade to transparent (OugaYatsume dimension, Mon OugaYatsumeDogOugaDm1 /
- * OugaYatsumeOugaDm2) declares the faded band in its Idle data,
+ * Art whose edges fade to transparent (an imported dimension backdrop) declares the faded band in its Idle data,
  *   <p type="backdropInset">left,right,top,bottom</p>   (px of the reference frame's rect)
  * and only the opaque core inside it is scaled to cover the view.
  *

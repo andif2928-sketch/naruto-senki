@@ -79,7 +79,7 @@ class AvatarTest(unittest.TestCase):
         import narsen_lint as L
 
         raw = json.loads((Path(__file__).resolve().parent.parent / "user_hero_faces.json").read_text(encoding="utf-8"))
-        for hero in ("Kawaki", "KawakiAdult", "Mitsuki", "OugaYatsume", "Matsuri"):
+        for hero in ("Kawaki", "Mitsuki"):
             self.assertIn(hero, raw)
             self.assertEqual(len(raw[hero]), 4, hero)
             self.assertEqual(raw[hero][3], "heroes", hero)
