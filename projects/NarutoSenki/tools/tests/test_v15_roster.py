@@ -65,7 +65,8 @@ class V15RosterTests(unittest.TestCase):
             alpha = sprite.getchannel("A").crop((x - 26, y - 85, x + 24, y))
             return {i for i, value in enumerate(alpha.tobytes()) if value == 255}
 
-        pose = silhouette("Indra_Skill03_018")
+        self.assertEqual(sequence[-3:], ["Indra_Idle_01", "Indra_Idle_02", "Indra_Idle_01"])
+        pose = silhouette("Indra_Idle_01")
         self.assertGreater(len(pose), 1000)
         for name in sequence[-6:-3]:
             with self.subTest(frame=name):

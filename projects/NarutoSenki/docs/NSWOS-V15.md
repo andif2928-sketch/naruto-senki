@@ -31,7 +31,7 @@ Gunakan salinan kerja dari `~/Downloads/1/Sprite Character V15`. Pertahankan fol
 ./tools/narsen import "$T/Shibi Aburame" --unit Hinata/Hinata.xml=Shibi --max-actions Shibi:13
 ```
 
-Saat mengimpor ulang S5 Indra, periksa juga piksel pada `Indra_G05_Skill05_018` hingga `020`. Sprite sumber memuat Sasuke di balik Susanoo. Ketiga frame ini sekarang menampilkan pose `Indra_Skill03_018` pada koordinat kaki yang sama dengan frame berikutnya. Pertahankan tiga frame akhir milik Indra, waktu sembilan hit dan lima hit ArrowImpact. Jalankan tes siluet di `test_v15_roster.py`.
+Saat mengimpor ulang S5 Indra, periksa juga piksel pada `Indra_G05_Skill05_018` hingga `020`. Sprite sumber memuat Sasuke di balik Susanoo. Ketiga frame ini sekarang menampilkan pose `Indra_Idle_01` pada koordinat kaki yang sama dengan frame berikutnya. Setelah Susanoo menghilang, pakai urutan idle 01 → 02 → 01 tanpa gerakan tangan S3. Pertahankan waktu sembilan hit dan lima hit ArrowImpact. Jalankan tes siluet di `test_v15_roster.py`.
 
 S2 Indra memakai jeda 5 saat segel. Kurotsuchi memakai satu CutIn S5, damage S1/S3 aktif dan S5 sebesar 1006 per hit. Hapus addHP saat berjalan. Pastikan idle Shibi bebas dari addHP dan setCounter. Cooldown S1–S5 adalah 10, 15, 25, 1, 1. Jalankan balance.py --fit, ai_profile.py dan compress_hero_audio.py --manifest, lalu uji regresi test_v15_roster.py.
 
