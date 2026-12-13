@@ -217,7 +217,9 @@ def _num(x):
         return 0.0
 
 
-def summon_damage(name, depth=0):
+def summon_damage(name, stack=()):
+    if name in stack:
+        return 0.0
     for path in (os.path.join(ROOT, "Mon", name + ".xml"), os.path.join(ROOT, "Projectile", name + ".xml")):
         root = _load(path)
         if root is None:
@@ -229,8 +231,8 @@ def summon_damage(name, depth=0):
             v = _num(p.get("attackValue"))
             hits = sum(1 for t, _ in ev if t == "setAttackBox")
             dmg = v * min(hits, MULTI_HIT_CAP.get(name, hits))
-            if depth < 1:
-                dmg += sum(summon_damage(x, depth + 1) for t, x in ev if t in ("setMon", "setBullet"))
+            dmg += sum(summon_damage(x, stack + (name,)) for t, x in ev
+                       if t in ("setMon", "setDMon", "setBullet"))
             best = max(best, dmg)
         return best
     return 0.0
@@ -307,6 +309,11 @@ def skill_up_damage(acts, skill):
     return extra
 
 
+def burn_damage(events):
+    """ob_hit refreshes five one-second ticks. Do not multiply by box count."""
+    return 200 * 5 if ("setAttackBox", "ob_hit") in events else 0
+
+
 def extra_damage(hero, acts, skill):
     """Damage a skill deals through the hero's summon / stance / skill buff (not its own hits)."""
     p, ev = acts[skill]
@@ -315,7 +322,7 @@ def extra_damage(hero, acts, skill):
     dmg = sum(clone_damage(hero, _num(x), nattack_value, cd, skill) for t, x in ev if t == "setClone")
     dmg += sum(spawn_damage(x, nattack_value, cd) for t, x in ev if t == "setSpawn")
     dmg += sum(mon_attack_damage(hero, _num(x)) for t, x in ev if t == "setMonAttack")
-    return dmg + skill_up_damage(acts, skill)
+    return dmg + skill_up_damage(acts, skill) + burn_damage(ev)
 
 
 def _hero_root(hero):
@@ -465,6 +472,30 @@ def cc_flags(hero, skill):
     return tuple(f[1:] for f in CC_FLAGS if flags & ap.FLAG_BIT[f])
 
 
+def attack_boxes(events, stack=()):
+    """Hit events including nested nAttack casts, once per spawn and without cycles."""
+    import ai_profile as ap
+    for kind, name in events:
+        if kind == "setAttackBox":
+            yield name
+        elif kind in ("setMon", "setDMon", "setBullet"):
+            key = ("Projectile" if kind == "setBullet" else "Mon", name)
+            if key in stack:
+                continue
+            root = ap.load(*key)
+            if root is not None:
+                sub = ap.actions(root).get("nAttack", ({}, []))[1]
+                yield from attack_boxes(sub, stack + (key,))
+
+
+def control_hits(events):
+    # CharacterBase::acceptAttack. o2/ct2/ct3 stun for 1s, ob stuns for 2s.
+    # Plain launches and hg_hit (aliased to c_hit) do not trigger this cap.
+    return set(attack_boxes(events)) & {
+        "o2_hit", "ob_hit", "ct2_hit", "ct3_hit", "s_hit", "ab_hit", "ts_hit", "sl_hit", "ct_hit",
+    }
+
+
 def base_target(hero, skill):
     skills, o1, o2 = CURVES[HEROES[hero]]
     factor = {"skill04": o1, "skill05": o2}.get(skill, skills)
@@ -473,7 +504,12 @@ def base_target(hero, skill):
 
 def target(hero, skill):
     t = base_target(hero, skill)
-    return t * CC_DISCOUNT if cc_flags(hero, skill) else t
+    return t * CC_DISCOUNT if has_control(hero, skill) else t
+
+
+def has_control(hero, skill):
+    # Preserve the original direct-skill budgets, including utility classifications.
+    return bool(cc_flags(hero, skill) or control_hits(_actions(_hero_root(hero))[skill][1]))
 
 
 def effective(stats, skill):
@@ -497,7 +533,7 @@ def check(hero):
         e = effective(stats, k)
         if e < UTILITY_FRAC * t and not is_stance_skill(hero, k):
             continue  # buff / control / heal skill: its value is not damage
-        if abs(e - t) > TOLERANCE * t:
+        if abs(e - t) > TOLERANCE * t or (has_control(hero, k) and e > 0.90 * base_target(hero, k)):
             bad.append((k, round(e), round(t)))
     return bad
 
@@ -603,7 +639,7 @@ def fit(hero):
     for k in SKILLS:
         t, e = target(hero, k), effective(stats, k)
         # CC skills must land within 0.80-0.90 of the undiscounted target, so fit them tightly.
-        band = 0.04 * base_target(hero, k) if cc_flags(hero, k) else TOLERANCE * t * 0.5
+        band = 0.04 * base_target(hero, k) if has_control(hero, k) else TOLERANCE * t * 0.5
         if (e < UTILITY_FRAC * t and not is_stance_skill(hero, k)) or abs(e - t) <= band:
             continue
         p, ev = acts[k]

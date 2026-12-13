@@ -40,7 +40,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">91</p>
+			<p type="attackValue">69</p>
 			<p type="attackRangeX">320</p>
 			<p type="attackRangeY">128</p>
 			<p type="cd">0</p>

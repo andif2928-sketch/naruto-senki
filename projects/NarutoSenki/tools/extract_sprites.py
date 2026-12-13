@@ -84,7 +84,10 @@ def normalize_frame(data: dict):
         rotated = bool(data.get("rotated", False))
         sw, sh = parse_point_str(data.get("sourceSize", f"{{{w},{h}}}"))
         if "offset" in data:
-            ox, oy = (_floats(data["offset"]) + [0, 0])[:2]
+            # Hiruko's source atlas writes 109.5 as 109-.5. The stray 5 must
+            # never displace the actual Y offset in the second coordinate.
+            offset = re.sub(r"(?<=\d)-\.(?=\d)", ".", data["offset"])
+            ox, oy = (_floats(offset) + [0, 0])[:2]
         elif "sourceColorRect" in data:
             # no offset key: derive it from sourceColorRect (top-left, y down)
             cx, cy, _, _ = _floats(data["sourceColorRect"])[:4]

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <unit>
 	<action name="Idle">
 		<data>
@@ -344,51 +344,49 @@
 	</action>
 	<action name="skill05">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">909</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">40</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">1148</p>
+			<p type="attackRangeX">32</p>
+			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setCommand">setInvincible</e>
+			<f>SasukeRinnegan_FinalArrow_01</f>
 			<e type="setSound">Audio/SasukeRinnegan/sasuje_0_95.ogg</e>
-			<e type="setSound">Audio/SasukeRinnegan/nnj_5_32.ogg</e>
-			<f>SasukeRinnegan_Skill05_01</f>
-			<e type="setAttackBox">o_hit</e>
-			<f>SasukeRinnegan_Skill05_02</f>
-			<f>SasukeRinnegan_Skill05_03</f>
-			<f>SasukeRinnegan_Skill05_04</f>
-			<f>SasukeRinnegan_Skill05_05</f>
-			<f>SasukeRinnegan_Skill05_06</f>
-			<f>SasukeRinnegan_Skill05_07</f>
-			<f>SasukeRinnegan_Skill05_08</f>
-			<f>SasukeRinnegan_Skill05_09</f>
-			<f>SasukeRinnegan_Skill05_010</f>
+			<f>SasukeRinnegan_FinalArrow_02</f>
+			<f>SasukeRinnegan_FinalArrow_03</f>
+			<f>SasukeRinnegan_FinalArrow_04</f>
+			<e type="setSound">Audio/SasukeRinnegan/FinalSusano.ogg</e>
+			<f>SasukeRinnegan_FinalArrow_05</f>
 			<e type="setOugis">10</e>
-			<f>SasukeRinnegan_Skill05_011</f>
-			<f>SasukeRinnegan_Skill05_012</f>
-			<e type="setSound">Audio/SasukeRinnegan/nnj_1_20.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>SasukeRinnegan_Skill05_013</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_014</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_015</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_016</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_017</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_018</f>
-			<f>SasukeRinnegan_Skill05_019</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_020</f>
-			<f>SasukeRinnegan_Skill05_021</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>SasukeRinnegan_Skill05_022</f>
-			<f>SasukeRinnegan_Skill05_023</f>
-			<e type="setMon">SasukeRinneganSakuraBom</e>
+			<f>SasukeRinnegan_FinalArrow_06</f>
+			<f>SasukeRinnegan_FinalArrow_07</f>
+			<f>SasukeRinnegan_FinalArrow_08</f>
+			<e type="setSound">Audio/SasukeRinnegan/FinalArrow.ogg</e>
+			<f>SasukeRinnegan_FinalArrow_09</f>
+			<f>SasukeRinnegan_FinalArrow_10</f>
+			<f>SasukeRinnegan_FinalArrow_11</f>
+			<f>SasukeRinnegan_FinalArrow_12</f>
+			<e type="setSound">Audio/SasukeRinnegan/FinalDamageArrow.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_13</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_14</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_15</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_16</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_17</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_18</f>
+			<e type="setSound">Audio/SasukeRinnegan/FinalS5.ogg</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_19</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>SasukeRinnegan_FinalArrow_20</f>
+			<e type="setMon">SasukeRinneganFinalArrowImpact</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>

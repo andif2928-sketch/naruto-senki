@@ -731,7 +731,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
                 im = Image.open(half_src).convert("RGBA")
                 if im.getbbox():
                     im = im.crop(im.getbbox())
-                if unit == "KinkakuGinkaku":
+                if unit == "KinkakuGinkaku" and im.width < 1140:
                     from nswos_user_cutin import xbr_upscale_rgba
                     im = xbr_upscale_rgba(im, factor=3, cas_strength=0.65)
                 elif unit in ("Akatsuchi", "DanzoAwakened"):

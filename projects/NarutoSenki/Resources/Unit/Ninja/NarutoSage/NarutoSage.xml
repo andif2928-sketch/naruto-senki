@@ -110,7 +110,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">87</p>
+			<p type="attackValue">74</p>
 			<p type="attackRangeX">90</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">8</p>
@@ -283,7 +283,7 @@ kagebunshin
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">106</p>
+			<p type="attackValue">90</p>
 			<p type="attackRangeX">108</p>
 			<p type="attackRangeY">62</p>
 			<p type="cd">1</p>
