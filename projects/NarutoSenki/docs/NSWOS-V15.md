@@ -1,6 +1,6 @@
 # Roster V15 · 13 Desember 2026
 
-Ada 118 karakter pilihan dalam lima halaman. Dua diamond kosong di akhir halaman kelima tetap terlihat. Baris Jinchuriki tetap di awal halaman ketiga. Mangetsu kembali dengan kit V15 dan berdampingan dengan kelompok Kiri. Kurotsuchi berada di sebelah Akatsuchi, Shibi di kelompok Konoha dan Indra di sebelah Ashura.
+Kelima halaman terisi penuh dengan 120 karakter. Code dan Eida berada di samping Delta pada halaman 5. Baris Jinchuriki tetap di awal halaman ketiga. Mangetsu kembali dengan kit V15 dan berdampingan dengan kelompok Kiri. Kurotsuchi berada di sebelah Akatsuchi, Shibi di kelompok Konoha dan Indra di sebelah Ashura.
 
 ## Skin dan arsip
 
@@ -31,7 +31,9 @@ Gunakan salinan kerja dari `~/Downloads/1/Sprite Character V15`. Pertahankan fol
 ./tools/narsen import "$T/Shibi Aburame" --unit Hinata/Hinata.xml=Shibi --max-actions Shibi:13
 ```
 
-Setelah impor, pertahankan animasi Indra sendiri untuk tiga frame akhir S5, timing sembilan hit dan lima hit ArrowImpact. S2 Indra memakai jeda 5 saat segel. Kurotsuchi memakai satu CutIn S5, damage S1/S3 aktif dan S5 sebesar 1006 per hit. Hapus addHP saat berjalan. Pastikan idle Shibi bebas dari addHP dan setCounter. Cooldown S1–S5 adalah 10, 15, 25, 1, 1. Jalankan balance.py --fit, ai_profile.py dan compress_hero_audio.py --manifest, lalu uji regresi test_v15_roster.py.
+Saat mengimpor ulang S5 Indra, periksa juga piksel pada `Indra_G05_Skill05_018` hingga `020`. Sprite sumber memuat Sasuke di balik Susanoo. Ketiga frame ini sekarang menampilkan pose `Indra_Idle_01` pada koordinat kaki yang sama dengan frame berikutnya. Setelah Susanoo menghilang, pakai urutan idle 01 → 02 → 01 tanpa gerakan tangan S3. Pertahankan waktu sembilan hit dan lima hit ArrowImpact. Jalankan tes siluet di `test_v15_roster.py`.
+
+S2 Indra memakai jeda 5 saat segel. Kurotsuchi memakai satu CutIn S5, damage S1/S3 aktif dan S5 sebesar 1006 per hit. Hapus addHP saat berjalan. Pastikan idle Shibi bebas dari addHP dan setCounter. Cooldown S1–S5 adalah 10, 15, 25, 1, 1. Jalankan balance.py --fit, ai_profile.py dan compress_hero_audio.py --manifest, lalu uji regresi test_v15_roster.py.
 
 ## Visual dan kredit
 
@@ -54,3 +56,26 @@ done
 - Obito Kid dan Kakashi Kid mempertahankan suara kalah Ninja Pixel. Kakashi Kid memakai Hurt dari Kakashi dewasa serta efek dash dan thunder_effect untuk mengganti effect_sound22 dan effect_sound35.
 - Dogs2 dan Paku2 pada S1 serta Raiju pada S5 menggunakan behaviour Effect untuk menjalankan nAttack sekali hingga setDetonation. Delay negatif Paku2 diganti satu frame. Ketiga hero menggunakan profil one_form di balance.py.
 - Potret memakai gambar *_ninja4.png dari paket. Ikon dibuat lewat ChatGPT di Project Narsen memakai referensi frame dan gaya NSWOS, kemudian diproses dengan make_skill_icons.py --padding 0.12.
+
+## Pembaruan seleksi dan Mecha Naruto
+
+MechaNaruto berada di halaman 2 slot 16 sebagai karakter mandiri. Kelas, empat atlas, XML 13 aksi, suara battle, ikon dan CutIn berasal dari versi proyek sebelum commit `2d4179f4`. Pertahankan batas jangkauan di `Classes/Core/Shinobi/MechaNaruto.hpp`. Tobirama Ronin Samurai tetap skin Tobirama.
+
+Untuk MechaNaruto, Jugo, Rasa dan Raikage3, Character Select memakai empat klip Jepang per hero dari MP3 pengguna. Sumber, waktu potong dan SHA-256 ada di `NARSEN/raw_assets/voice_library/<Hero>/manifest.json`. File datar adalah cadangan intro pertama. Jangan pulihkan empat suara Jugo versi lama karena berisi dialog Yugito. Kurotsuchi sengaja tanpa intro. Akatsuchi dan UzumakiMito menunggu rekaman yang sesuai.
+
+Atur framing seleksi di `previewFit` dalam `lua/ui/NswosSelect.lua` dan framing detail di `detailFit` dalam `lua/ui/SkillLayer.lua`. Posisi horizontal COM dicerminkan. Penyesuaian ini tidak mengubah gambar layar hasil.
+
+## Paket Kakashi dan Hiruko
+
+Sumber Kakashi adalah folder `Kakashi By Dede Rustandi` dan Hiruko memakai `HirukoNewSound`. Siapkan salinan kerja di `$T`, perbaiki kapitalisasi audio dan nama efek sesuai pemilik. Kedua paket tidak menyertakan intro khusus. Gunakan suara Kakashi dari `Kakashi1_skill4.ogg` dan Hiruko dari `Hiruko_Skill02.wav` untuk Character Select. Keluarkan efek kabut merah hitam `DeidaraBom` dari paket Hiruko dan referensi frame kabut dari PetirViral. Jangan mengganti kabut dengan frame kosong atau delay.
+
+```bash
+./tools/narsen import "$T/Kakashi" --unit Jugo/Jugo.xml=Kakashi --replace --max-actions Kakashi:13 --stats-from Kakashi:Kakashi
+./tools/narsen import "$T/Hiruko" --unit Pain/Pain.xml=Hiruko --replace --max-actions Hiruko:13 --stats-from Hiruko:Hiruko
+```
+
+Kedua karakter memakai GenericShinobi dengan 13 aksi. Periksa kembali damage dan cooldown setelah impor. Sheet ikon ada di `raw_assets/branding/skill_icons/`. Gunakan `make_skill_icons.py` dengan `--padding 0.12`. Arsip audio sebelum penyesuaian volume dan aset yang diganti ada di `NARSEN/archive/nswos-2026-12-13-kit/`.
+
+## Idle Pakura
+
+`Pakura_Hover_0` hingga `Pakura_Hover_6` di `Pakura_3.plist` berbagi satu pose mengambang dengan kedua tangan terbuka. Offset mengatur gerak naik turun. `Pakura_Idle_01` hingga `04` dengan bola api tetap dipakai oleh stance S3. Simpan pose idle terpisah dari `Pakura_Skill02_16` yang mengulurkan tangan ke depan. Sumber pose dan cadangan atlas sebelum koreksi tersimpan di `NARSEN/archive/nswos-2026-12-13-kit/poses/`.

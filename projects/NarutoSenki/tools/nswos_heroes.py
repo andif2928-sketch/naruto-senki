@@ -500,10 +500,13 @@ SLAIN_TUNE = {
     "Shisui": (0.90, -10, 4), "Pain": (0.78, -16, -6), "MomoshikiImmortal": (0.80, -12, 6), "PainRoninSamurai": (0.7, 0, 4), "TobiramaRoninSamurai": (0.80, 0, 4), "Rin": (0.83, 0, 0),
     "Pakura": (0.83, 0, 2), "MenmaUnmasked": (0.70, 0, 4),
     "Asuma": (0.94, 0, 0), "ShindenSasuke": (0.88, 0, 0), "KabutoSageMode": (0.86, 0, 2),
+    "Eida": (0.78, 0, 2),
     "Hiruko": (0.88, 0, 2),
+    "MechaNaruto": (0.85, 0, 4),
     "JinpachiMunashi": (0.85, 0, 2),
     "NarutoSage": (0.75, 0, 0),
     "NarutoKCM": (0.75, 0, 0),
+    "Boruto": (0.76, 0, 2),
 }
 
 

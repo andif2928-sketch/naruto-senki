@@ -175,10 +175,10 @@ function NswosStageSelect.create(opts)
         audio.preloadSound(ns.music.START_MUSIC)
     end
 
-    local confirming = false
+    local confirming, rolling = false, false
     local actionMenu
-    local function confirmMap(mapId)
-        if confirming then return end
+    local function confirmMap(mapId, fromRandom)
+        if confirming or rolling then return end
         confirming = true
         if actionMenu then actionMenu:setEnabled(false) end
         local seal = nswos.sprite('select/picked', 0.56, display.cx + previewW / 2 - 44 * k, previewY - previewH / 2 + 40 * k)
@@ -191,10 +191,42 @@ function NswosStageSelect.create(opts)
         -- follows when the loading screen appears (LoadLayer::playStartJingle)
         audio.stopMusic()
         audio.stopAllSounds()
-        nswos.playUiSfx('confirm')
+        if fromRandom then
+            nswos.playUiSfx('confirm_seal')
+        else
+            nswos.playUiSfx('confirm')
+        end
         parent:performWithDelay(function()
             if opts.onConfirm then opts.onConfirm(mapId, layer) end
-        end, 0.7)
+        end, fromRandom and 0.95 or 0.7)
+    end
+
+    -- Only the final ID is published to the offline selector / online host.
+    -- Schedule on the modal so teardown cancels pending ticks.
+    local function rollRandom()
+        rolling = true
+        actionMenu:setEnabled(false)
+        nswos.playUiSfx('click')
+        selector:setPosition(cellPos(31))
+        local last = selectedId
+        local function tick(step)
+            local id = math.random(1, 30)
+            if id == last then id = id % 30 + 1 end
+            last = id
+            selector:setPosition(cellPos(id))
+            applyBigPreview(id, false)
+            if step == 10 then
+                selectedId = id
+                if opts.onSelect then opts.onSelect(id) end
+                rolling = false
+                confirmMap(id, true)
+                return
+            end
+            -- Timed clicks use the actual animation interval, independent of CPU time.
+            if save.isVoice() then audio.playSound('Audio/Menu/select.ogg') end
+            layer:performWithDelay(function() tick(step + 1) end, 0.08 + step * step * 0.002)
+        end
+        layer:performWithDelay(function() tick(1) end, 0.12)
     end
 
     local initialCell = 1
@@ -226,7 +258,8 @@ function NswosStageSelect.create(opts)
         item:setPosition(x, y)
         if mapId ~= nil then
             item:registerScriptTapHandler(function()
-                if confirming then return end
+                if confirming or rolling then return end
+                if mapId == 0 then rollRandom() return end
                 if mapId == selectedId then
                     confirmMap(selectedId)
                     return
@@ -248,7 +281,7 @@ function NswosStageSelect.create(opts)
 
     if opts.showBack and opts.onCancel then
         local back = ui.newMenu({nswos.imageItem('menu/back_btn', 0.12, function()
-            if confirming then return end
+            if confirming or rolling then return end
             nswos.playUiSfx('cancel')
             opts.onCancel(layer)
         end)})
@@ -260,6 +293,6 @@ function NswosStageSelect.create(opts)
     if opts.onSelect then opts.onSelect(selectedId) end
     applyBigPreview(selectedId, false)
     selector:setPosition(cellPos(initialCell))
-    layer.isConfirming = function() return confirming end
+    layer.isConfirming = function() return confirming or rolling end
     return layer
 end

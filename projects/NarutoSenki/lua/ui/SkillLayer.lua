@@ -19,6 +19,7 @@ local transformList = {
     ['Danzo'] = 'DanzoAwakened',
     ['NarutoHokage'] = 'NarutoBaryon',
     ['Momoshiki'] = 'MomoshikiImmortal',
+    ['Boruto'] = 'Borushiki',
     ['Borushiki'] = 'BorutoTBV',
     ['Kabuto'] = 'KabutoSageMode',
     ['Pain'] = 'PainBreakArmor',
@@ -56,6 +57,15 @@ end
 function SkillLayer:create(selectLayer) return SkillLayer.new(selectLayer) end
 
 -- Layout (design units): character card on the left, info column on the right.
+-- The skill card clips a top-anchored portrait, unlike the selection screen.
+local detailFit = {
+    NarutoKCM = { scale = 1, x = 13, y = 0 },
+    Hashirama = { scale = 1, x = 0, y = -15 },
+    MinatoEdoKcm = { scale = 1.36, x = 0, y = 6 },
+    Darui = { scale = 1, x = -10, y = 0 },
+    Kinshiki = { scale = 1.12, x = 0, y = 34 },
+}
+
 local CARD_W, CARD_H = 224, 268
 local INFO_W = 214
 local GAP = 16
@@ -193,32 +203,22 @@ function SkillLayer:initInterface()
         }
         local uiName = HALF_ALIAS[hero] or hero
         local key = 'hero/half/' .. tostring(uiName)
-        if NswosAssets and NswosAssets.ratio and NswosAssets.ratio[key] then
-            local sp = nswos.sprite(key, 1.0)
-            if sp then
-                local sz = sp:getContentSize()
-                sp:setAnchorPoint(0.5, 1)
-                sp:setPosition(L.cardCX, L.cardTop - 22)
-                local targetH = portH * 1.48
-                sp:setScale(math.min(targetH / math.max(1, sz.height), (CARD_W - 12) / math.max(1, sz.width * 0.72)))
-                self._portraitClipper:addChild(sp, 1)
-                self._heroFull = sp
-                return
-            end
+        if not (NswosAssets and NswosAssets.ratio) then return end
+        local sp = NswosAssets.ratio[key] and nswos.sprite(key, 1.0)
+        local fit = detailFit[uiName]
+        if not sp and NswosAssets.ratio['hero/half/Naruto'] then
+            sp = nswos.sprite('hero/half/Naruto', 1.0)
+            fit = nil
         end
-        local fallbackKey = 'hero/half/Naruto'
-        if NswosAssets and NswosAssets.ratio and NswosAssets.ratio[fallbackKey] then
-            local sp = nswos.sprite(fallbackKey, 1.0)
-            if sp then
-                local sz = sp:getContentSize()
-                sp:setAnchorPoint(0.5, 1)
-                sp:setPosition(L.cardCX, L.cardTop - 22)
-                local targetH = portH * 1.48
-                sp:setScale(math.min(targetH / math.max(1, sz.height), (CARD_W - 12) / math.max(1, sz.width * 0.72)))
-                self._portraitClipper:addChild(sp, 1)
-                self._heroFull = sp
-            end
-        end
+        if not sp then return end
+        local sz = sp:getContentSize()
+        sp:setAnchorPoint(0.5, 1)
+        local scale = math.min(portH * 1.48 / math.max(1, sz.height),
+                               (CARD_W - 12) / math.max(1, sz.width * 0.72))
+        sp:setPosition(L.cardCX + (fit and fit.x or 0), L.cardTop - 22 + (fit and fit.y or 0))
+        sp:setScale(scale * (fit and fit.scale or 1))
+        self._portraitClipper:addChild(sp, 1)
+        self._heroFull = sp
     end
     self._applyCardPortrait = applyCardPortrait
     applyCardPortrait(self.selectHero)

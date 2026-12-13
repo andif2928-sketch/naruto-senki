@@ -7,9 +7,8 @@ Team = {
     Konoha      = 'Konoha'
 }
 
-local _None = 'None'
 
--- Five 24-slot pages. Empty diamonds stay visible and cannot be selected.
+-- Five 24-slot pages. All slots are occupied.
 ns.CharactersLayout = {
     -- Page 1: Konoha
     'NarutoKuramaLink', 'Sakura',   'Sai',          'Kakashi',      'Lee',          'Neji',         'Tenten',       'Guy',
@@ -18,7 +17,7 @@ ns.CharactersLayout = {
 
     -- Page 2: Akatsuki, Obito forms, Sunagakure & Team Taka
     'Itachi',       'Kisame',       'Deidara',      'Sasori',       'Kakuzu',       'Hidan',        'Konan',        'Pain',
-    'ObitoWar', 'ObitoRikudou', 'Zetsu', 'Juzo', 'PainChikusudo', 'Nagato', 'Hanzo', 'Hiruko',
+    'ObitoWar', 'ObitoRikudou', 'Zetsu', 'Juzo', 'Nagato', 'Hanzo', 'Hiruko', 'MechaNaruto',
     'Kankuro', 'Temari', 'Chiyo', 'Rasa', 'ImmortalSasuke', 'Suigetsu', 'Karin', 'Jugo',
 
     -- Page 3
@@ -32,9 +31,9 @@ ns.CharactersLayout = {
     'Kimimaro', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'MadaraEMS', 'Izuna', 'Shisui',
 
     -- Page 5
-    'Borushiki', 'Sarada', 'Mitsuki', 'Kawaki', 'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'KashinKoji',
+    'Boruto', 'Sarada', 'Mitsuki', 'Kawaki', 'KonohamaruAdult', 'NarutoHokage', 'ShindenSasuke', 'KashinKoji',
     'Kaguya', 'Hagoromo', 'Hamura', 'Indra', 'Ashura', 'Toneri', 'Momoshiki', 'Kinshiki',
-    'Urashiki', 'Isshiki', 'Delta', 'KakashiKid', 'ObitoKid', 'Rin', _None, _None,
+    'Urashiki', 'Isshiki', 'Delta', 'Code', 'Eida', 'KakashiKid', 'ObitoKid', 'Rin',
 }
 
 -- Centralized section & label metadata per page for SelectLayer UI
@@ -56,7 +55,7 @@ ns.RosterPages = {
         title = 'AKATSUKI & ALLIES',
         sections = {
             { row = 0, col = 0, cols = 8, label = 'AKATSUKI' },
-            { row = 1, col = 0, cols = 8, label = 'OBITO & THE PATHS' },
+            { row = 1, col = 0, cols = 8, label = 'OBITO & ALLIES' },
             { row = 2, col = 0, cols = 4, label = 'SUNAGAKURE' },
             { row = 2, col = 4, cols = 4, label = 'TEAM TAKA' },
         },
@@ -85,8 +84,8 @@ ns.RosterPages = {
         sections = {
             { row = 0, col = 0, cols = 8, label = 'NEW ERA' },
             { row = 1, col = 0, cols = 8, label = 'OTSUTSUKI' },
-            { row = 2, col = 0, cols = 3, label = 'OTSUTSUKI & KARA' },
-            { row = 2, col = 3, cols = 3, label = 'TEAM MINATO' },
+            { row = 2, col = 0, cols = 5, label = 'OTSUTSUKI & KARA' },
+            { row = 2, col = 5, cols = 3, label = 'TEAM MINATO' },
         },
     },
 }

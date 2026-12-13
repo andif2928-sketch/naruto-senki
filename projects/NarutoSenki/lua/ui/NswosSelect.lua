@@ -126,9 +126,31 @@ function SelectLayer:buildPageArrows(leftX, rightX, y)
     arrow('select/arrow_r', rightX, 8, 1)
 end
 
---- full-body preview of `hero` on the left; the art slides up from below with the gold rings
---- 1v1: the COM pick (the opponent) replaces the mystery silhouette on the COM side, mirrored
---- to face the 1P preview; nil puts the silhouette back
+-- Offsets use design units, measured from the bottom centre of the preview.
+-- Mirror the horizontal adjustment along with the COM portrait.
+local previewFit = {
+    NarutoKCM = { scale = 0.93, x = 0, y = 14 },
+    Asuma = { scale = 0.85, x = 0, y = 20 },
+    Hidan = { scale = 0.82, x = 0, y = 20 },
+    Suigetsu = { scale = 1, x = 0, y = 20 },
+    Darui = { scale = 0.83, x = 0, y = 19 },
+    Iruka = { scale = 1.29, x = 0, y = -61 },
+    Tayuya = { scale = 1, x = 17, y = 0 },
+    ShindenSasuke = { scale = 1, x = 25, y = 0 },
+}
+
+function NswosSelect.previewSprite(hero, scale, x, y, mirrored)
+    local fit = previewFit[hero]
+    if fit then
+        scale = scale * fit.scale
+        x = x + u(mirrored and -fit.x or fit.x)
+        y = y + u(fit.y)
+    end
+    local image = nswos.sprite('hero/half/' .. hero, scale)
+    image:setPosition(x, y)
+    return image
+end
+
 function SelectLayer:showComPreview(hero)
     if self._comHalfImage then self._comHalfImage:removeFromParent() self._comHalfImage = nil end
     local key = hero and hero ~= '' and ('hero/half/' .. tostring(hero)) or nil
@@ -137,10 +159,9 @@ function SelectLayer:showComPreview(hero)
         return
     end
     local _, rightX = NswosSelect.sideCenters()
-    local image = nswos.sprite(key, 0.358)
+    local image = NswosSelect.previewSprite(hero, 0.358, rightX, -u(20), true)
     image:setAnchorPoint(0.514, 0)
     image:setFlipX(true)
-    image:setPosition(rightX, -u(20))
     self:addChild(image, 1)
     self._comHalfImage = image
     if self._unknownHalf then self._unknownHalf:setVisible(false) end
@@ -154,9 +175,8 @@ function SelectLayer:showPreview(hero, animated)
     local key = 'hero/half/' .. tostring(hero)
     local image
     if NswosAssets.ratio[key] then
-        image = nswos.sprite(key, 0.358)
+        image = NswosSelect.previewSprite(hero, 0.358, leftX, -u(20))
         image:setAnchorPoint(0.514, 0)
-        image:setPosition(leftX, -u(20))
     elseif NswosAssets.ratio['hero/half/Naruto'] then
         image = nswos.sprite('hero/half/Naruto', 0.358)
         image:setAnchorPoint(0.514, 0)

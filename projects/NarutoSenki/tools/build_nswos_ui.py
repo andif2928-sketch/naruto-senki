@@ -580,6 +580,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
     # Per-hero bottom crop fraction (keeps thighs/waist up so heads match Naruto SoT scale without flat side clips)
     HALF_CROP_BOTTOM_FRAC = {
         "Mangetsu": 0.87,
+        "Boruto": 0.62,
         "Borushiki": 0.80,
         "Kurenai": 0.67,
         "MinatoEdoKcm": 0.77,
@@ -604,7 +605,6 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "SasukeRinnegan": 0.50,
         "Urashiki": 0.65,
         "Pain": 0.58,
-        "PainChikusudo": 0.54,
         "Sakon&Ukon": 0.55,
         "Akatsuchi": 1.0,
         "Asuma": 1.0,
@@ -615,13 +615,16 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Hizashi": 0.62,
         "Delta": 0.54,
         "Toneri": 0.70,
+        "Code": 0.58,
+        "Eida": 0.52,
         "Hiruko": 0.85,
+        "MechaNaruto": 0.56,
     }
     # Per-hero placement tweaks on the 1226x886 canvas to match MadaraEMS / MadaraUchiha SoT framing
     HALF_ART_OVERRIDE = {"MinatoHokage": H.USER_HEROES / "MinatoHokage_EdoTensei.png"}
     HALF_LAYOUT = {
         "Pain": {"off_x": 15},
-        "PainChikusudo": {"off_x": -52},
+        "Boruto": {"target_h": 810},
         "Sakon&Ukon": {"off_x": -70},
         "Darui": {"target_h": 670, "off_x": 35, "top": 70, "fade_bottom": 90},
         "Rin": {"target_h": 700, "off_x": 0, "top": 78, "fade_bottom": 100},
@@ -637,7 +640,9 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
         "Hizashi": {"target_h": 820, "off_x": -55, "fade_bottom": 50},
         "Delta": {"target_h": 820, "fade_bottom": 50},
         "Toneri": {"target_h": 820, "fade_bottom": 50},
+        "Eida": {"target_h": 820, "fade_bottom": 50},
         "Hiruko": {"target_h": 810, "off_x": 20, "fade_bottom": 50},
+        "MechaNaruto": {"target_h": 810, "off_x": 30, "fade_bottom": 55},
         "JinpachiMunashi": {"target_h": 810, "off_x": -10, "fade_bottom": 55},
         "TobiramaRoninSamurai": {"target_h": 845},
         "NarutoKCM": {"crop_top": 125, "off_x": -90, "fade_bottom": 50},

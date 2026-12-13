@@ -3,9 +3,9 @@
 	<action name="Idle">
 		<data>
 			<p type="attackType">Kakashi</p>
-			<p type="attackValue">5500</p>
-			<p type="attackRangeX">29</p>
-			<p type="attackRangeY">75</p>
+			<p type="attackValue">5000</p>
+			<p type="attackRangeX">70</p>
+			<p type="attackRangeY">80</p>
 			<p type="cd">224</p>
 		</data>
 		<frame>
@@ -13,6 +13,7 @@
 			<f>Kakashi_Idle_02</f>
 			<f>Kakashi_Idle_03</f>
 			<f>Kakashi_Idle_04</f>
+			<f>Kakashi_Idle_05</f>
 		</frame>
 	</action>
 	<action name="Walk">
@@ -29,7 +30,6 @@
 		<frame>
 			<e type="setMove">32</e>
 			<f>Kakashi_Hurt_01</f>
-			<f>Kakashi_Hurt_02</f>
 			<e type="setSound">Audio/Kakashi/kakashi_hurt.ogg</e>
 		</frame>
 	</action>
@@ -56,7 +56,6 @@
 			<e type="setDelay">10</e>
 			<f>Kakashi_Float_02</f>
 			<e type="setDelay">10</e>
-			<f>Kakashi_Float_03</f>
 		</frame>
 	</action>
 	<action name="Dead">
@@ -69,414 +68,780 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">60</p>
-			<p type="attackRangeX">16</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">52</p>
+			<p type="attackRangeX">90</p>
+			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
 		</data>
 		<frame>
 			<f>Kakashi_NAttack_01</f>
+			<e type="setSound">Audio/Kakashi/kakashi_combo.ogg</e>
 			<f>Kakashi_NAttack_02</f>
+			<e type="setDelay">-1</e>
 			<f>Kakashi_NAttack_03</f>
-			<e type="setSound">Audio/Effect/combo1.ogg</e>
-			<e type="setAttackBox">n_hit</e>
+			<e type="setDelay">-1</e>
 			<f>Kakashi_NAttack_04</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Kakashi_NAttack_05</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Kakashi_NAttack_06</f>
-			<e type="setMove">8</e>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Kakashi_NAttack_07</f>
-			<e type="setSound">Audio/Effect/combo2.ogg</e>
+			<e type="setDelay">-1</e>
 			<e type="setAttackBox">n_hit</e>
 			<f>Kakashi_NAttack_08</f>
-			<e type="setSound">Audio/Kakashi/kakashi_combo.ogg</e>
+			<e type="setDelay">-1</e>
 			<f>Kakashi_NAttack_09</f>
-			<e type="setMove">16</e>
+			<e type="setDelay">-1</e>
 			<f>Kakashi_NAttack_10</f>
-			<e type="setSound">Audio/Effect/combo3.ogg</e>
-			<e type="setAttackBox">l_hit</e>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/Kakashi_combo1.ogg</e>
+			<e type="setAttackBox">n_hit</e>
 			<f>Kakashi_NAttack_11</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Kakashi_NAttack_12</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Kakashi_NAttack_13</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">n_hit</e>
+			<f>Kakashi_NAttack_14</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_NAttack_15</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_NAttack_16</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_NAttack_17</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_NAttack_18</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">l_hit</e>
 		</frame>
 	</action>
 	<action name="skill01">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">232</p>
-			<p type="attackRangeX">48</p>
+			<p type="attackValue">116</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Kakashi/kakashi_skill1.ogg</e>
-			<f>Kakashi_Skill01_01</f>
-			<f>Kakashi_Skill01_02</f>
-			<e type="setDelay">5</e>
-			<f>Kakashi_Skill01_03</f>
-			<f>Kakashi_Skill01_04</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect1.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill01_05</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill01_06</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill01_07</f>
+			<f>Kakashi_Rasengan_01</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/SFX_Skill01_01.ogg</e>
+			<f>Kakashi_Rasengan_02</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_03</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_04</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_05</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_06</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_07</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_08</f>
+			<e type="setDelay">-1</e>
+			<e type="setMove">50</e>
+			<f>Kakashi_Rasengan_09</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_10</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_11</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/damage_rasen.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_12</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_13</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/damage_rasen.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_14</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_15</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/damage_rasen.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_16</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_17</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/damage_rasen.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_18</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Rasengan_19</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/SFX_Skill01_03.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill01_08</f>
+			<f>Kakashi_Rasengan_20</f>
+			<e type="setDelay">-1</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill01_09</f>
-			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill01_10</f>
+			<f>Kakashi_Rasengan_21</f>
+			<e type="setDelay">-1</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill01_11</f>
-			<f>Kakashi_Skill01_12</f>
-			<f>Kakashi_Skill01_13</f>
-			<f>Kakashi_Skill01_14</f>
-			<f>Kakashi_Skill01_15</f>
+			<f>Kakashi_Rasengan_22</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kakashi_Rasengan_23</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kakashi_Rasengan_24</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">c_hit</e>
+			<f>Kakashi_Rasengan_25</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Rasengan_26</f>
+			<e type="setDelay">-1</e>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
-			<p type="attackType">cAttack</p>
+			<p type="attackType">aAttack</p>
 			<p type="attackValue">150</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">32</p>
+			<p type="attackRangeX">20</p>
+			<p type="attackRangeY">40</p>
 			<p type="cd">15</p>
 		</data>
 		<frame>
+			<f>Kakashi_Chidori_01</f>
 			<e type="setSound">Audio/Kakashi/kakashi_skill2.ogg</e>
-			<f>Kakashi_Skill02_01</f>
-			<f>Kakashi_Skill02_02</f>
+			<f>Kakashi_Chidori_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_03</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/Kakashi/SkillEffect2.ogg</e>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_02</f>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_02</f>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_05</f>
-			<f>Kakashi_Skill02_06</f>
-			<f>Kakashi_Skill02_07</f>
-			<f>Kakashi_Skill02_08</f>
+			<f>Kakashi_Chidori_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_09</f>
+			<f>Kakashi_Chidori_10</f>
+			<f>Kakashi_Chidori_11</f>
 			<e type="setCommand">findTarget</e>
 			<e type="setCommand">setTransport</e>
-			<e type="setSound">Audio/Kakashi/kakashi_skill2_1.ogg</e>
-			<f>Kakashi_Skill02_09</f>
+			<f>Kakashi_Chidori_12</f>
+			<e type="setMove">150</e>
 			<e type="setAttackBox">f_hit</e>
+			<e type="setSound">Audio/Kakashi/kakashi_skill2_1.ogg</e>
+			<f>Kakashi_Chidori_13</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Kakashi_Chidori_14</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/Kakashi/SkillEffect2_1.ogg</e>
-			<f>Kakashi_Skill02_10</f>
+			<f>Kakashi_Chidori_15</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_11</f>
+			<f>Kakashi_Chidori_16</f>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_12</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_13</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_14</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_15</f>
-			<e type="setCommand">setInvincible</e>
-			<f>Kakashi_Skill02_16</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill2_2.ogg</e>
-			<f>Kakashi_Skill02_17</f>
-			<e type="setDelay">10</e>
-			<f>Kakashi_Skill02_18</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill2_3.ogg</e>
-			<e type="setDelay">3</e>
-			<f>Kakashi_Skill02_19</f>
-			<f>Kakashi_Skill02_20</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect2_2.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_21</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_22</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_23</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_24</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_25</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_26</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_27</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_28</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_29</f>
-			<f>Kakashi_Skill02_30</f>
-			<f>Kakashi_Skill02_31</f>
-			<e type="setCommand">reInvincible</e>
-			<e type="setDelay">10</e>
+			<f>Kakashi_Chidori_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_20</f>
+			<f>Kakashi_Chidori_21</f>
 		</frame>
 	</action>
 	<action name="skill03">
 		<data>
-			<p type="attackType">cAttack</p>
-			<p type="attackValue">185</p>
-			<p type="attackRangeX">48</p>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">128</p>
+			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">25</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Kakashi/kakashi_skill3.ogg</e>
-			<f>Kakashi_Skill03_01</f>
-			<e type="setMove">15</e>
-			<f>Kakashi_Skill03_01_01</f>
-			<e type="setMove">15</e>
-			<f>Kakashi_Skill03_01_02</f>
-			<e type="setMove">15</e>
-			<f>Kakashi_Skill03_02</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect3.ogg</e>
-			<f>Kakashi_Skill03_03</f>
-			<f>Kakashi_Skill03_04</f>
+			<f>Kakashi_Menyala Abangku_01</f>
+			<f>Kakashi_Mangekyou_01</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakashi_Mangekyou_02</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ab_hit</e>
+			<e type="setSound">Audio/Kakashi/Mangekyou.ogg</e>
+			<f>Kakashi_Mangekyou_03</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakashi_Mangekyou_04</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ab_hit</e>
+			<f>Kakashi_Mangekyou_05</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_06</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_07</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_08</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_09</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_10</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_11</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_12</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_13</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Mangekyou_14</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill03_05</f>
+			<f>Kakashi_Mangekyou_15</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill03_06</f>
+			<f>Kakashi_Mangekyou_16</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">f_hit</e>
+			<f>Kakashi_Mangekyou_17</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill03_07</f>
+			<f>Kakashi_Mangekyou_18</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill03_08</f>
+			<f>Kakashi_Mangekyou_19</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill03_09</f>
+			<f>Kakashi_Mangekyou_20</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill03_10</f>
-			<f>Kakashi_Skill03_11</f>
-			<f>Kakashi_Skill03_12</f>
-			<f>Kakashi_Skill03_12_01</f>
-			<f>Kakashi_Skill03_13</f>
-			<e type="setDelay">10</e>
-			<f>Kakashi_Skill03_14</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill3_1.ogg</e>
-			<f>Kakashi_Skill03_15</f>
-			<e type="setDelay">3</e>
-			<f>Kakashi_Skill03_16</f>
-			<e type="setCommand">setInvincible</e>
-			<f>Kakashi_Skill03_17</f>
-			<f>Kakashi_Skill03_18</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect3_1.ogg</e>
-			<f>Kakashi_Skill03_19</f>
-			<e type="setMon">KakashiShenwei</e>
-			<f>Kakashi_Skill03_20</f>
-			<f>Kakashi_Skill03_21</f>
-			<f>Kakashi_Skill03_22</f>
-			<f>Kakashi_Skill03_23</f>
-			<f>Kakashi_Skill03_24</f>
-			<f>Kakashi_Skill03_25</f>
-			<e type="setDelay">20</e>
-			<e type="setCommand">reInvincible</e>
+			<f>Kakashi_Mangekyou_21</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Mangekyou_22</f>
+			<e type="setDelay">-2</e>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">165</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">47</p>
+			<p type="attackRangeX">64</p>
+			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Kakashi_NAttack_08</f>
-			<e type="setSound">Audio/Kakashi/kakashi_combo.ogg</e>
-			<f>Kakashi_NAttack_09</f>
-			<e type="setMove">16</e>
-			<f>Kakashi_NAttack_10</f>
-			<e type="setSound">Audio/Effect/combo3.ogg</e>
-			<e type="setAttackBox">o_hit</e>
-			<f>Kakashi_NAttack_11</f>
 			<e type="setCommand">setInvincible</e>
-			<f>Kakashi_Skill02_01</f>
-			<f>Kakashi_Skill02_02</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect2.ogg</e>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_02</f>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_02</f>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_05</f>
-			<f>Kakashi_Skill02_06</f>
-			<f>Kakashi_Skill02_07</f>
-			<f>Kakashi_Skill02_08</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill2_1.ogg</e>
-			<e type="setChargeB">296</e>
-			<f>Kakashi_Skill02_09</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect2_1.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill02_10</f>
+			<e type="setSound">Audio/Effect/ougis.ogg</e>
+			<f>Kakashi_Gledeg_01</f>
+			<e type="setSound">Audio/Kakashi/kakashi_skill2.ogg</e>
+			<f>Kakashi_Gledeg_02</f>
+			<f>Kakashi_Gledeg_03</f>
+			<f>Kakashi_Gledeg_04</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_11</f>
+			<f>Kakashi_Gledeg_05</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_12</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_13</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_14</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_15</f>
-			<e type="setFlipped">10</e>
-			<e type="setChargeB">296</e>
-			<f>Kakashi_Skill02_09</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect2_1.ogg</e>
-			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill02_10</f>
+			<f>Kakashi_Gledeg_06</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_11</f>
+			<f>Kakashi_Gledeg_07</f>
+			<e type="setDelay">-2</e>
 			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_12</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_13</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_14</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_15</f>
-			<e type="setCommand">findTarget</e>
-			<e type="setCommand">setTransport</e>
-			<f>Kakashi_Skill04_01</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill4.ogg</e>
-			<f>Kakashi_Skill04_02</f>
-			<f>Kakashi_Skill04_03</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect4.ogg</e>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill04_04</f>
-			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill04_05</f>
-			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill04_06</f>
-			<e type="setAttackBox">f_hit</e>
-			<f>Kakashi_Skill04_07</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill04_08</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill04_09</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill04_10</f>
-			<f>Kakashi_Skill04_11</f>
-			<f>Kakashi_Skill04_12</f>
-			<f>Kakashi_Skill04_13</f>
-			<e type="setDelay">30</e>
+			<f>Kakashi_Gledeg_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_10</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_11</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_13</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_14</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_15</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_16</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_17</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_18</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Nandato.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_19</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_20</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Gledeg_21</f>
+			<e type="setDelay">-2</e>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_06</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_10</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_11</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_13</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_14</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_15</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_16</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_17</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_18</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Nandato.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_19</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_20</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Gledeg_21</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Suiton_01</f>
+			<f>Kakashi_Suiton_02</f>
+			<f>Kakashi_Suiton_03</f>
+			<e type="setSound">Audio/Kakashi/Seriusan_Nojutsu.ogg</e>
+			<f>Kakashi_Suiton_04</f>
+			<e type="setDelay">-3</e>
+			<f>Kakashi_Suiton_05</f>
+			<e type="setSound">Audio/Kakashi/Fx_Naga.ogg</e>
+			<f>Kakashi_Suiton_06</f>
+			<e type="setDelay">-3</e>
+			<f>Kakashi_Suiton_07</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_08</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_09</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/Kakashi/Fx_Naga_2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_10</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_11</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_12</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_13</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_14</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_15</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_16</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_17</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_18</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_19</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_20</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_21</f>
+			<e type="setDelay">-3</e>
+			<e type="setSound">Audio/Kakashi/Fx_Naga_3.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_22</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Kakashi_Suiton_23</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Kakashi_Suiton_24</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_25</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_26</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_27</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_28</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_29</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_30</f>
+			<e type="setDelay">-3</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Suiton_31</f>
+			<e type="setDelay">-3</e>
+			<f>Kakashi_Suiton_32</f>
+			<e type="setDelay">-3</e>
+			<f>Kakashi_Suiton_33</f>
+			<e type="setDelay">-3</e>
+			<f>Kakashi_Menyala Abangku_01</f>
+			<f>Kakashi_Menyala Abangku_02</f>
+			<f>Kakashi_Menyala Abangku_03</f>
+			<e type="setSound">Audio/Kakashi/kakashi_skill2_3.ogg</e>
+			<f>Kakashi_Menyala Abangku_04</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Menyala Abangku_05</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Menyala Abangku_06</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/EffectSkill3_2.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_07</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_08</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_09</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_10</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/Bom.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_11</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_12</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_13</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_14</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_15</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_16</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_17</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Menyala Abangku_18</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_19</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Menyala Abangku_20</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">293</p>
-			<p type="attackRangeX">32</p>
+			<p type="attackValue">104</p>
+			<p type="attackRangeX">50</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
 		</data>
 		<frame>
 			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<e type="setCommand">setInvincible</e>
+			<f>Kakashi_Gledeg_01</f>
 			<e type="setSound">Audio/Kakashi/kakashi_skill2.ogg</e>
-			<f>Kakashi_Skill02_01</f>
-			<f>Kakashi_Skill02_02</f>
+			<f>Kakashi_Gledeg_02</f>
+			<f>Kakashi_Gledeg_03</f>
+			<f>Kakashi_Gledeg_04</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_06</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_10</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_11</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_13</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_14</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_15</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_16</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_17</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_18</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Nandato.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_19</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_20</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Gledeg_21</f>
+			<e type="setDelay">-2</e>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_05</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_06</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_07</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_08</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_09</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_10</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Lighting.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_11</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_12</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_13</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_14</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_15</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_16</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_17</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_18</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Kakashi/Nandato.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_19</f>
+			<e type="setDelay">-2</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Gledeg_20</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Gledeg_21</f>
+			<e type="setDelay">-2</e>
+			<f>Kakashi_Chidori_01</f>
+			<e type="setSound">Audio/Kakashi/kakashi_skill2.ogg</e>
+			<f>Kakashi_Chidori_02</f>
+			<f>Kakashi_Chidori_03</f>
+			<e type="setAttackBox">ac_hit</e>
 			<e type="setSound">Audio/Kakashi/SkillEffect2.ogg</e>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_02</f>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_02</f>
-			<f>Kakashi_Skill02_03</f>
-			<f>Kakashi_Skill02_04</f>
-			<f>Kakashi_Skill02_05</f>
-			<f>Kakashi_Skill02_06</f>
-			<f>Kakashi_Skill02_07</f>
-			<f>Kakashi_Skill02_08</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill2_1.ogg</e>
-			<e type="setCharge">280</e>
-			<f>Kakashi_Skill02_09</f>
-			<e type="setAttackBox">f_hit</e>
-			<e type="setSound">Audio/Kakashi/SkillEffect2_1.ogg</e>
-			<f>Kakashi_Skill02_10</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_11</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill02_12</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_13</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill02_14</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill02_15</f>
-			<f>Kakashi_Skill05_01</f>
-			<e type="setSound">Audio/Kakashi/kakashi_skill5.ogg</e>
-			<f>Kakashi_Skill05_02</f>
-			<f>Kakashi_Skill05_03</f>
-			<e type="setAttackBox">f2_hit</e>
-			<e type="setSound">Audio/Kakashi/SkillEffect2_1.ogg</e>
-			<f>Kakashi_Skill05_04</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill05_05</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill05_06</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Kakashi_Skill05_07</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_08</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Kakashi_Skill05_09</f>
-			<e type="setDelay">3</e>
-			<f>Kakashi_Skill03_14</f>
-			<f>Kakashi_Skill03_15</f>
-			<e type="setDelay">3</e>
-			<f>Kakashi_Skill05_10</f>
-			<f>Kakashi_Skill05_11</f>
-			<f>Kakashi_Skill05_12</f>
-			<e type="setSound">Audio/Kakashi/SkillEffect3_1.ogg</e>
-			<f>Kakashi_Skill05_13</f>
-			<f>Kakashi_Skill05_14</f>
-			<f>Kakashi_Skill05_15</f>
-			<f>Kakashi_Skill05_16</f>
-			<f>Kakashi_Skill05_17</f>
-			<f>Kakashi_Skill05_18</f>
+			<f>Kakashi_Chidori_04</f>
 			<e type="setOugis">10</e>
-			<f>Kakashi_Skill05_19</f>
-			<f>Kakashi_Skill05_20</f>
-			<f>Kakashi_Skill05_21</f>
-			<f>Kakashi_Skill05_22</f>
-			<f>Kakashi_Skill05_23</f>
-			<f>Kakashi_Skill05_24</f>
-			<f>Kakashi_Skill05_25</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Kakashi/SkillEffect5.ogg</e>
-			<f>Kakashi_Skill05_26</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_27</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_28</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_29</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_30</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_23</f>
-			<f>Kakashi_Skill05_24</f>
-			<f>Kakashi_Skill05_25</f>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setSound">Audio/Kakashi/SkillEffect5.ogg</e>
-			<f>Kakashi_Skill05_26</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_27</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_28</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_29</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_30</f>
-			<e type="setAttackBox">c_hit</e>
-			<f>Kakashi_Skill05_31</f>
-			<f>Kakashi_Skill05_32</f>
-			<f>Kakashi_Skill05_33</f>
-			<f>Kakashi_Skill03_25</f>
-			<e type="setDelay">30</e>
-			<e type="setCommand">reInvincible</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_05</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_07</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_08</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Chidori_09</f>
+			<f>Kakashi_Chidori_10</f>
+			<f>Kakashi_Chidori_11</f>
+			<e type="setCommand">findTarget</e>
+			<e type="setCommand">setTransport</e>
+			<f>Kakashi_Soraisin_01</f>
+			<e type="setSound">Audio/Kakashi/Soraisin.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_02</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_03</f>
+			<e type="setAttackBox">ac_hit</e>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<f>Kakashi_Soraisin_04</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_05</f>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_06</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_07</f>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<f>Kakashi_Soraisin_08</f>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Kakashi_Soraisin_09</f>
+			<e type="setSound">Audio/Kakashi/L1.ogg</e>
+			<e type="setAttackBox">f2_hit</e>
+			<f>Kakashi_Soraisin_10</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_11</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_12</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_13</f>
+			<e type="setSound">Audio/Kakashi/BoomRaiton.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_14</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_15</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_16</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_17</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_18</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_19</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_20</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_21</f>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Soraisin_22</f>
+			<f>Kakashi_Soraisin_23</f>
+			<f>Kakashi_Jugo Kamui_01</f>
+			<f>Kakashi_Jugo Kamui_02</f>
+			<e type="setDelay">-1</e>
+			<e type="setSound">Audio/Kakashi/Srg.ogg</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_03</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_04</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_05</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_06</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_07</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_08</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_09</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_10</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_11</f>
+			<e type="setDelay">-1</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Kakashi_Jugo Kamui_12</f>
+			<e type="setDelay">-1</e>
+			<f>Kakashi_Jugo Kamui_13</f>
+			<e type="setDelay">-1</e>
 		</frame>
 	</action>
 </unit>

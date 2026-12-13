@@ -4,616 +4,239 @@
 <dict>
 	<key>frames</key>
 	<dict>
-		<key>Hiruko_NAttack_05</key>
+		<key>Hiruko_Light_V1_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1899,1178},{135,136}}</string>
+			<string>{{1722,1},{226,188}}</string>
 			<key>offset</key>
-			<string>{24,-28.5}</string>
+			<string>{4,-133.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{53,33},{135,136}}</string>
+			<string>{{44,172},{226,188}}</string>
 			<key>sourceSize</key>
-			<string>{193,145}</string>
+			<string>{306,265}</string>
 		</dict>
-		<key>Hiruko_NAttack_06</key>
+		<key>Hiruko_NAttack_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1899,1316},{129,140}}</string>
+			<string>{{1722,191},{246,155}}</string>
 			<key>offset</key>
-			<string>{31,-30.5}</string>
+			<string>{66.5,10}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{63,33},{129,140}}</string>
+			<string>{{161,27},{246,155}}</string>
 			<key>sourceSize</key>
-			<string>{193,145}</string>
+			<string>{435,229}</string>
 		</dict>
-		<key>Hiruko_NAttack_12</key>
+		<key>Hiruko_NAttack_21</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1899,1458},{145,115}}</string>
+			<string>{{1696,1324},{245,173}}</string>
 			<key>offset</key>
-			<string>{35,-20}</string>
+			<string>{105,34}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{59,35},{145,115}}</string>
+			<string>{{200,-6},{245,173}}</string>
 			<key>sourceSize</key>
-			<string>{193,145}</string>
+			<string>{435,229}</string>
 		</dict>
-		<key>Hiruko_Skill01_13</key>
+		<key>Hiruko_NAttack_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{404,854},{444,226}}</string>
+			<string>{{1696,1499},{218,174}}</string>
 			<key>offset</key>
-			<string>{80,-73.5}</string>
+			<string>{99.5,33.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{94,103},{444,226}}</string>
+			<string>{{208,-6},{218,174}}</string>
 			<key>sourceSize</key>
-			<string>{473,285}</string>
+			<string>{435,229}</string>
 		</dict>
-		<key>Hiruko_Skill01_14</key>
+		<key>Hiruko_Skill01_09</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1294,1},{445,246}}</string>
+			<string>{{1076,1},{644,350}}</string>
 			<key>offset</key>
-			<string>{79.5,-69.5}</string>
+			<string>{120,-153.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{94,89},{445,246}}</string>
+			<string>{{168,175},{644,350}}</string>
 			<key>sourceSize</key>
-			<string>{473,285}</string>
+			<string>{740,393}</string>
 		</dict>
-		<key>Hiruko_Skill01_18</key>
+		<key>Hiruko_Skill02_11</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1215,503},{467,223}}</string>
+			<string>{{1076,1324},{618,358}}</string>
 			<key>offset</key>
-			<string>{89.5,-73}</string>
+			<string>{182,-128}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{92,104},{467,223}}</string>
+			<string>{{191,127},{618,358}}</string>
 			<key>sourceSize</key>
-			<string>{473,285}</string>
+			<string>{636,356}</string>
 		</dict>
-		<key>Hiruko_Skill02_05</key>
+		<key>Hiruko_Skill03_03</key>
 		<dict>
 			<key>frame</key>
-			<string>{{768,1878},{300,144}}</string>
+			<string>{{1858,936},{168,165}}</string>
 			<key>offset</key>
-			<string>{28.5,-41}</string>
+			<string>{-21.5,-156}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{61,61},{300,144}}</string>
+			<string>{{232,287},{168,165}}</string>
 			<key>sourceSize</key>
-			<string>{365,184}</string>
-		</dict>
-		<key>Hiruko_Skill02_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1446,1794},{364,178}}</string>
-			<key>offset</key>
-			<string>{7.5,-38}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{8,41},{364,178}}</string>
-			<key>sourceSize</key>
-			<string>{365,184}</string>
-		</dict>
-		<key>Hiruko_Skill02_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1392,1612},{367,180}}</string>
-			<key>offset</key>
-			<string>{9,-40}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{8,42},{367,180}}</string>
-			<key>sourceSize</key>
-			<string>{365,184}</string>
-		</dict>
-		<key>Hiruko_Skill02_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1812,1835},{233,185}}</string>
-			<key>offset</key>
-			<string>{76,-42.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{142,42},{233,185}}</string>
-			<key>sourceSize</key>
-			<string>{365,184}</string>
-		</dict>
-		<key>Hiruko_Skill03_04</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1072,1612},{318,242}}</string>
-			<key>offset</key>
-			<string>{3,-59}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{62,70},{318,242}}</string>
-			<key>sourceSize</key>
-			<string>{437,264}</string>
+			<string>{675,427}</string>
 		</dict>
 		<key>Hiruko_Skill03_05</key>
 		<dict>
 			<key>frame</key>
-			<string>{{748,1108},{343,248}}</string>
+			<string>{{1858,348},{169,192}}</string>
 			<key>offset</key>
-			<string>{4.5,-56}</string>
+			<string>{-21,-131.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{52,64},{343,248}}</string>
+			<string>{{232,249},{169,192}}</string>
 			<key>sourceSize</key>
-			<string>{437,264}</string>
+			<string>{675,427}</string>
 		</dict>
-		<key>Hiruko_Skill03_07</key>
+		<key>Hiruko_Skill03_06</key>
 		<dict>
 			<key>frame</key>
-			<string>{{359,1341},{386,218}}</string>
+			<string>{{1565,1684},{433,255}}</string>
 			<key>offset</key>
-			<string>{2,-59}</string>
+			<string>{105,-204}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{28,82},{386,218}}</string>
+			<string>{{226,290},{433,255}}</string>
 			<key>sourceSize</key>
-			<string>{437,264}</string>
+			<string>{675,427}</string>
 		</dict>
-		<key>Hiruko_Skill03_08</key>
+		<key>Hiruko_Skill03_20</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1197,970},{405,226}}</string>
+			<string>{{1076,640},{561,396}}</string>
 			<key>offset</key>
-			<string>{5.5,-58}</string>
+			<string>{203,-174.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{22,77},{405,226}}</string>
+			<string>{{260,190},{561,396}}</string>
 			<key>sourceSize</key>
-			<string>{437,264}</string>
-		</dict>
-		<key>Hiruko_Skill03_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1197,728},{423,240}}</string>
-			<key>offset</key>
-			<string>{3.5,-53}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,65},{423,240}}</string>
-			<key>sourceSize</key>
-			<string>{437,264}</string>
-		</dict>
-		<key>Hiruko_Skill03_11</key>
-		<dict>
-			<key>frame</key>
-			<string>{{772,570},{423,246}}</string>
-			<key>offset</key>
-			<string>{3.5,-53}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{10,62},{423,246}}</string>
-			<key>sourceSize</key>
-			<string>{437,264}</string>
-		</dict>
-		<key>Hiruko_Skill03_12</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1294,249},{432,252}}</string>
-			<key>offset</key>
-			<string>{-1,-51}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{2,57},{432,252}}</string>
-			<key>sourceSize</key>
-			<string>{437,264}</string>
-		</dict>
-		<key>Hiruko_Skill03_13</key>
-		<dict>
-			<key>frame</key>
-			<string>{{858,1},{434,259}}</string>
-			<key>offset</key>
-			<string>{-2,-49.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,52},{434,259}}</string>
-			<key>sourceSize</key>
-			<string>{437,264}</string>
-		</dict>
-		<key>Hiruko_Skill03_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{427,1},{429,263}}</string>
-			<key>offset</key>
-			<string>{-4.5,-48.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{0,49},{429,263}}</string>
-			<key>sourceSize</key>
-			<string>{437,264}</string>
-		</dict>
-		<key>Hiruko_Skill04_01</key>
-		<dict>
-			<key>frame</key>
-			<string>{{404,1082},{342,257}}</string>
-			<key>offset</key>
-			<string>{-19.5,-117.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{23,244},{342,257}}</string>
-			<key>sourceSize</key>
-			<string>{427,510}</string>
+			<string>{675,427}</string>
 		</dict>
 		<key>Hiruko_Skill04_13</key>
 		<dict>
 			<key>frame</key>
-			<string>{{768,1619},{302,257}}</string>
+			<string>{{1,1},{1073,579}}</string>
 			<key>offset</key>
-			<string>{20.5,-55.5}</string>
+			<string>{149.5,-254}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{83,73},{302,257}}</string>
+			<string>{{148,253},{1073,579}}</string>
 			<key>sourceSize</key>
-			<string>{427,292}</string>
+			<string>{1071,577}</string>
 		</dict>
-		<key>Hiruko_Skill04_21</key>
+		<key>Hiruko_Skill04_14</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1812,1581},{219,252}}</string>
+			<string>{{1,582},{1073,579}}</string>
 			<key>offset</key>
-			<string>{3,-45}</string>
+			<string>{149.5,-254}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{107,65},{219,252}}</string>
+			<string>{{148,253},{1073,579}}</string>
 			<key>sourceSize</key>
-			<string>{427,292}</string>
+			<string>{1071,577}</string>
 		</dict>
-		<key>Hiruko_Skill04_25</key>
+		<key>Hiruko_Skill04_15</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1741,1},{304,322}}</string>
+			<string>{{1,1163},{1073,579}}</string>
 			<key>offset</key>
-			<string>{25,-42.5}</string>
+			<string>{149.5,-254}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{118,83},{304,322}}</string>
+			<string>{{148,253},{1073,579}}</string>
 			<key>sourceSize</key>
-			<string>{490,403}</string>
-		</dict>
-		<key>Hiruko_Skill04_26</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1604,1055},{288,313}}</string>
-			<key>offset</key>
-			<string>{20,-49}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{121,94},{288,313}}</string>
-			<key>sourceSize</key>
-			<string>{490,403}</string>
-		</dict>
-		<key>Hiruko_Skill04_36</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1072,1856},{372,186}}</string>
-			<key>offset</key>
-			<string>{109,-174.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{168,283},{372,186}}</string>
-			<key>sourceSize</key>
-			<string>{490,403}</string>
-		</dict>
-		<key>Hiruko_Skill05_08</key>
-		<dict>
-			<key>frame</key>
-			<string>{{404,567},{366,285}}</string>
-			<key>offset</key>
-			<string>{91,-120}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{126,137},{366,285}}</string>
-			<key>sourceSize</key>
-			<string>{436,319}</string>
-		</dict>
-		<key>Hiruko_Skill05_09</key>
-		<dict>
-			<key>frame</key>
-			<string>{{427,266},{359,299}}</string>
-			<key>offset</key>
-			<string>{97.5,-121}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{136,131},{359,299}}</string>
-			<key>sourceSize</key>
-			<string>{436,319}</string>
-		</dict>
-		<key>Hiruko_Skill05_10</key>
-		<dict>
-			<key>frame</key>
-			<string>{{858,262},{355,306}}</string>
-			<key>offset</key>
-			<string>{99.5,-121.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{140,128},{355,306}}</string>
-			<key>sourceSize</key>
-			<string>{436,319}</string>
+			<string>{1071,577}</string>
 		</dict>
 		<key>Hiruko_Skill05_22</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1},{424,267}}</string>
+			<string>{{1,1744},{780,290}}</string>
 			<key>offset</key>
-			<string>{-62.5,-142}</string>
+			<string>{205,-146}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{0,205},{424,267}}</string>
+			<string>{{215,201},{780,290}}</string>
 			<key>sourceSize</key>
-			<string>{501,393}</string>
-		</dict>
-		<key>Hiruko_Skill05_24</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1069,1409},{401,201}}</string>
-			<key>offset</key>
-			<string>{-74,-112}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-24,208},{401,201}}</string>
-			<key>sourceSize</key>
-			<string>{501,393}</string>
-		</dict>
-		<key>Hiruko_Skill05_25</key>
-		<dict>
-			<key>frame</key>
-			<string>{{316,1561},{401,201}}</string>
-			<key>offset</key>
-			<string>{-74,-112}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-24,208},{401,201}}</string>
-			<key>sourceSize</key>
-			<string>{501,393}</string>
+			<string>{800,400}</string>
 		</dict>
 		<key>Hiruko_Skill05_26</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1798},{401,201}}</string>
+			<string>{{783,1744},{780,289}}</string>
 			<key>offset</key>
-			<string>{-74,-112}</string>
+			<string>{205,-135.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-24,208},{401,201}}</string>
+			<string>{{215,191},{780,289}}</string>
 			<key>sourceSize</key>
-			<string>{501,393}</string>
+			<string>{800,400}</string>
 		</dict>
-		<key>Hiruko_Skill05_46</key>
+		<key>Hiruko_Skill05_27</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1093,1198},{401,209}}</string>
+			<string>{{1076,1038},{780,284}}</string>
 			<key>offset</key>
-			<string>{-72.5,-58}</string>
+			<string>{205,-133}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-72,92},{401,209}}</string>
+			<string>{{215,191},{780,284}}</string>
 			<key>sourceSize</key>
-			<string>{402,277}</string>
+			<string>{800,400}</string>
 		</dict>
-		<key>Hiruko_Skill05_47</key>
+		<key>Hiruko_Skill05_28</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1496,1370},{401,209}}</string>
+			<string>{{1076,353},{780,285}}</string>
 			<key>offset</key>
-			<string>{-72.5,-58}</string>
+			<string>{205,-134.5}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-72,92},{401,209}}</string>
+			<string>{{215,192},{780,285}}</string>
 			<key>sourceSize</key>
-			<string>{402,277}</string>
+			<string>{800,400}</string>
 		</dict>
-		<key>Hiruko_Skill05_48</key>
+		<key>Hiruko_Skill05_43</key>
 		<dict>
 			<key>frame</key>
-			<string>{{1,1053},{401,236}}</string>
+			<string>{{1639,640},{362,294}}</string>
 			<key>offset</key>
-			<string>{-72.5,-44.5}</string>
+			<string>{23,-120}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{-72,65},{401,236}}</string>
+			<string>{{102,173},{362,294}}</string>
 			<key>sourceSize</key>
-			<string>{402,277}</string>
-		</dict>
-		<key>Hiruko_Skill05_49</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,798},{401,253}}</string>
-			<key>offset</key>
-			<string>{-72.5,-34}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-72,46},{401,253}}</string>
-			<key>sourceSize</key>
-			<string>{402,277}</string>
-		</dict>
-		<key>Hiruko_Skill05_50</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,535},{401,261}}</string>
-			<key>offset</key>
-			<string>{-72.5,-30}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-72,38},{401,261}}</string>
-			<key>sourceSize</key>
-			<string>{402,277}</string>
-		</dict>
-		<key>Hiruko_Skill05_51</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,270},{399,263}}</string>
-			<key>offset</key>
-			<string>{-73.5,-23}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-72,30},{399,263}}</string>
-			<key>sourceSize</key>
-			<string>{402,277}</string>
-		</dict>
-		<key>Hiruko_Skill05_53</key>
-		<dict>
-			<key>frame</key>
-			<string>{{747,1358},{320,259}}</string>
-			<key>offset</key>
-			<string>{-74,-17}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-33,26},{320,259}}</string>
-			<key>sourceSize</key>
-			<string>{402,277}</string>
-		</dict>
-		<key>Hiruko_Skill05_54</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1538},{313,258}}</string>
-			<key>offset</key>
-			<string>{-76.5,-12.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-32,22},{313,258}}</string>
-			<key>sourceSize</key>
-			<string>{402,277}</string>
-		</dict>
-		<key>Hiruko_Skill10_14</key>
-		<dict>
-			<key>frame</key>
-			<string>{{404,1764},{362,217}}</string>
-			<key>offset</key>
-			<string>{35.5,-94.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{34,129},{362,217}}</string>
-			<key>sourceSize</key>
-			<string>{360,286}</string>
-		</dict>
-		<key>Hiruko_Skill10_15</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1,1291},{356,245}}</string>
-			<key>offset</key>
-			<string>{32.5,-93.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{34,114},{356,245}}</string>
-			<key>sourceSize</key>
-			<string>{360,286}</string>
-		</dict>
-		<key>Hiruko_Skill10_16</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1622,786},{354,267}}</string>
-			<key>offset</key>
-			<string>{31.5,-95.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{34,105},{354,267}}</string>
-			<key>sourceSize</key>
-			<string>{360,286}</string>
-		</dict>
-		<key>Hiruko_Skill10_17</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1684,503},{345,281}}</string>
-			<key>offset</key>
-			<string>{36,-97.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{44,100},{345,281}}</string>
-			<key>sourceSize</key>
-			<string>{360,286}</string>
-		</dict>
-		<key>Hiruko_Skill10_18</key>
-		<dict>
-			<key>frame</key>
-			<string>{{850,818},{345,288}}</string>
-			<key>offset</key>
-			<string>{32,-98}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{40,97},{345,288}}</string>
-			<key>sourceSize</key>
-			<string>{360,286}</string>
-		</dict>
-		<key>Hiruko_Skill10_22</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1728,325},{310,169}}</string>
-			<key>offset</key>
-			<string>{57.5,-93.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{82,152},{310,169}}</string>
-			<key>sourceSize</key>
-			<string>{360,286}</string>
-		</dict>
-		<key>Hiruko_Skill11_02</key>
-		<dict>
-			<key>frame</key>
-			<string>{{1894,1055},{153,121}}</string>
-			<key>offset</key>
-			<string>{-8.5,-0.5}</string>
-			<key>rotated</key>
-			<false/>
-			<key>sourceColorRect</key>
-			<string>{{-8,0},{153,121}}</string>
-			<key>sourceSize</key>
-			<string>{153,120}</string>
+			<string>{520,400}</string>
 		</dict>
 	</dict>
 	<key>metadata</key>
@@ -623,7 +246,7 @@
 		<key>realTextureFileName</key>
 		<string>Hiruko_4.png</string>
 		<key>size</key>
-		<string>{2048,2044}</string>
+		<string>{2029,2036}</string>
 		<key>textureFileName</key>
 		<string>Hiruko_4.png</string>
 	</dict>

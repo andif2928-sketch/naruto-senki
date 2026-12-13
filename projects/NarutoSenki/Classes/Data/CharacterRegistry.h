@@ -58,6 +58,8 @@ public:
 			return HeroEnum::NarutoBaryon;
 		if (currentName == HeroEnum::Momoshiki)
 			return HeroEnum::MomoshikiImmortal;
+		if (currentName == HeroEnum::Boruto)
+			return HeroEnum::Borushiki;
 		if (currentName == HeroEnum::Borushiki)
 			return HeroEnum::BorutoTBV;
 		if (currentName == HeroEnum::Kabuto)
@@ -114,8 +116,8 @@ public:
 			return HeroEnum::Menma;
 		if (name == HeroEnum::MomoshikiImmortal)
 			return HeroEnum::Momoshiki;
-		if (name == HeroEnum::BorutoTBV)
-			return HeroEnum::Borushiki;
+		if (name == HeroEnum::Borushiki || name == HeroEnum::BorutoTBV)
+			return HeroEnum::Boruto;
 		if (name == HeroEnum::KabutoSageMode)
 			return HeroEnum::Kabuto;
 		return name.c_str();
@@ -215,8 +217,9 @@ public:
 			{"Hamura", true},
 			{"Momoshiki", true},
 			{"MomoshikiImmortal", false},
-			// Borushiki is the selectable base form (base Boruto left the roster); BorutoTBV is its transform
-			{"Borushiki", true},
+			// 3-form Boruto chain: Boruto -> Borushiki -> BorutoTBV
+			{"Boruto", true},
+			{"Borushiki", false},
 			{"BorutoTBV", false},
 			{"KonohamaruAdult", true},
 			{"Kawaki", true},
@@ -236,9 +239,8 @@ public:
 			{"ShindenSasuke", true},
 			// Base Sasuke left the roster: ImmortalSasuke is selectable with the official SasukeImmortal art
 			{"ImmortalSasuke", true},
-			// V7 Pain batch: Tendo replaces the old Pain kit; the other Paths + Nagato are roster heroes
+			// V7 Pain batch: Tendo replaces the old Pain kit
 			{"Nagato", true},
-			{"PainChikusudo", true},
 			{"NagatoKid", false},
 			// V8 sprite pack batch (Fugaku, Gengetsu ET, Kinkaku & Ginkaku ET, Kashin Koji)
 			{"Fugaku", true},
@@ -248,6 +250,9 @@ public:
 			// V9 sprite pack batch (Rikudo Sennin, Uzumaki Ashina, Uzumaki Mito)
 			{"Indra", true},
 			{"Kinshiki", true},
+			{"Code", true},
+			{"Eida", true},
+			{"MechaNaruto", true},
 			{"ObitoKid", true},
 			{"KakashiKid", true},
 			{"Kurotsuchi", true},

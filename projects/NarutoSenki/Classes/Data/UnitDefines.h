@@ -44,7 +44,6 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Kakuzu,
 	HeroEnum::Konan,
 	HeroEnum::Pain,
-	HeroEnum::PainChikusudo,
 	HeroEnum::Nagato,
 	// V8 sprite pack batch
 	HeroEnum::Fugaku,
@@ -108,7 +107,7 @@ constexpr const char *kHeroList[] = {
 	HeroEnum::Hamura,
 	HeroEnum::Momoshiki,
 	HeroEnum::Isshiki,
-	HeroEnum::Borushiki,
+	HeroEnum::Boruto,
 	HeroEnum::KonohamaruAdult,
 	HeroEnum::Kawaki,
 	HeroEnum::Mitsuki,
@@ -116,6 +115,9 @@ constexpr const char *kHeroList[] = {
 	// V9 sprite pack batch
 	HeroEnum::Indra,
 	HeroEnum::Kinshiki,
+	HeroEnum::Code,
+	HeroEnum::Eida,
+	HeroEnum::MechaNaruto,
 	HeroEnum::ObitoKid,
 	HeroEnum::KakashiKid,
 	HeroEnum::Kurotsuchi,

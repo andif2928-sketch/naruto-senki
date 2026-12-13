@@ -58,12 +58,12 @@ function tools.registerCustomHeroUISprites()
                     'Shisui', 'Zabuza', 'Menma', 'Genma',
                     'Muu', 'Iruka', 'Darui', 'ObitoRikudou', 'ObitoZetsu', 'ObitoUnmask', 'Isshiki', 'Chojuro',
                     'Kushimaru', 'Ibiki', 'Yamato',
-                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Borushiki', 'KonohamaruAdult', 'Kawaki', 'Mitsuki', 'KillerBee',
+                    'Hamura', 'Momoshiki', 'MomoshikiImmortal', 'NarutoHokage', 'NarutoBaryon', 'Boruto', 'Borushiki', 'KonohamaruAdult', 'Kawaki', 'Mitsuki', 'KillerBee',
                     'Danzo', 'DanzoAwakened', 'Fu', 'Torune', 'Jirobo', 'Kidomaru', 'Sakon&Ukon', 'Tayuya', 'Zetsu',
                     'ImmortalSasuke', 'ShindenSasuke',
                     'NarutoKuramaLink', 'FinalNaruto', 'NarutoRikudou', 'NarutoSage', 'NarutoKCM', 'HanJinchuriki', 'RoshiEdo',
-                    'Nagato', 'PainChikusudo', 'NagatoKid', 'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
-                    'Kinshiki', 'ObitoKid', 'KakashiKid', 'Indra', 'Kurotsuchi', 'Mangetsu', 'Shibi', 'UzumakiMito',
+                    'Nagato', 'NagatoKid', 'Fugaku', 'Gengetsu', 'KinkakuGinkaku', 'KashinKoji',
+                    'MechaNaruto', 'Code', 'Eida', 'Kinshiki', 'ObitoKid', 'KakashiKid', 'Indra', 'Kurotsuchi', 'Mangetsu', 'Shibi', 'UzumakiMito',
                     'Sarada', 'Kushina', 'Pakura', 'Hanzo', 'Haku', 'KabutoSageMode',
                     'Urashiki', 'BorutoTBV',
                     'PainRoninSamurai', 'TobiramaRoninSamurai',
@@ -73,7 +73,7 @@ function tools.registerCustomHeroUISprites()
     -- transform-only forms have no card in the select menu, hence no name font
     local noSelectMenu = {SasukeRinnegan = true, MadaraUchiha = true, MadaraSixPaths = true, MinatoEdoKcm = true, SageHashirama = true,
                           ObitoZetsu = true, ObitoUnmask = true, DanzoAwakened = true, NarutoBaryon = true, MomoshikiImmortal = true,
-                          FinalNaruto = true, NarutoRikudou = true, BorutoTBV = true,
+                          FinalNaruto = true, NarutoRikudou = true, Borushiki = true, BorutoTBV = true,
                           KabutoSageMode = true, PainBreakArmor = true,
                           MenmaUnmasked = true, LeeBruceLee = true, RockLeeBruceLee = true}
     local function addIfExists(filePath, frameName)
@@ -91,7 +91,7 @@ function tools.registerCustomHeroUISprites()
     for _, h in ipairs({'Naruto', 'SageNaruto', 'RikudoNaruto', 'RockLee', 'Lee',
                         'Konan', 'Temari', 'Deidara', 'Itachi', 'MinatoHokage', 'Guy', 'Hiruzen', 'Tobirama', 'Jiraiya',
                         'Choji', 'Fuu', 'Hinata', 'Kankuro', 'Karin', 'Kiba', 'Nagato',
-                        'Pain', 'PainChikusudo', 'NagatoKid', 'PainRoninSamurai', 'NarutoKuramaLink', 'Hidan',
+                        'Pain', 'NagatoKid', 'PainRoninSamurai', 'NarutoKuramaLink', 'Hidan',
                         'Neji', 'Shikamaru', 'Shino', 'Tobi', 'SageJiraiya', 'ImmortalSasuke', 'SasukeImmortal', 'Suigetsu'}) do
         for s = 1, 5 do
             local p = string.format('UI/%s_skill%d.png', h, s)

@@ -1,2 +1,3 @@
 Audio/Effect/ougis.ogg
 Audio/Rasa/Sabaku.ogg
+Audio/Intro/Rasa.ogg

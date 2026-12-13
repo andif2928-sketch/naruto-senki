@@ -14,4 +14,3 @@ Audio/Kurotsuchi/Skill5Kurotsuchi.ogg
 Audio/Kurotsuchi/ES_5.ogg
 Audio/Effect/combo1.ogg
 Audio/Effect/break_sound.ogg
-Audio/Intro/Kurotsuchi.ogg

@@ -460,9 +460,9 @@
 			<f>Indra_G05_Skill05_019</f>
 			<e type="setAttackBox">c_hit</e>
 			<f>Indra_G05_Skill05_020</f>
-			<f>Indra_Skill03_018</f>
+			<f>Indra_Idle_01</f>
 			<e type="setAttackBox">c_hit</e>
-			<f>Indra_Skill03_019</f>
+			<f>Indra_Idle_02</f>
 			<f>Indra_Idle_01</f>
 			<e type="setMon">IndraArrowImpact</e>
 			<e type="setCommand">reInvincible</e>

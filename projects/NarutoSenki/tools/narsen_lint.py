@@ -85,13 +85,11 @@ def _kuchiyose(n):
 
 PRELOAD_EXTRAS: dict[str, list[tuple]] = {
     "Kankuro": [_kugutsu("Karasu"), _kugutsu("Sanshouuo"), _kugutsu("Saso")],
+    "Eida": [_kugutsu("EidaDaemon")],
     "Chiyo": [_kugutsu("Parents")],
     "Naruto": [_kuchiyose("Kurama")],
     "Tsunade": [_kuchiyose("Slug")],
     "Deidara": [_kuchiyose("Centipede")],
-    "PainChikusudo": [_kuchiyose("PainBanteng"), _kuchiyose("PainBadak"),
-                      _kuchiyose("PainKepiting"), _kuchiyose("PainKadal"),
-                      _kuchiyose("PainDevaPath"), _kuchiyose("PainChikusudoNaraka")],
     "Kiba": [_kuchiyose("Akamaru")],
     "Sasori": [_kugutsu("ThirdKazekage")],
     "Guy": [("plist", "Unit/Ninja/Guy/MGRed.plist"), ("shards", "MGRed", "", "Guy"),

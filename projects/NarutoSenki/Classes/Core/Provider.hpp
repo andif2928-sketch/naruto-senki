@@ -33,7 +33,6 @@
 #include "Shinobi/Neji.hpp"
 #include "Shinobi/Orochimaru.hpp"
 #include "Shinobi/Pain.hpp"
-#include "Shinobi/PainChikusudo.hpp"
 #include "Shinobi/NagatoKid.hpp"
 #include "Shinobi/Fugaku.hpp"
 #include "Shinobi/Gengetsu.hpp"
@@ -41,6 +40,10 @@
 #include "Shinobi/KashinKoji.hpp"
 #include "Shinobi/Indra.hpp"
 #include "Shinobi/Kinshiki.hpp"
+#include "Shinobi/Code.hpp"
+#include "Shinobi/Eida.hpp"
+#include "Kuchiyose/EidaDaemon.hpp"
+#include "Shinobi/MechaNaruto.hpp"
 #include "Shinobi/ObitoKid.hpp"
 #include "Shinobi/KakashiKid.hpp"
 #include "Shinobi/Kurotsuchi.hpp"
@@ -52,12 +55,6 @@
 #include "Shinobi/Pakura.hpp"
 #include "Shinobi/Hanzo.hpp"
 #include "Shinobi/Urashiki.hpp"
-#include "Kuchiyose/PainBanteng.hpp"
-#include "Kuchiyose/PainBadak.hpp"
-#include "Kuchiyose/PainKepiting.hpp"
-#include "Kuchiyose/PainKadal.hpp"
-#include "Kuchiyose/PainDevaPath.hpp"
-#include "Kuchiyose/PainChikusudoNaraka.hpp"
 #include "Shinobi/NarakaPath.hpp" // Naraka/Animal/Asura/Human/Perta Path units (no longer spawned by Nagato)
 #include "Shinobi/Sai.hpp"
 #include "Shinobi/Sakura.hpp"
@@ -128,7 +125,7 @@
 #include "Shinobi/Hamura.hpp"
 #include "Shinobi/Momoshiki.hpp"
 #include "Shinobi/NarutoHokage.hpp"
-#include "Shinobi/Borushiki.hpp"
+#include "Shinobi/Boruto.hpp"
 #include "Shinobi/KonohamaruAdult.hpp"
 #include "Shinobi/Kawaki.hpp"
 #include "Shinobi/Mitsuki.hpp"
@@ -219,7 +216,6 @@ public:
 		is("TobiExtermination") ptr = new TobiExtermination();
 		is("Hizashi") ptr = new Hizashi();
 		is("Nagato") ptr = new Nagato();
-		is("PainChikusudo") ptr = new PainChikusudo();
 		is("NagatoKid") ptr = new NagatoKid();
 		// V8 sprite pack batch
 		is("Fugaku") ptr = new Fugaku();
@@ -229,6 +225,10 @@ public:
 		// V9 sprite pack batch
 		is("Indra") ptr = new Indra();
 		is("Kinshiki") ptr = new Kinshiki();
+		is("Code") ptr = new Code();
+		is("Eida") ptr = new Eida();
+		is("EidaDaemon") ptr = new EidaDaemon();
+		is("MechaNaruto") ptr = new MechaNaruto();
 		is("ObitoKid") ptr = new ObitoKid();
 		is("KakashiKid") ptr = new KakashiKid();
 		is("Kurotsuchi") ptr = new Kurotsuchi();
@@ -252,12 +252,6 @@ public:
 				is("ObitoWar")						ptr = new ObitoWar();
 		is("ObitoUnmask")					ptr = new ObitoUnmask(); // transform form of ObitoWar: same class
 		is("JinpachiMunashi")			ptr = new JinpachiMunashi();
-		is("PainBanteng") ptr = new PainBanteng();
-		is("PainBadak") ptr = new PainBadak();
-		is("PainKepiting") ptr = new PainKepiting();
-		is("PainKadal") ptr = new PainKadal();
-		is("PainDevaPath") ptr = new PainDevaPath();
-		is("PainChikusudoNaraka") ptr = new PainChikusudoNaraka();
 		is("AnimalPath") 					ptr = new AnimalPath();
 		is("AsuraPath") 					ptr = new AsuraPath();
 		is("NarakaPath") 					ptr = new NarakaPath();
@@ -328,7 +322,7 @@ public:
 		is("Ibiki")							ptr = new Ibiki();
 		is("Yamato")						ptr = new Yamato();
 		is("Hamura")						ptr = new Hamura();
-		else if (name == "Borushiki" || name == "BorutoTBV") ptr = new Borushiki(); // Borushiki -> BorutoTBV
+		else if (name == "Boruto" || name == "Borushiki" || name == "BorutoTBV") ptr = new Boruto(); // Boruto -> Borushiki -> BorutoTBV
 		is("KonohamaruAdult")				ptr = new KonohamaruAdult();
 		else if (name == "Kawaki") ptr = new Kawaki();
 		else if (name == "Mitsuki") ptr = new Mitsuki();
