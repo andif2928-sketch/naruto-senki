@@ -48,11 +48,11 @@
 			<key>frame</key>
 			<string>{{1770,1622},{38,82}}</string>
 			<key>offset</key>
-			<string>{-8,-4}</string>
+			<string>{-8,-3}</string>
 			<key>rotated</key>
 			<false/>
 			<key>sourceColorRect</key>
-			<string>{{12,6},{38,82}}</string>
+			<string>{{12,5},{38,82}}</string>
 			<key>sourceSize</key>
 			<string>{78,86}</string>
 		</dict>
