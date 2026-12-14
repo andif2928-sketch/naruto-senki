@@ -1,12 +1,21 @@
-# Audit damage NSWOS · 13 Desember 2026
+# Audit damage NSWOS · 14 Desember 2026
 
-[CSV per aksi](NSWOS-balance.csv) memuat 150 unit termasuk skin dan transformasi. Untuk memperbaruinya, jalankan `python3 tools/balance_audit.py > docs/NSWOS-balance.csv` dari direktori proyek NarutoSenki.
+[CSV per aksi](NSWOS-balance.csv) memuat 151 unit termasuk skin dan transformasi. Untuk memperbaruinya, jalankan `python3 tools/balance_audit.py > docs/NSWOS-balance.csv` dari direktori proyek NarutoSenki.
+
+## Penyesuaian S5 pada 14 Desember
+
+Perkiraan saat semua hit mengenai satu target memakai bonus rata-rata 24,5 per hit. Batas 7.000 dibulatkan ke bawah per hit. Frame, frekuensi hit dan kontrol tetap sama.
+
+| Form | Hit | Damage dasar per hit | Estimasi sebelum | Estimasi sesudah |
+| --- | ---: | ---: | ---: | ---: |
+| Naruto Baryon | 20 | 411 → 325 | 8.710 | 6.990 |
+| Momoshiki Immortal | 13 | 680 → 513 | 9.158,5 | 6.987,5 |
 
 ## Hasil
 
-- 101 unit mengikuti kurva proyek. Dari 504 slot aktif, 472 skill damage berada dalam batas dan 32 masuk kategori utilitas. NagatoKid hanya memiliki empat skill aktif.
-- 49 unit lama menyumbang 245 slot pembanding. Angka mereka dicatat tanpa memaksakan kurva karakter baru.
-- 104 dari 472 skill damage memiliki minimal 20 event serang termasuk entitas anak. Jumlah event tidak memastikan semua serangan mengenai satu target.
+- 103 unit mengikuti kurva proyek. Dari 514 slot aktif, 483 skill damage berada dalam batas dan 31 masuk kategori utilitas. NagatoKid hanya memiliki empat skill aktif.
+- 48 unit lama menyumbang 240 slot pembanding. Angka mereka dicatat tanpa memaksakan kurva karakter baru.
+- 98 dari 483 skill damage memiliki minimal 20 event serang termasuk entitas anak. Jumlah event tidak memastikan semua serangan mengenai satu target.
 - Audit mengurangi damage 47 skill pada 39 unit karena efek kontrol juga terjadi lewat stun satu detik atau entitas anak. S5 Tenten dikoreksi terpisah. Tidak ada perubahan durasi stun atau cooldown pada penyesuaian ini.
 
 | Aksi | Potensi awal | Setelah koreksi | Penyebab |

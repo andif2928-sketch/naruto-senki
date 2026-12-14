@@ -82,7 +82,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
-			<p type="attackValue">80</p>
+			<p type="attackValue">90</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">16</p>
 			<p type="cd">0</p>
@@ -93,7 +93,7 @@
 			<f>Code_NAttack_03</f>
 			<e type="setSound">Audio/Code/Attack.ogg</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			<e type="setControlBox">n_hit</e>
 			<f>Code_NAttack_04</f>
 			<f>Code_NAttack_05</f>
 			<e type="setSound">Audio/Code/codeLaugh.ogg</e>
@@ -102,7 +102,7 @@
 			<e type="setCharge">80</e>
 			<e type="setAttackBox">c_hit</e>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setAttackBox">n_hit</e>
+			<e type="setControlBox">n_hit</e>
 			<e type="setAttackBox">b_hit</e>
 			<f>Code_NAttack_07</f>
 			<f>Code_NAttack_08</f>
@@ -219,7 +219,7 @@
 	<action name="skill03">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">150</p>
+			<p type="attackValue">255</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">25</p>
@@ -229,25 +229,25 @@
 			<e type="setSound">Audio/Code/wuish.ogg</e>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_01</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill03_02</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_03</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill03_04</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_05</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_06</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill03_07</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_08</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill03_09</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_10</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill03_11</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill03_12</f>
@@ -255,11 +255,11 @@
 			<f>Code_Skill03_15</f>
 			<e type="setSound">Audio/Code/dumm.ogg</e>
 			<e type="setSound">Audio/Code/singking.ogg</e>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setControlBox">b_hit</e>
 			<f>Code_Skill03_16</f>
 			<e type="setAttackBox">b_hit</e>
 			<f>Code_Skill03_17</f>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setControlBox">b_hit</e>
 			<f>Code_Skill03_18</f>
 			<e type="setAttackBox">b_hit</e>
 			<f>Code_Skill03_19</f>
@@ -276,7 +276,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">122</p>
+			<p type="attackValue">208</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
@@ -288,30 +288,30 @@
 			<e type="setCommand">setInvincible</e>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_01</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_02</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_03</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_04</f>
 			<e type="setSound">Audio/Code/dash_effect.ogg</e>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_05</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_06</f>
 			<e type="setSound">Audio/Code/dash_effect.ogg</e>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_07</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_08</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_09</f>
 			<e type="setSound">Audio/Code/Ceking.ogg</e>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_10</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_11</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_12</f>
 			<e type="setSound">Audio/Code/dash_effect.ogg</e>
 			<f>Code_Skill04_13</f>
@@ -323,24 +323,24 @@
 			<f>Code_Skill04_17</f>
 			<e type="setSound">Audio/Code/Vo12.ogg</e>
 			<e type="setSound">Audio/Code/Twitt.ogg</e>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_18</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_19</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_20</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_21</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_Skill04_22</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_Skill04_23</f>
 			<e type="setSound">Audio/Code/Duarrr.ogg</e>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setControlBox">f_hit</e>
 			<f>Code_Skill04_24</f>
 			<e type="setAttackBox">f_hit</e>
 			<f>Code_Skill04_25</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setControlBox">f_hit</e>
 			<f>Code_Skill04_26</f>
 			<e type="setAttackBox">f_hit</e>
 			<f>Code_Skill04_27</f>
@@ -352,7 +352,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">146</p>
+			<p type="attackValue">253</p>
 			<p type="attackRangeX">32</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -363,92 +363,92 @@
 			<e type="setCommand">setInvincible</e>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_CodeUltimate_01</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_02</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_CodeUltimate_03</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_04</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_05</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_CodeUltimate_06</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_07</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_CodeUltimate_08</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_09</f>
 			<e type="setAttackBox">ab_hit</e>
 			<f>Code_CodeUltimate_10</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_11</f>
-			<e type="setAttackBox">ab_hit</e>
+			<e type="setControlBox">ab_hit</e>
 			<f>Code_CodeUltimate_12</f>
 			<e type="setSound">Audio/Code/ougis.ogg</e>
 			<e type="setSound">Audio/Code/Tegieerrrrr.ogg</e>
 			<e type="setSound">Audio/Code/singking.ogg</e>
 			<e type="setAttackBox">l_hit</e>
 			<f>Code_CodeUltimate_13</f>
-			<e type="setAttackBox">l_hit</e>
+			<e type="setControlBox">l_hit</e>
 			<f>Code_CodeUltimate_14</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>Code_CodeUltimate_15</f>
-			<e type="setAttackBox">l_hit</e>
+			<e type="setControlBox">l_hit</e>
 			<f>Code_CodeUltimate_16</f>
 			<e type="setAttackBox">l_hit</e>
 			<f>Code_CodeUltimate_17</f>
 			<e type="setSound">Audio/Code/Vo0.ogg</e>
 			<e type="setSound">Audio/Code/singhh.ogg</e>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>Code_CodeUltimate_18</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>Code_CodeUltimate_19</f>
 			<e type="setAttackBox">s_hit</e>
 			<f>Code_CodeUltimate_20</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>Code_CodeUltimate_21</f>
 			<e type="setSound">Audio/Code/dash_effect.ogg</e>
 			<e type="setAttackBox">s_hit</e>
 			<f>Code_CodeUltimate_22</f>
 			<e type="setSound">Audio/Code/dash_effect.ogg</e>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>Code_CodeUltimate_23</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>Code_CodeUltimate_24</f>
 			<e type="setAttackBox">s_hit</e>
 			<f>Code_CodeUltimate_25</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<e type="setSound">Audio/Code/Vo0001.ogg</e>
 			<f>Code_CodeUltimate_26</f>
 			<e type="setSound">Audio/Code/Duarrr.ogg</e>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_27</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_28</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_29</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_30</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_31</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_32</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_33</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_34</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_35</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_36</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_37</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_38</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_39</f>
-			<e type="setAttackBox">f2_hit</e>
+			<e type="setControlBox">f2_hit</e>
 			<f>Code_CodeUltimate_40</f>
 			<e type="setAttackBox">f2_hit</e>
 			<f>Code_CodeUltimate_41</f>

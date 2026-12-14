@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">ShinoBugBall</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Shino_BugBall_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Shino_BugBall_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+      </frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">aAttack</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Shino_BugBall_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Shino/Shino_SFX5.ogg</e>
+			<f>Shino_BugBall_02</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_03</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_04</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_05</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_06</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_07</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_08</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_09</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_10</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_11</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_12</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_13</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_14</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_15</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_16</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_17</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_18</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_19</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_20</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_21</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Shino/Shino_SFX5_1.ogg</e>
+			<f>Shino_BugBall_22</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_23</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_24</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_25</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_26</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_27</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_28</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_29</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_30</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_31</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_32</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_33</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_34</f>
+			<e type="setDelay">-2</e>
+			<f>Shino_BugBall_35</f>
+			<e type="setDelay">-2</e>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>

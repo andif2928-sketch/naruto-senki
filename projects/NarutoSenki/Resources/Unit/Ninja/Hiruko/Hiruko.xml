@@ -135,6 +135,7 @@
 			<p type="combatPoint">1320</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvincible</e>
 			<f>Hiruko_Skill01_01</f>
 			<f>Hiruko_Skill01_02</f>
 			<f>Hiruko_Skill01_03</f>
@@ -156,18 +157,19 @@
 			<f>Hiruko_Kosong</f>
 			<e type="setMon">HirukoPetirViral</e>
 			<f>Hiruko_Kosong</f>
-			<f>Hiruko_Kosong</f>
-			<f>Hiruko_Kosong</f>
-			<f>Hiruko_Kosong</f>
-			<f>Hiruko_Kosong</f>
+			<f>Hiruko_Skill01_15</f>
+			<f>Hiruko_Skill01_16</f>
+			<f>Hiruko_Skill01_17</f>
+			<f>Hiruko_Skill01_18</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill02">
 		<data>
 			<p type="attackType">fAttack</p>
 			<p type="attackValue">239</p>
-			<p type="attackRangeX">30</p>
-			<p type="attackRangeY">40</p>
+			<p type="attackRangeX">360</p>
+			<p type="attackRangeY">60</p>
 			<p type="cd">15</p>
 			<p type="combatPoint">0</p>
 		</data>
@@ -186,13 +188,13 @@
 			<f>Hiruko_Skill02_07</f>
 			<e type="setSound">Audio/Hiruko/s2_sfx_water.ogg</e>
 			<f>Hiruko_Skill02_08</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">s_hit</e>
 			<f>Hiruko_Skill02_09</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setAttackBox">s_hit</e>
 			<f>Hiruko_Skill02_10</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>Hiruko_Skill02_11</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setAttackBox">f_hit</e>
 			<f>Hiruko_Skill02_12</f>
 			<e type="setSound">Audio/Hiruko/s2_sfx_bubble.ogg</e>
 			<f>Hiruko_Skill02_13</f>
@@ -205,12 +207,13 @@
 		<data>
 			<p type="attackType">cAttack</p>
 			<p type="attackValue">300</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">150</p>
+			<p type="attackRangeY">56</p>
 			<p type="cd">25</p>
 			<p type="combatPoint">1980</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvincible</e>
 			<f>Hiruko_Skill03_01</f>
 			<f>Hiruko_Skill03_02</f>
 			<e type="setSound">Audio/Hiruko/Hiruko_Skill03.ogg</e>
@@ -231,18 +234,20 @@
 			<e type="setAttackBox">s_hit</e>
 			<f>Hiruko_Skill03_13</f>
 			<e type="setMon">HirukoChuiDi</e>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">332</p>
-			<p type="attackRangeX">48</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackRangeX">240</p>
+			<p type="attackRangeY">68</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">2880</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvincible</e>
 			<f>Hiruko_Skill04_01</f>
 			<f>Hiruko_Skill04_02</f>
 			<f>Hiruko_Skill04_03</f>
@@ -282,18 +287,20 @@
 			<f>Hiruko_Skill04_26</f>
 			<f>Hiruko_Skill04_27</f>
 			<f>Hiruko_Skill04_28</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
 			<p type="attackType">aAttack</p>
 			<p type="attackValue">1006</p>
-			<p type="attackRangeX">30</p>
-			<p type="attackRangeY">29</p>
+			<p type="attackRangeX">320</p>
+			<p type="attackRangeY">64</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">5000</p>
 		</data>
 		<frame>
+			<e type="setCommand">setInvincible</e>
 			<f>Hiruko_Skill05_01</f>
 			<f>Hiruko_Skill05_02</f>
 			<e type="setSound">Audio/Hiruko/Hiruko_Skill05.ogg</e>
@@ -352,6 +359,7 @@
 			<f>Hiruko_Skill05_45</f>
 			<f>Hiruko_Skill05_46</f>
 			<f>Hiruko_Skill05_47</f>
+			<e type="setCommand">reInvincible</e>
 		</frame>
 	</action>
 </unit>

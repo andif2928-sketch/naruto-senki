@@ -141,7 +141,7 @@ def skill_profile(data: dict, events: list[tuple[str, str]]) -> tuple[int, int]:
     kind = data.get("attackType", "")
     own_hits = sum(1 for k, _ in events if k == "setAttackBox")
     own_damage = _num(data.get("attackValue")) * own_hits
-    boxes = {v for k, v in events if k == "setAttackBox"}
+    boxes = {v for k, v in events if k in ("setAttackBox", "setControlBox")}
     flags = 0
     spawned_damage = 0.0
     reach = abs(_num(data.get("attackRangeX")))

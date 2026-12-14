@@ -488,6 +488,7 @@ DIAMOND_TUNE = {
 # Per-hero (zoom multiplier, dx, dy) on top of the official slain framing, for art whose
 # calibrated face size/position differs from the ImmortalSasuke/Madara badges.
 SLAIN_TUNE = {
+    "KonohamaruAdult": (0.86, -10, 0),
     "Tayuya": (0.9, -40, 40), "Kushimaru": (0.9, -25, 20), "Suigetsu": (0.72, 0, 2), "Hizashi": (0.80, -4, 4),
     "Toneri": (0.82, 0, 4),
     "Sarada": (0.7, 0, 0), "Darui": (0.75, 0, 10), "Ibiki": (0.65, 0, 6), "Hashirama": (0.85, 0, 0), "KinkakuGinkaku": (0.85, -25, 0),

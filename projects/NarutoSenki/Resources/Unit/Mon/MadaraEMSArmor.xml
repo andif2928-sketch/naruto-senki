@@ -49,109 +49,111 @@
 		</data>
 		<frame>
 			<f>MadaraEMS_Armor_00</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_01</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_02</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_03</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_04</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_05</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_06</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_07</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_08</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_09</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_10</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_11</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_12</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_13</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_14</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_15</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_16</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_17</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_18</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_19</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_20</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_21</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_22</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_23</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
+			<e type="setSkillEffect">expandArmorSlash</e>
 			<f>MadaraEMS_Armor_24</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_25</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_26</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_27</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_28</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_29</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_30</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_31</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_32</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_33</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_34</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_35</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_36</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_37</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_38</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_39</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_40</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_41</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_42</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_43</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_44</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_45</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
+			<e type="setSkillEffect">resetArmorSlash</e>
 			<f>MadaraEMS_Armor_46</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_47</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_48</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_49</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_50</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<f>MadaraEMS_Armor_51</f>
-			<e type="setDelay">-4</e>
+			<e type="setDelay">-2</e>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

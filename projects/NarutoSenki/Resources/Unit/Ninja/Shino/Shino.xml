@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unit>
-
 	<action name="Idle">
 		<data>
 			<p type="attackType">Shino</p>
@@ -13,10 +12,10 @@
 			<f>Shino_Idle_001</f>
 			<f>Shino_Idle_002</f>
 			<f>Shino_Idle_003</f>
-			<f>Shino_Idle_004</f>
+			<f>Shino_Idle_005</f>
+			<f>Shino_Idle_007</f>
 		</frame>
 	</action>
-
 	<action name="Walk">
 		<frame>
 			<f>Shino_Walk_01</f>
@@ -27,22 +26,19 @@
 			<f>Shino_Walk_06</f>
 		</frame>
 	</action>
-
 	<action name="Hurt">
 		<frame>
 			<e type="setMove">32</e>
 			<f>Shino_Hurt_01</f>
 			<f>Shino_Hurt_02</f>
-			<e type="setSound">Audio/Shino/Shino_hurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="AirHurt">
 		<frame>
-			<f>Shino_AirHurt_001</f>
+			<f>Shino_AirHurt_01</f>
+			<e type="setSound">Audio/Shino/Shino_AirHurt.ogg</e>
 		</frame>
 	</action>
-
 	<action name="KnockDown">
 		<frame>
 			<f>Shino_KnockDown_001</f>
@@ -54,7 +50,6 @@
 			<f>Shino_KnockDown_005</f>
 		</frame>
 	</action>
-
 	<action name="Float">
 		<frame>
 			<f>Shino_Float_001</f>
@@ -64,7 +59,6 @@
 			<f>Shino_Float_003</f>
 		</frame>
 	</action>
-
 	<action name="Dead">
 		<frame>
 			<f>Shino_KnockDown_001</f>
@@ -72,7 +66,6 @@
 			<e type="setSound">Audio/Shino/Shino_dead.ogg</e>
 		</frame>
 	</action>
-
 	<action name="nAttack">
 		<data>
 			<p type="attackType">nAttack</p>
@@ -97,16 +90,16 @@
 			<f>Shino_NAttack_009</f>
 			<e type="setSound">Audio/Effect/combo2.ogg</e>
 			<f>Shino_NAttack_010</f>
-			<e type="setSound">Audio/Shino/Shino_combo.ogg</e>
+			<e type="setSound">Audio/Shino/Shino_NAttack.ogg</e>
 			<e type="setMove">16</e>
 			<f>Shino_NAttack_011</f>
 			<f>Shino_NAttack_012</f>
 			<e type="setAttackBox">l_hit</e>
+			<f>Shino_NAttack_013</f>
 			<e type="setSound">Audio/Effect/combo3.ogg</e>
 			<e type="setDelay">10</e>
 		</frame>
 	</action>
-
 	<action name="skill01">
 		<data>
 			<p type="attackType">cBuff</p>
@@ -117,13 +110,15 @@
 			<p type="combatPoint">0</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Shino/Shino_skill1.ogg</e>
-			<f>Shino_Skill01_001</f>
-			<f>Shino_Skill01_002</f>
-			<f>Shino_Skill01_003</f>
-			<e type="setDelay">10</e>
-			<f>Shino_Skill01_002</f>
-			<f>Shino_Skill01_001</f>
+			<e type="setRandomSound">Audio/Shino/Shino_skill1.ogg,Audio/Shino/Shino_Skill1B.ogg</e>
+			<f>Shino_Skill01_01</f>
+			<e type="setSound">Audio/SFX/seal.ogg</e>
+			<f>Shino_Skill01_02</f>
+			<f>Shino_Skill01_03</f>
+			<f>Shino_Skill01_04</f>
+			<f>Shino_Skill01_05</f>
+			<f>Shino_Skill01_06</f>
+			<f>Shino_Skill01_07</f>
 			<e type="setBuff">17</e>
 		</frame>
 	</action>
@@ -137,10 +132,11 @@
 			<p type="combatPoint">1520</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Shino/Shino_skill2.ogg</e>
 			<f>Shino_Skill02_001</f>
+			<e type="setRandomSound">Audio/Shino/Shino_skill2.ogg,Audio/Shino/Shino_Skill2B.ogg</e>
 			<f>Shino_Skill02_002</f>
-			<e type="setMon">FakeShino</e>
+			<e type="setMon">ShinoBugAir</e>
+			<f>Shino_Skill02_003</f>
 			<e type="setDelay">20</e>
 		</frame>
 	</action>
@@ -154,82 +150,162 @@
 			<p type="combatPoint">1840</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Shino/Shino_skill3.ogg</e>
+			<e type="setRandomSound">Audio/Shino/Shino_skill3.ogg,Audio/Shino/Shino_Skill3B.ogg</e>
 			<f>Shino_Skill03_001</f>
-			<e type="setMon">BugPillar</e>
+			<e type="setMon">ShinoBugPillar</e>
 			<f>Shino_Skill03_002</f>
 			<f>Shino_Skill03_003</f>
-			<f>Shino_Skill03_004</f>
 			<e type="setDelay">20</e>
+			<f>Shino_Skill03_004</f>
 		</frame>
 	</action>
 	<action name="skill04">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">760</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">48</p>
+			<p type="attackValue">434</p>
+			<p type="attackRangeX">35</p>
+			<p type="attackRangeY">56</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">3040</p>
 		</data>
 		<frame>
-			<e type="setSound">Audio/Effect/ougis.ogg</e>
-			<f>Shino_Skill05_001</f>
-			<e type="setSound">Audio/Shino/Shino_skill4.ogg</e>
-			<f>Shino_Skill05_002</f>
-			<f>Shino_Skill05_003</f>
-			<e type="setAttackBox">s_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<f>Shino_Skill05_004</f>
-			<f>Shino_Skill05_005</f>
-			<e type="setAttackBox">s_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<f>Shino_Skill05_006</f>
-			<f>Shino_Skill05_007</f>
-			<e type="setAttackBox">s_hit</e>
-			<e type="setDSound">Audio/Effect/damage_l.ogg</e>
-			<f>Shino_Skill05_008</f>
-			<f>Shino_Skill05_009</f>
+			<f>Shino_Skill04_01</f>
+			<e type="setDelay">-4</e>
+			<e type="setRandomSound">Audio/Shino/Shino_skill4.ogg,Audio/Shino/Shino_Skill4B.ogg</e>
+			<f>Shino_Skill04_02</f>
+			<e type="setDelay">-4</e>
+			<e type="setSound">Audio/Shino/Shino_SFX4.ogg</e>
 			<e type="setAttackBox">f_hit</e>
-			<e type="setDSound">Audio/Effect/damage_h.ogg</e>
-			<f>Shino_Skill05_010</f>
-			<f>Shino_Skill05_011</f>
-			<f>Shino_Skill05_012</f>
-			<e type="setDelay">20</e>
+			<f>Shino_Skill04_03</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">ac_hit</e>
+			<f>Shino_Skill04_04</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill04_05</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_06</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill04_07</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_08</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill04_09</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_10</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill04_11</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_12</f>
+			<e type="setDelay">-4</e>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill04_13</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_14</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_15</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_16</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_17</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_18</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_19</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_20</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_21</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_22</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_23</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_24</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_25</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_26</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_27</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_28</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_29</f>
+			<e type="setDelay">-4</e>
+			<f>Shino_Skill04_30</f>
+			<e type="setDelay">-4</e>
 		</frame>
 	</action>
 	<action name="skill05">
 		<data>
-			<p type="attackType">Summon</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
+			<p type="attackType">oAttack</p>
+			<p type="attackValue">400</p>
+			<p type="attackRangeX">195</p>
+			<p type="attackRangeY">60</p>
 			<p type="cd">1</p>
 			<p type="combatPoint">8600</p>
 		</data>
 		<frame>
-			<e type="setCommand">setInvincible</e>
-			<f>Shino_Skill04_001</f>
+			<f>Shino_Skill05_01</f>
 			<e type="setOugis">10</e>
-			<f>Shino_Skill04_002</f>
-			<e type="setMon">BugTomado</e>
+			<f>Shino_Skill05_01</f>
 			<e type="setSound">Audio/Shino/Shino_skill5.ogg</e>
-			<e type="setDelay">20</e>
-			<e type="setCommand">reInvincible</e>
+			<f>Shino_Skill05_02</f>
+			<f>Shino_Skill05_03</f>
+			<e type="setMon">ShinoBugBall</e>
+			<f>Shino_Skill05_03</f>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">m_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<e type="setSound">Audio/Shino/Shino_Skill5_1.ogg</e>
+			<f>Shino_Skill05_03</f>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">f_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_03</f>
+			<e type="setAttackBox">a_hit</e>
+			<f>Shino_Skill05_04</f>
+			<e type="setAttackBox">a_hit</e>
 		</frame>
 	</action>
-
 	<action name="skill06">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill07">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill08">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill09">
-		<frame></frame>
+		<frame />
 	</action>
 	<action name="skill10">
 		<data>
@@ -240,37 +316,12 @@
 			<p type="cd">10</p>
 		</data>
 		<frame>
-			<f>Shino_Skill10_003</f>
-			<f>Shino_Skill10_001</f>
-			<f>Shino_Skill10_002</f>
-			<e type="setMon">Bug</e>
-			<e type="setSound">Audio/Shino/Shino_skill1_1.ogg</e>
+			<f>Shino_Skill10_01</f>
+			<f>Shino_Skill10_02</f>
 			<e type="setDelay">10</e>
-		</frame>
-	</action>
-	<action name="skill11">
-		<data>
-			<p type="attackType">aAttack</p>
-			<p type="attackValue">200</p>
-			<p type="attackRangeX">32</p>
-			<p type="attackRangeY">32</p>
-			<p type="cd">15</p>
-		</data>
-		<frame>
-
-		</frame>
-
-	</action>
-	<action name="skill12">
-		<data>
-			<p type="attackType">nAttack</p>
-			<p type="attackValue">0</p>
-			<p type="attackRangeX">0</p>
-			<p type="attackRangeY">0</p>
-			<p type="cd">0</p>
-		</data>
-		<frame>
-
+			<e type="setCommand">findTarget</e>
+			<e type="setMon">ShinoBugBone</e>
+			<f>Shino_Skill10_03</f>
 		</frame>
 	</action>
 </unit>

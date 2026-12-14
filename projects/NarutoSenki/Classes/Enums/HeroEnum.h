@@ -90,6 +90,7 @@ namespace HeroEnum
 	mk_const(Sasuke);
 	mk_const(ImmortalSasuke);
 	mk_const(SasukeRinnegan);
+	mk_const(SasukeHebi);
 	mk_const(ShindenSasuke);
 	mk_const(Isshiki);
 

@@ -43,7 +43,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">228</p>
+			<p type="attackValue">307</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">320</p>
 			<p type="cd">0</p>
@@ -55,57 +55,57 @@
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_03</f>
 			<f>Eida_Omnipotence_04</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_05</f>
 			<f>Eida_Omnipotence_06</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_07</f>
 			<f>Eida_Omnipotence_08</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
+			<f>Eida_Omnipotence_09</f>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
-			<f>Eida_Omnipotence_09</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_10</f>
 			<e type="setSound">Audio/Eida/beam.ogg</e>
 			<e type="setAttackBox">f_hit</e>
+			<e type="setControlBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
+			<e type="setControlBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
+			<e type="setControlBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">c_hit</e>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setControlBox">c_hit</e>
 			<e type="setAttackBox">c_hit</e>
 			<f>Eida_Omnipotence_11</f>
 			<f>Eida_Omnipotence_12</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>Eida_Omnipotence_13</f>
 			<f>Eida_Omnipotence_14</f>
 			<e type="setAttackBox">ac_hit</e>

@@ -6,6 +6,10 @@
 HeroSkins = HeroSkins or {}
 
 HeroSkins.ByBase = {
+    ImmortalSasuke = {
+        { id = 'ImmortalSasuke', label = 'DEFAULT' },
+        { id = 'SasukeHebi', label = 'HEBI' },
+    },
     Pain = {
         { id = 'Pain', label = 'DEFAULT' },
         { id = 'PainRoninSamurai', label = 'RONIN SAMURAI' },

@@ -77,7 +77,7 @@
 	<action name="skill01">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">880</p>
+			<p type="attackValue">1125</p>
 			<p type="attackRangeX">20</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">10</p>
@@ -91,7 +91,7 @@
 			<e type="setDelay">20</e>
 			<f>EidaDaemon_Skill01_003</f>
 			<e type="setSound">Audio/EidaDaemon/dmn_u_idiot.ogg</e>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setControlBox">f_hit</e>
 			<e type="setSound">Audio/Eida/rock_hit2.ogg</e>
 			<f>EidaDaemon_Skill01_004</f>
 			<f>EidaDaemon_Skill01_005</f>

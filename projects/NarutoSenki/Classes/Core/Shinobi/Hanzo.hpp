@@ -7,4 +7,11 @@
  */
 class Hanzo : public GenericShinobi
 {
+public:
+	float getAttackReach(bool front) override
+	{
+		if (_state == State::SATTACK && _currentActionSlot == 2)
+			return MAX(0.0f, getDrawnAttackReach(front) - _attackRangeX);
+		return GenericShinobi::getAttackReach(front);
+	}
 };

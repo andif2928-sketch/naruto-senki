@@ -53,11 +53,11 @@ def rows():
             rate = round(total / seconds, 2) if seconds else ""
             yield (hero, curve or "legacy", slot, cd, seconds, rate, own, len(list(b.attack_boxes(events))),
                    "+".join(sorted(b.control_hits(events))), direct, spawned, burn,
-                   total, effective, target, status)
+                   total, effective, target, status, b.poison_damage(hero, slot))
 
 
 if __name__ == "__main__":
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("hero", "curve", "action", "cd", "basic_seconds", "basic_dps", "own_boxes", "all_boxes", "control",
-                     "direct", "entities", "burn", "total", "normalized", "target", "status"))
+                     "direct", "entities", "burn", "total", "normalized", "target", "status", "poison"))
     writer.writerows(rows())

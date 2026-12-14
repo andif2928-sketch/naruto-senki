@@ -48,7 +48,7 @@
 	<action name="nAttack">
 		<data>
 			<p type="attackType">aAttack</p>
-			<p type="attackValue">14</p>
+			<p type="attackValue">84</p>
 			<p type="attackRangeX">48</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">0</p>
@@ -58,133 +58,133 @@
 			<e type="setAttackBox">a_hit</e>
 			<e type="setSound">Audio/Urashiki/Api.ogg</e>
 			<f>Urashiki_Api1_08</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_06</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_05</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_04</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_03</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_02</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_01</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_09</f>
+			<e type="setControlBox">a_hit</e>
+			<e type="setSound">Audio/Urashiki/Api.ogg</e>
+			<f>Urashiki_Api1_08</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_07</f>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_06</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_04</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_02</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_01</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_09</f>
+			<e type="setControlBox">a_hit</e>
+			<e type="setSound">Audio/Urashiki/Api.ogg</e>
+			<f>Urashiki_Api1_08</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_07</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_06</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_05</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_04</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_03</f>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_02</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Urashiki_Api1_01</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_09</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
+			<e type="setSound">Audio/Urashiki/Api.ogg</e>
+			<f>Urashiki_Api1_08</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_07</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_06</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_05</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_04</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_03</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_02</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_01</f>
+			<e type="setControlBox">a_hit</e>
+			<f>Urashiki_Api1_09</f>
+			<e type="setControlBox">a_hit</e>
 			<e type="setSound">Audio/Urashiki/Api.ogg</e>
 			<f>Urashiki_Api1_08</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_06</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_04</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_02</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_01</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_09</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<e type="setSound">Audio/Urashiki/Api.ogg</e>
 			<f>Urashiki_Api1_08</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_06</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_04</f>
 			<e type="setAttackBox">a_hit</e>
 			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_02</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_01</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_09</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<e type="setSound">Audio/Urashiki/Api.ogg</e>
 			<f>Urashiki_Api1_08</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_06</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_04</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_02</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_01</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_09</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setSound">Audio/Urashiki/Api.ogg</e>
-			<f>Urashiki_Api1_08</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_06</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_04</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_02</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_01</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_09</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setSound">Audio/Urashiki/Api.ogg</e>
-			<f>Urashiki_Api1_08</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_06</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_04</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_02</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_01</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_09</f>
-			<e type="setAttackBox">a_hit</e>
-			<e type="setSound">Audio/Urashiki/Api.ogg</e>
-			<f>Urashiki_Api1_08</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_07</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_06</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_05</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_04</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_03</f>
-			<e type="setAttackBox">a_hit</e>
-			<f>Urashiki_Api1_02</f>
-			<e type="setAttackBox">a_hit</e>
+			<e type="setControlBox">a_hit</e>
 			<f>Urashiki_Api1_01</f>
 			<e type="setAttackBox">a_hit</e>
         --63

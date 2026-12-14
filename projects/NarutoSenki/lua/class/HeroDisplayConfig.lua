@@ -166,6 +166,7 @@ HeroDisplayConfig.Entries = {
     -- V6 (katakana as on the Select/<Hero>_font.png plates)
     Kawaki         = { kanji = 'カワキ',     name = 'KAWAKI' },
     Mitsuki        = { kanji = 'ミツキ',     name = 'MITSUKI' },
+    SasukeHebi = { kanji = '宇智波佐助 蛇', name = 'SASUKE HEBI' },
     ShindenSasuke  = { kanji = '宇智波佐助', name = 'SHINDEN SASUKE' },
     Indra          = { kanji = '大筒木因陀罗', name = 'OTSUTSUKI INDRA' },
     Kinshiki       = { kanji = '大筒木金式', name = 'OTSUTSUKI KINSHIKI' },

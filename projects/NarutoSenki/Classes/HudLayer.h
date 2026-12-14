@@ -54,6 +54,7 @@ public:
 	Sprite *status_hpMark;
 	ProgressTimer *status_expbar;
 	ProgressTimer *_hpFill = nullptr; // HP bar fill inside status_hpbar
+	float _hpFillTarget = 100.0f;
 	Menu *_shopMenu = nullptr;
 	MenuItem *_shopItem = nullptr;
 	extension::CCScale9Sprite *_shopBg = nullptr;

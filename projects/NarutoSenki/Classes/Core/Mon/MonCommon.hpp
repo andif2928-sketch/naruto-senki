@@ -11,6 +11,13 @@ public:
 	bool hasCustomSpawn() const override { return true; }
 };
 
+class DrawnReachMonster : public Monster
+{
+public:
+	CREATE_FUNC(DrawnReachMonster);
+	float getAttackReach(bool front) override { return getDrawnAttackReach(front); }
+};
+
 class OffsetAttackMonster : public CustomSpawnMonster
 {
 protected:
