@@ -80,7 +80,7 @@ class ContactTimingTest(unittest.TestCase):
         clone = ET.parse(PROJECT / "Resources/Unit/Mon/HirukoLightningClone.xml")
         self.assertFalse(set(recovery).intersection(f.text for f in clone.iter("f")))
         # Measure opaque shoe pixels near the caster axis, ignoring blue lightning.
-        remaining = set(recovery + ["Hiruko_Idle_01"])
+        remaining = set(recovery + [f"Hiruko_Idle_{i:02d}" for i in range(1, 6)])
         for atlas in (PROJECT / "Resources/Unit/Ninja/Hiruko").glob("*.plist"):
             data = plistlib.loads(atlas.read_bytes())["frames"]
             for name in remaining.intersection(data):
