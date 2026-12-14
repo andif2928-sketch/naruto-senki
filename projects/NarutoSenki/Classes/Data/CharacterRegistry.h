@@ -87,6 +87,8 @@ public:
 			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::RockLee || name == HeroEnum::LeeBruceLee || name == HeroEnum::RockLeeBruceLee)
 			return HeroEnum::Lee;
+		if (name == HeroEnum::SasukeHebi)
+			return HeroEnum::ImmortalSasuke;
 		if (name == HeroEnum::PainRoninSamurai)
 			return HeroEnum::Pain;
 		if (name == HeroEnum::TobiramaRoninSamurai)
@@ -267,6 +269,7 @@ public:
 			{"Haku", true},
 			// V10 sprite pack batch
 			{"Urashiki", true},
+			{"SasukeHebi", false},
 			{"PainRoninSamurai", false},
 			{"TobiramaRoninSamurai", false},
 			{"Rin", true},

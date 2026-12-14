@@ -7,6 +7,7 @@ to one target when every hit lands, which is enough to compare heroes with each 
 Skills 1-3 are normalised to the stock cooldowns (10/15/25 s): a skill on a shorter cooldown has
 to hit softer. Ougis (skill04/05) are gated by chakra, not by their cd, so they are compared raw.
 
+Explicit full-contact ougi budgets override the form curve for the Boruto group.
 Stock heroes (Naruto, Sasuke, Itachi, Gaara, Tobi ...) set the baseline. The added heroes follow
 the curve that matches how many forms they have:
   one form      strong early, weak late  : skills 1-3 above stock, ougi 2 below stock
@@ -102,6 +103,8 @@ HEROES = {
     "NarutoHokage": "two_form_base", "NarutoBaryon": "two_form_final",
     "Momoshiki": "two_form_base", "MomoshikiImmortal": "two_form_final",
     # ShindenSasuke (adult Sasuke pack, ougi 2 = fire rain)
+    "SasukeHebi": "one_form",
+    "Gaara": "one_form",
     "ShindenSasuke": "one_form",
     # three forms: Boruto (base) -> Borushiki (mid) -> BorutoTBV (final)
     "Boruto": "three_form_base", "Borushiki": "three_form_mid", "BorutoTBV": "three_form_final",
@@ -125,7 +128,7 @@ HEROES = {
 # a curve. DO NOT ADD to it: every NEW hero or form must go into HEROES (tests enforce it).
 NOT_ON_CURVE = frozenset([
     "Ashura", "Asuma", "Chiyo", "Choji", "Chojuro", "Danzo",
-    "DanzoAwakened", "Darui", "Fu", "Fuu", "Gaara", "Genma", "Guy", "Hagoromo",
+    "DanzoAwakened", "Darui", "Fu", "Fuu", "Genma", "Guy", "Hagoromo",
     "Hidan", "Ibiki", "Ino", "Iruka", "Izuna",
     "Jirobo", "Jugo", "Juzo", "Kaguya",
     "Kidomaru", "Kimimaro", "Konan", "Kushimaru", "Lee", "Menma", "Mifune",
@@ -314,6 +317,11 @@ def burn_damage(events):
     return 200 * 5 if ("setAttackBox", "ob_hit") in events else 0
 
 
+def poison_damage(hero, skill):
+    # Hanzo smoke applies once, independently of burn and clone contacts.
+    return 3 * 100 if (hero, skill) == ("Hanzo", "skill02") else 0
+
+
 def extra_damage(hero, acts, skill):
     """Damage a skill deals through the hero's summon / stance / skill buff (not its own hits)."""
     p, ev = acts[skill]
@@ -322,7 +330,7 @@ def extra_damage(hero, acts, skill):
     dmg = sum(clone_damage(hero, _num(x), nattack_value, cd, skill) for t, x in ev if t == "setClone")
     dmg += sum(spawn_damage(x, nattack_value, cd) for t, x in ev if t == "setSpawn")
     dmg += sum(mon_attack_damage(hero, _num(x)) for t, x in ev if t == "setMonAttack")
-    return dmg + skill_up_damage(acts, skill) + burn_damage(ev)
+    return dmg + skill_up_damage(acts, skill) + burn_damage(ev) + poison_damage(hero, skill)
 
 
 def _hero_root(hero):
@@ -472,11 +480,11 @@ def cc_flags(hero, skill):
     return tuple(f[1:] for f in CC_FLAGS if flags & ap.FLAG_BIT[f])
 
 
-def attack_boxes(events, stack=()):
+def attack_boxes(events, stack=(), include_control=False):
     """Hit events including nested nAttack casts, once per spawn and without cycles."""
     import ai_profile as ap
     for kind, name in events:
-        if kind == "setAttackBox":
+        if kind == "setAttackBox" or (include_control and kind == "setControlBox"):
             yield name
         elif kind in ("setMon", "setDMon", "setBullet"):
             key = ("Projectile" if kind == "setBullet" else "Mon", name)
@@ -485,18 +493,40 @@ def attack_boxes(events, stack=()):
             root = ap.load(*key)
             if root is not None:
                 sub = ap.actions(root).get("nAttack", ({}, []))[1]
-                yield from attack_boxes(sub, stack + (key,))
+                yield from attack_boxes(sub, stack + (key,), include_control)
 
 
 def control_hits(events):
     # CharacterBase::acceptAttack. o2/ct2/ct3 stun for 1s, ob stuns for 2s.
     # Plain launches and hg_hit (aliased to c_hit) do not trigger this cap.
-    return set(attack_boxes(events)) & {
+    return set(attack_boxes(events, include_control=True)) & {
         "o2_hit", "ob_hit", "ct2_hit", "ct3_hit", "s_hit", "ab_hit", "ts_hit", "sl_hit", "ct_hit",
     }
 
 
+# Expected damage at zero defense, including control discount and the mean
+# rand() % 50 roll per damaging contact in CharacterBase::setDamage.
+MEAN_HIT_BONUS = 24.5
+OUGI_BUDGETS = {
+    "NarutoBaryon": {"skill05": 7000},
+    "MomoshikiImmortal": {"skill05": 7000},
+    "Boruto":    {"skill04": 3200, "skill05": 5500},
+    "Borushiki": {"skill04": 3500, "skill05": 6000},
+    "BorutoTBV": {"skill04": 4000, "skill05": 6800},
+    "Eida":      {"skill04": 3000, "skill05": 5200},
+    "Urashiki":  {"skill04": 3000, "skill05": 5000},
+    "Code":      {"skill04": 2800, "skill05": 5000},
+}
+
+
 def base_target(hero, skill):
+    budget = OUGI_BUDGETS.get(hero, {}).get(skill)
+    if budget is not None:
+        events = _actions(_hero_root(hero))[skill][1]
+        hits = sum(1 for _ in attack_boxes(events))
+        raw = budget - MEAN_HIT_BONUS * hits
+        # target() applies the control discount once, after base_target().
+        return raw / CC_DISCOUNT if has_control(hero, skill) else raw
     skills, o1, o2 = CURVES[HEROES[hero]]
     factor = {"skill04": o1, "skill05": o2}.get(skill, skills)
     return STOCK[skill] * factor
@@ -531,6 +561,13 @@ def check(hero):
     for k in (SKILLS[:4] if hero in FOUR_SKILL_HEROES else SKILLS):
         t = target(hero, k)
         e = effective(stats, k)
+        if k in OUGI_BUDGETS.get(hero, {}):
+            # Integer attackValue can undershoot by less than one point per hit.
+            events = _actions(_hero_root(hero))[k][1]
+            hits = sum(1 for _ in attack_boxes(events))
+            if not hits or e > t + 1e-6 or e <= t - hits:
+                bad.append((k, e, t))
+            continue
         if e < UTILITY_FRAC * t and not is_stance_skill(hero, k):
             continue  # buff / control / heal skill: its value is not damage
         if abs(e - t) > TOLERANCE * t or (has_control(hero, k) and e > 0.90 * base_target(hero, k)):

@@ -173,6 +173,7 @@ public:
 			{"Haku", "HAKU"},
 			{"Urashiki", "OTSUTSUKI URASHIKI"},
 			{"BorutoTBV", "UZUMAKI BORUTO"},
+			{"SasukeHebi", "SASUKE HEBI"},
 			{"PainRoninSamurai", "PAIN RONIN SAMURAI"},
 			{"TobiramaRoninSamurai", "TOBIRAMA RONIN SAMURAI"},
 			{"Rin", "NOHARA RIN"},

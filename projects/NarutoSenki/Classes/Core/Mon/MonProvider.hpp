@@ -21,6 +21,7 @@
 #include "SandHand.hpp"
 #include "SandWave.hpp"
 #include "Mouse.hpp"
+#include "HanzoBunshin.hpp"
 #include "FinalNarutoFinalMon.hpp"
 #include "InkBird.hpp"
 #include "InkDragon.hpp"
@@ -80,8 +81,12 @@ public:
 	static Monster *create(const string &monFile)
 	{
 		// Exact unit overrides first (e.g. ShindenSusano uses its own offset subclass over SasukeSusano)
+		if (monFile == "HanzoBunshin")
+			return HanzoBunshin::create();
 		if (monFile == "ShindenSusano")
 			return ShindenSusano::create();
+		if (monFile == "ShinoBugAir" || monFile == "ShinoBugPillar")
+			return DrawnReachMonster::create();
 		const string behaviour = Monster::peekBehaviour(monFile);
 		if (auto *mon = createByKey(behaviour))
 			return mon;

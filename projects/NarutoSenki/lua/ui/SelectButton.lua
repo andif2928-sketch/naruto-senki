@@ -100,7 +100,7 @@ local INTRO_FOLDER_ALIAS = {
     LeeBruceLee = 'Lee',
 }
 
-local SINGLE_INTRO = {Kakashi = 'Kakashi', Pain = 'Pain', Suigetsu = 'Suigetsu', Hiruzen = 'HanJinchuriki'}
+local SINGLE_INTRO = {Gaara = 'Gaara', Shino = 'Shino', Kakashi = 'Kakashi', Pain = 'Pain', Suigetsu = 'Suigetsu', Hiruzen = 'HanJinchuriki'}
 -- Prefer numbered intros. The flat file may duplicate the first clip.
 local NSWOS_INTRO = {Hidan = true, Chiyo = true, Kinshiki = true, ObitoKid = true, KakashiKid = true,
                      MechaNaruto = true, Rasa = true, Raikage3 = true, Jugo = true}

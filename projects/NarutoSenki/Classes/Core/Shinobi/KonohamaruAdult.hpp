@@ -14,4 +14,13 @@
  */
 class KonohamaruAdult : public GenericShinobi
 {
+public:
+	float getAttackReach(bool front) override
+	{
+		// The 351px S1 canvas includes a long trail behind the caster.
+		// Exclude the glow around the orb and let the impact expand with the art.
+		if (_state == State::SATTACK && _currentActionSlot == 1)
+			return front ? MAX(0.0f, getDrawnAttackReach(true) - _attackRangeX - 16.0f) : 0.0f;
+		return GenericShinobi::getAttackReach(front);
+	}
 };

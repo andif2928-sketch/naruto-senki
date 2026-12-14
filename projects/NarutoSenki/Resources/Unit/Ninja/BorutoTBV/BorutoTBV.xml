@@ -230,7 +230,7 @@
 	<action name="skill04">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">312</p>
+			<p type="attackValue">197</p>
 			<p type="attackRangeX">0</p>
 			<p type="attackRangeY">32</p>
 			<p type="cd">1</p>
@@ -325,7 +325,7 @@
 	<action name="skill05">
 		<data>
 			<p type="attackType">cAttack</p>
-			<p type="attackValue">374</p>
+			<p type="attackValue">353</p>
 			<p type="attackRangeX">150</p>
 			<p type="attackRangeY">48</p>
 			<p type="cd">1</p>
@@ -337,7 +337,7 @@
 			<f>BorutoTBV_Skill05_02</f>
 			<e type="setSound">Audio/BorutoTBV/005.ogg</e>
 			<f>BorutoTBV_Skill05_03</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>BorutoTBV_Skill05_04</f>
 			<f>BorutoTBV_Skill05_05</f>
 			<e type="setAttackBox">s_hit</e>
@@ -347,7 +347,7 @@
 			<e type="setAttackBox">l_hit</e>
 			<f>BorutoTBV_Skill05_02</f>
 			<f>BorutoTBV_Skill05_03</f>
-			<e type="setAttackBox">s_hit</e>
+			<e type="setControlBox">s_hit</e>
 			<f>BorutoTBV_Skill05_04</f>
 			<f>BorutoTBV_Skill05_05</f>
 			<e type="setAttackBox">s_hit</e>
@@ -357,7 +357,7 @@
 			<e type="setAttackBox">b_hit</e>
 			<f>BorutoTBV_Skill05_07</f>
 			<f>BorutoTBV_Skill05_08</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setControlBox">f_hit</e>
 			<f>BorutoTBV_Skill05_09</f>
 			<f>BorutoTBV_Skill05_10</f>
 			<f>BorutoTBV_Skill05_11</f>
@@ -378,7 +378,7 @@
 			<e type="setAttackBox">b_hit</e>
 			<f>BorutoTBV_Skill05_15</f>
 			<f>BorutoTBV_Skill05_16</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>BorutoTBV_Skill05_17</f>
 			<e type="setSound">Audio/BorutoTBV/blade_dmg.ogg</e>
 			<f>BorutoTBV_Skill05_18</f>
@@ -390,7 +390,7 @@
 			<f>BorutoTBV_Skill05_16</f>
 			<f>BorutoTBV_Skill05_17</f>
 			<e type="setSound">Audio/BorutoTBV/blade_dmg.ogg</e>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>BorutoTBV_Skill05_18</f>
 			<f>BorutoTBV_Skill05_19</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -400,7 +400,7 @@
 			<e type="setAttackBox">b_hit</e>
 			<f>BorutoTBV_Skill05_16</f>
 			<f>BorutoTBV_Skill05_17</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>BorutoTBV_Skill05_18</f>
 			<f>BorutoTBV_Skill05_19</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -410,14 +410,14 @@
 			<e type="setAttackBox">b_hit</e>
 			<f>BorutoTBV_Skill05_16</f>
 			<f>BorutoTBV_Skill05_17</f>
-			<e type="setAttackBox">ac_hit</e>
+			<e type="setControlBox">ac_hit</e>
 			<f>BorutoTBV_Skill05_18</f>
 			<f>BorutoTBV_Skill05_19</f>
 			<e type="setAttackBox">ac_hit</e>
 			<f>BorutoTBV_Skill05_14</f>
 			<e type="setSound">Audio/BorutoTBV/windeffect.ogg</e>
 			<f>BorutoTBV_Skill05_15</f>
-			<e type="setAttackBox">b_hit</e>
+			<e type="setControlBox">b_hit</e>
 			<f>BorutoTBV_Skill05_16</f>
 			<f>BorutoTBV_Skill05_17</f>
 			<e type="setAttackBox">ac_hit</e>
@@ -427,7 +427,7 @@
 			<f>BorutoTBV_Skill05_20</f>
 			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
 			<f>BorutoTBV_Skill05_21</f>
-			<e type="setAttackBox">f_hit</e>
+			<e type="setControlBox">f_hit</e>
 			<f>BorutoTBV_Skill05_22</f>
 			<f>BorutoTBV_Skill05_23</f>
 			<e type="setAttackBox">c_hit</e>
@@ -436,7 +436,7 @@
 			<f>BorutoTBV_Skill05_25</f>
 			<f>BorutoTBV_Skill05_26</f>
 			<e type="setSound">Audio/Effect/blade_damage.ogg</e>
-			<e type="setAttackBox">c_hit</e>
+			<e type="setControlBox">c_hit</e>
 			<f>BorutoTBV_Skill05_27</f>
 			<e type="setAttackBox">sl_hit</e>
 			<e type="setCommand">reInvincible</e>

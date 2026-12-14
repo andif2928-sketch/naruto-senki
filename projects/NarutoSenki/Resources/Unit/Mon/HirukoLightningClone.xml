@@ -65,10 +65,6 @@
 			<f>Hiruko_Skill01_13</f>
 			<f>Hiruko_Skill01_14</f>
 			<e type="setAttackBox">a_hit</e>
-			<f>Hiruko_Skill01_15</f>
-			<f>Hiruko_Skill01_16</f>
-			<f>Hiruko_Skill01_17</f>
-			<f>Hiruko_Skill01_18</f>
 			<e type="setDetonation">0</e>
 		</frame>
 	</action>

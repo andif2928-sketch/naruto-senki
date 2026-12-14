@@ -650,6 +650,7 @@ def build_heroes(only_heroes: set[str] | None = None) -> dict[str, float]:
     # Official HeroHalf art zoomed about its bbox (scale, top y on the 1226x886 canvas): the figure is
     # small next to the Madara SoT once the detail card crops the canvas to x 163..1063.
     HALF_ZOOM = {
+        "SasukeHebi": (1.23, 52),
         "Fuu": (1.22, 70),
     }
     ratios = {}

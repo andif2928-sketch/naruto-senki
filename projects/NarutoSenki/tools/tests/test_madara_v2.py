@@ -47,8 +47,19 @@ class MadaraV2Tests(unittest.TestCase):
                          [f"MadaraEMS_Armor_{i:02d}" for i in range(52)])
         self.assertFalse(self.armor.findall(".//e[@type='setAttackBox']"))
         for seq in (cast[starts[0]+1:], overlay):
-            self.assertEqual([e.text for e in seq if e.get("type") == "setDelay"], ["-4"] * 52)
+            self.assertEqual([e.text for e in seq if e.get("type") == "setDelay"], ["-2"] * 52)
             self.assertEqual(sum(e.tag == "f" for e in seq), 52)
+
+    def test_attack_timing_and_visual_sweep(self):
+        for action, expected in zip(self.hero[7:13], (-1, -4, -4, -4, -1, -2)):
+            delays = action.findall(".//e[@type='setDelay']")
+            self.assertTrue(delays)
+            self.assertEqual({int(e.text) for e in delays}, {expected})
+        frames = list(self.armor[7].find("frame"))
+        self.assertEqual([(e.text, frames[i+1].text) for i, e in enumerate(frames)
+                          if e.get("type") == "setSkillEffect"],
+                         [("expandArmorSlash", "MadaraEMS_Armor_24"),
+                          ("resetArmorSlash", "MadaraEMS_Armor_46")])
 
     def test_voice_ownership(self):
         sounds = {e.text for e in self.hero.findall(".//e[@type='setSound']")}

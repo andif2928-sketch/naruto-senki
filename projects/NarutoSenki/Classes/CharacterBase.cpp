@@ -575,7 +575,7 @@ void CharacterBase::acceptAttack(Ref *object)
 				}
 			}
 
-			if (isHit)
+			if (isHit && !attacker->_controlOnly)
 			{
 				setDamage(attacker);
 
@@ -596,7 +596,7 @@ void CharacterBase::acceptAttack(Ref *object)
 		{
 			if (setHitBox().intersectsRect(attacker->setHitBox()))
 			{
-				if (!onBulletHit(attacker))
+				if (attacker->_controlOnly || !onBulletHit(attacker))
 					return;
 				setDamage(attacker);
 
@@ -712,11 +712,17 @@ void CharacterBase::acceptAttack(Ref *object)
 					else if (hitType == "m_hit")
 						hitType = "l_hit";
 
+					// Launch once per victim, even when only the second bolt connects.
+					// Subsequent contacts retain their original damage and effect.
+					if (hitType == "a_hit" && attacker->isMon() && attacker->_airborneTargets &&
+						!attacker->_controlOnly && attacker->_airborneTargets->insert(m_uID).second)
+						hitType = "f_hit";
+
 					// hit or not !
 					attacker->_isHitOne = true;
 
-					// record the slayer
-					_slayer = attacker;
+					if (!attacker->_controlOnly)
+						_slayer = attacker;
 
 					// flog hurt
 					if (isFlog())
@@ -748,11 +754,11 @@ void CharacterBase::acceptAttack(Ref *object)
 						}
 						else if (hitType == "ab_hit")
 						{
-							absorb(attacker->getPosition(), true);
+							absorb(attacker, true);
 						}
 						else if (hitType == "s_hit")
 						{
-							absorb(attacker->getPosition(), false);
+							absorb(attacker, false);
 						}
 					}
 					// hero hurt
@@ -1013,17 +1019,27 @@ void CharacterBase::acceptAttack(Ref *object)
 						}
 						else if (hitType == "ab_hit")
 						{
-							absorb(attacker->getPosition(), true);
+							absorb(attacker, true);
 						}
 						else if (hitType == "s_hit")
 						{
-							absorb(attacker->getPosition(), false);
+							absorb(attacker, false);
 						}
 					}
 
-					if (onHit(attacker))
+					if (!attacker->_controlOnly && onHit(attacker))
 					{
 						setDamage(attacker);
+						// Only direct smoke contacts apply poison, never the clone's blast.
+						if (attacker->getName() == HeroEnum::Hanzo && attacker->_state == State::SATTACK &&
+							attacker->_currentActionSlot == 2 && _state != State::DEAD && !_poisonTicksLeft)
+						{
+							_poisonTicksLeft = 3;
+							_poisonSourceId = attacker->getCharId();
+							upsertActiveBuff("hanzoPoison", attacker->resolveBuffIconFrame(2), 3.0f, true,
+											 "POISON", "Poison damage every second.");
+							schedule(schedule_selector(CharacterBase::poisonTick), 1.0f);
+						}
 						if (hitType == "ob_hit" && !_isInvincible)
 							applyBurn(attacker, 200, 5);
 						else if (attacker->getName() == HeroEnum::SasukeRinnegan &&
@@ -1126,9 +1142,9 @@ FiniteTimeAction *CharacterBase::createAnimation(CCArray *ationArray, uint8_t fp
 					}
 					spriteFrames.clear();
 				}
-				if (key == "setAttackBox")
+				if (key == "setAttackBox" || key == "setControlBox")
 				{
-					auto call = CallFunc::create(std::bind(&CharacterBase::setAttackBox, this, keyValue));
+					auto call = CallFunc::create(std::bind(&CharacterBase::setAttackBox, this, keyValue, key == "setControlBox"));
 					list.pushBack(call);
 				}
 				else if (key == "setSound")
@@ -1738,6 +1754,34 @@ void CharacterBase::setDamgeEffect(const string &type)
 
 void CharacterBase::setSkillEffect(const string &type)
 {
+	// Scale only the visual Mon. The caster owns every hit and stays grounded.
+	if (type == "expandArmorSlash" || type == "resetArmorSlash")
+	{
+		if (!isMon() || getName() != "MadaraEMSArmor")
+			return;
+		float sx = 1.0f;
+		float sy = 1.0f;
+		if (type == "expandArmorSlash")
+		{
+			auto layer = getGameLayer();
+			const Vec2 bl = layer->convertToNodeSpace(Vec2(0, 0));
+			const Vec2 tr = layer->convertToNodeSpace(Vec2(winSize.width, winSize.height));
+			const float back = getPositionX() - bl.x;
+			const float front = tr.x - getPositionX();
+			// Opaque sweep spans at least [-380,420] from the Mon pivot at impact.
+			sx = std::max(1.15f, std::max((_isFlipped ? front : back) / 380.0f,
+										 (_isFlipped ? back : front) / 420.0f));
+
+			// Frames 27-45 span [-64,416] vertically. Fit the sweep to the camera
+			// with 16 units of bleed, regardless of the caster's lane. Keep the
+			// trailing mist low while the effect fades out and detonates.
+			const float pivotY = bl.y + 48.0f;
+			sy = std::max(1.0f, (tr.y + 16.0f - pivotY) / 416.0f);
+			runAction(MoveBy::create(0.20f, Vec2(0, pivotY - getPositionY())));
+		}
+		runAction(ScaleTo::create(0.20f, sx, sy));
+		return;
+	}
 	if (type == "wscreen" || type == "wscreen2" || type == "wscreen3" ||
 		type == "bscreen" || type == "bscreen3" || type == "pscreen")
 	{
@@ -2482,7 +2526,7 @@ void CharacterBase::setRandomSound(const string &files)
 		setSound(options[rand() % options.size()]);
 }
 
-void CharacterBase::setAttackBox(const string &effectType)
+void CharacterBase::setAttackBox(const string &effectType, bool controlOnly)
 {
 	const size_t comma = effectType.find(',');
 	_effectType = (comma != string::npos) ? effectType.substr(0, comma) : effectType;
@@ -2508,7 +2552,13 @@ void CharacterBase::setAttackBox(const string &effectType)
 	}
 
 	if (!isOnlineClientPuppet())
+	{
+		// Synchronous dispatch. Keep control and combo timing on non-damaging frames.
+		const bool previous = _controlOnly;
+		_controlOnly = controlOnly;
 		CCNotificationCenter::sharedNotificationCenter()->postNotification("acceptAttack", this);
+		_controlOnly = previous;
+	}
 
 	if (isPlayer())
 	{
@@ -2811,6 +2861,7 @@ void CharacterBase::removeActiveBuff(const std::string &key)
 
 void CharacterBase::clearActiveBuffs()
 {
+	clearPoison();
 	if (_activeBuffs.empty())
 		return;
 	_activeBuffs.clear();
@@ -3332,6 +3383,44 @@ void CharacterBase::healBuff(float dt)
 			 getName() == HeroEnum::Tsunade)
 	{
 		increaseHpAndUpdateUI(_healBuffValue);
+	}
+}
+
+void CharacterBase::clearPoison()
+{
+	if (!_poisonTicksLeft)
+		return;
+	unschedule(schedule_selector(CharacterBase::poisonTick));
+	_poisonTicksLeft = 0;
+	_poisonSourceId = -1;
+	removeActiveBuff("hanzoPoison");
+}
+
+void CharacterBase::poisonTick(float)
+{
+	CharacterBase *source = nullptr;
+	for (auto *hero : getGameLayer()->_CharacterArray)
+	{
+		if (hero && hero->getCharId() == _poisonSourceId && hero->getName() == HeroEnum::Hanzo)
+		{
+			source = hero;
+			break;
+		}
+	}
+	if (!source || !_poisonTicksLeft || _state == State::DEAD)
+	{
+		clearPoison();
+		return;
+	}
+	if (_poisonTicksLeft == 1)
+		clearPoison();
+	else
+		--_poisonTicksLeft;
+	if (!_isInvincible)
+	{
+		setDamage(source, "c_hit", 100, false);
+		if (isPlayer())
+			getGameLayer()->setHPLose(getHpPercent());
 	}
 }
 
@@ -3869,6 +3958,14 @@ void CharacterBase::setMon(const string &monFile)
 	if (monSecOwner && monSecOwner != monOwner)
 		monster->setSecMaster(monSecOwner);
 	monster->_masterSkillSlot = _currentActionSlot ? _currentActionSlot : _masterSkillSlot;
+	if (getName() == HeroEnum::Hiruko && _currentActionSlot == 1)
+	{
+		// S4 also spawns PetirViral. Only S1 starts with a lightning clone.
+		if (monFile == "HirukoLightningClone")
+			_airborneTargets = std::make_shared<std::set<unsigned int>>();
+		if (monFile == "HirukoLightningClone" || monFile == "HirukoPetirViral")
+			monster->_airborneTargets = _airborneTargets;
+	}
 
 	monster->idle();
 	monster->setPosition(Vec2(getPositionX() + (_isFlipped ? -32 : 32), _originY ? _originY : getPositionY()));
@@ -5352,7 +5449,7 @@ void CharacterBase::resumePauseStuff(float dt)
 	getActionManager()->resumeTarget(this);
 }
 
-void CharacterBase::absorb(Vec2 position, bool isImmediate)
+void CharacterBase::absorb(CharacterBase *attacker, bool isImmediate)
 {
 	// Pull hits (ab_hit / s_hit) usually follow other hits in the same skill
 	// (o2_hit, c_hit, f_hit ...), so the target is already HURT or airborne by
@@ -5369,6 +5466,12 @@ void CharacterBase::absorb(Vec2 position, bool isImmediate)
 		if (_isArmored || _isSticking || _isCatchOne)
 			return;
 
+		Vec2 position = attacker->getPosition();
+		// Hiruko's last basic hit launches. The next water pulse must use the
+		// same bounded step on landing as on a fresh, grounded target.
+		const bool waterPull = !isImmediate && attacker->getName() == HeroEnum::Hiruko &&
+			(attacker->_state == State::NATTACK ||
+			 (attacker->_state == State::SATTACK && attacker->_currentActionSlot == 2));
 		if (_state == State::FLOAT || _state == State::AIRHURT)
 		{
 			// drop to the ground first, like hardHurt() does
@@ -5381,7 +5484,7 @@ void CharacterBase::absorb(Vec2 position, bool isImmediate)
 				getGameLayer()->reorderChild(this, -getPositionY());
 			}
 			stopAllActions();
-			isImmediate = true; // the non-immediate nudge below is relative to the current (airborne) position
+			isImmediate = !waterPull;
 		}
 
 		if (isPlayer())
@@ -5391,7 +5494,19 @@ void CharacterBase::absorb(Vec2 position, bool isImmediate)
 		_state = State::HURT;
 
 		Vector<FiniteTimeAction *> list;
-		if (isImmediate)
+		if (waterPull)
+		{
+			// Replace the previous pulse and its idle callback. Never drag a
+			// close target through the caster or oscillate across the lane.
+			stopAllActions();
+			const float step = attacker->_state == State::NATTACK ? 24.0f : 56.0f;
+			const Vec2 delta = position - getPosition();
+			const float dx = MAX(0.0f, MIN(step, fabsf(delta.x) - 36.0f));
+			const Vec2 shift(delta.x < 0 ? -dx : dx, MAX(-10.0f, MIN(10.0f, delta.y)));
+			list.pushBack(MoveBy::create(0.08f, shift));
+			list.pushBack(DelayTime::create(0.12f));
+		}
+		else if (isImmediate)
 		{
 			stopAllActions();
 			auto mv = MoveTo::create(0.2f, position);

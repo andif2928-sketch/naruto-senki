@@ -79,3 +79,68 @@ Kedua karakter memakai GenericShinobi dengan 13 aksi. Periksa kembali damage dan
 ## Idle Pakura
 
 `Pakura_Hover_0` hingga `Pakura_Hover_6` di `Pakura_3.plist` berbagi satu pose mengambang dengan kedua tangan terbuka. Offset mengatur gerak naik turun. `Pakura_Idle_01` hingga `04` dengan bola api tetap dipakai oleh stance S3. Simpan pose idle terpisah dari `Pakura_Skill02_16` yang mengulurkan tangan ke depan. Sumber pose dan cadangan atlas sebelum koreksi tersimpan di `NARSEN/archive/nswos-2026-12-13-kit/poses/`.
+
+## Paket tanggal 14 Desember 2026
+
+Hanzo memakai paket `Hanzo Salamander ` (slot Tsunade), Momoshiki memakai slot Gaara, dan Shino memakai slot Shino. Cadangan sebelum penggantian, skrip persiapan, perintah impor dan aset lama yang tidak terpakai ada di `NARSEN/archive/nswos-2026-12-14-hms/`. Ikuti petunjuk di README.md dalam arsip untuk menjalankan simulasi impor dan memperbarui manifest.
+
+- Hanzo tetap menggunakan intro, suara terluka dan suara mati lama. Paket tidak menyediakan klip pengganti khusus Hanzo untuk ketiganya. H5 berasal dari folder audio karakter. Salamander, klon, bom dan kabut memakai nama milik Hanzo. Damage utama S4 dan S5 berasal dari karakter.
+- Momoshiki tetap bertransformasi ke MomoshikiImmortal setelah S5. Referensi S4 ke `04_05.mp3` dihilangkan karena paket hanya berisi empat klip S4.
+- Shino memerlukan 18 aksi. S1 mengganti serangan biasa dengan skill10. Empat hit BugBone diputar sebelum detonation karena engine langsung menghapus entitas saat detonation. Seleksi memakai intro tunggal dari paket.
+- KonohamaruAdult memakai satu potret `hero/slain` untuk Has Slain dan Training Inspector. Rasengan S1 memakai serangan frontal dan jangkauan sesuai bagian frame yang tergambar.
+
+### Ikon dan posisi kaki kit 14 Desember
+
+Sheet ChatGPT di `raw_assets/branding/skill_icons/{Hero}_icons_raw.png` memakai referensi Naruto dan frame puncak tiap jurus. Jalankan `tools/make_skill_icons.py` dengan `--slots 1,2,3,4,5 --padding 0.12`. Cadangan ikon lama dan pratinjau perbandingan ada di `NARSEN/archive/nswos-2026-12-14-hms-icons/`.
+
+| Kit | S1 | S2 | S3 | S4 | S5 |
+|---|---|---|---|---|---|
+| Hanzo | Sabit berantai | Kabut racun | Terjangan ungu | Gelombang ungu | Salamander |
+| Momoshiki | Petir biru | Tebasan api | Semburan api | Pukulan golem lava | Bola energi merah |
+| Shino | Penguatan serangga | Kawanan udara | Serangga dari tanah | Pusaran serangga | Bola serangga |
+
+Saat impor ulang, periksa garis tanah dengan `tools/frame_truepos.py`. Koreksi vertikal −1 px dari hasil impor pada Hanzo NAttack 15–24, Momoshiki NAttack 08–14, S1 20–30, S4 15–30, S5 11–16 dan 19–28, serta Shino S5 01, 02 dan 04. Gunakan telapak kaki sebagai acuan. Rantai Hanzo dan efek tanah bisa melewati garis tersebut. Pertahankan fase melayang Momoshiki S3 dan S5. Tes `test_kit_grounding.py` juga memeriksa skill10 Shino setelah buff S1.
+
+## 14 Desember 2026 · Gaara dan Sasuke Hebi
+
+120 slot dan 151 unit. Pilih ImmortalSasuke lalu HEBI di menu skin. Hebi memiliki lima jurus sendiri tanpa transformasi. Sasuke default tetap menuju SasukeRinnegan. Potret Hebi memakai bd16c2378dfb46c4daee4ab7a3d1affc.png dari pengguna. Sumber terdaftar di raw_assets/branding/heroes/SasukeHebi.png. Sumber ikon kedua kit berada di raw_assets/branding/skill_icons.
+
+Gaara memakai atlas dan XML asli Gaara3 dari paket yang sama dengan 257 gambar hasil slicing. S2 memakai GaaraSandPillar (10 hit damage dari 27 kontak). Intro memakai Kata² 3.ogg dan ougi memakai Gaara3 Skill 05-01.ogg. Empat referensi audio Gaara memakai nama berkas tanpa angka 3. Efek Qilin7 saat mati dan SandSRK di luar lima slot tidak dipakai.
+
+Hebi tidak memakai regen, counter idle, efek saat knockdown, atau lapisan hujan S4 dari paket. Referensi suara xx, Sasuke_0-48.wav dan Sasuke_0-53.wav tidak tersedia dan dihapus. Kirin tetap ada di atlas utama.
+
+Arsip di luar repo berada di NARSEN/archive/nswos-hebi-gaara-2026-12-14. Folder ini memuat kit lama Gaara, skrip staging dan atlas tambahan Hebi. Untuk mereproduksi dari kondisi sebelum impor, jalankan dari projects/NarutoSenki dengan R menunjuk root NARSEN. Uji masing-masing perintah import dengan --dry-run terlebih dahulu.
+
+```sh
+B="$R/archive/nswos-hebi-gaara-2026-12-14"
+export G="$R/raw_assets/ninja_pixel_4_exclusive_extracted" S="$HOME/Downloads/Sasule Hebi"
+PYTHONPATH=tools python3 "$B/prep.py"
+./tools/narsen import "$B/g" --unit Gaara3/Gaara3.xml=Gaara --replace --max-actions Gaara:13 --stats-from Gaara:Gaara
+./tools/narsen import "$B/s" --unit Sasuke/Sasuke.xml=SasukeHebi --max-actions SasukeHebi:13
+```
+
+Arsipkan empat Mon lama milik Gaara dan audio yang tidak dipakai sebelum memperbarui manifest audio, profil AI dan CSV balance.
+
+### Kalibrasi hit Hiruko dan Hebi
+
+- Hiruko memakai 12 batas jangkauan NAttack di Hiruko.hpp sesuai ujung efek pada frame kontak. Pertahankan offset kaki di atlas. S1, S3, S4 dan S5 memasang invincibility sebelum frame pertama dan melepasnya sesudah frame terakhir.
+- Hebi memakai enam kontak NAttack pada frame 2, 9, 17, 29, 35 dan 42. Toleransi jalur menjadi 40 px. Untuk S2, frame 1–7 dicerminkan dan offset X ditambah 16 px. Frame 8–19 bergeser 20 px ke kiri dan turun 30 px. Gerak mundur pada frame 20 menjadi 24 px. Hanya serangan api terakhir yang memakai jangkauan jauh.
+- Setelah impor ulang, terapkan kembali kalibrasi XML dan plist ini. Jalankan test_hiruko_hebi_contacts.py dan perbarui AiProfiles.h.
+
+### Hiruko · tarikan air dan airborne S1
+
+- NAttack menarik maksimal 24 px per kontak air, termasuk saat target belum mendarat dari akhir kombo sebelumnya. S2 menarik maksimal 56 px per kontak. Keduanya berhenti menarik secara horizontal pada jarak 36 px dan mengoreksi jalur hingga 10 px tanpa melewati posisi caster.
+- S2 memakai jangkauan tiap frame di Hiruko.hpp. Frame 3–5 dan 8–9 menarik, lalu 10–11 melontarkan. Delapan hit tetap bernilai 239 per hit sebelum bonus.
+- S1 melontarkan setiap target sekali pada kontak pertama yang memenuhi syarat. HirukoLightningClone dan HirukoPetirViral berbagi daftar target per cast di CharacterBase.cpp. Pertahankan a_hit di XML kedua Mon karena HirukoPetirViral juga digunakan oleh S4.
+
+### Hiruko S1 dan intro Indra · 14 Desember 2026
+
+HirukoLightningClone menampilkan frame S1 04–14. Frame 15–18 memakai posisi Hiruko langsung, menggantikan empat frame kosong terakhir. Offset atlas berubah −210 px pada X dan +2 px pada Y agar telapak kaki tetap pada Y = 0 saat kembali ke idle. Lindungi posisi ini dengan test_hiruko_s1_returns_on_caster_ground_line.
+
+Intro seleksi Indra memakai potongan 32,205–34,195 detik dari MP3 Indra Ots yang diberikan pengguna, dalam format Ogg Vorbis mono 44,1 kHz. Voice battle tetap memakai berkas sebelumnya.
+
+### Hanzo S2 · asap dan bunshin
+
+Asap memicu tiga tick racun masing-masing 100 damage dasar dalam tiga detik. Hit lanjutan selama racun aktif tidak menumpuk atau memperpanjang durasinya. Invincibility melewatkan tick. Racun terpisah dari burn dan berhenti saat korban mati atau berganti form.
+
+Setelah asap, satu HanzoBunshin muncul. MonProvider memilih kelas HanzoBunshin sebelum fallback Effect. Bunshin mencari musuh terdekat dalam radius 360 px, mengejar dan mulai meledak pada jarak 52 px atau saat batas empat detik tercapai. Animasi ledakan memiliki empat kontak dengan jangkauan horizontal 116 px dan toleransi jalur 64 px. Potensi dasar penuh 1.874 terdiri dari asap 1.430, racun 300 dan ledakan 144.

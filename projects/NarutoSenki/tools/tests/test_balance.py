@@ -15,6 +15,11 @@ SELECTABLE = ["Kurenai", "Kabuto", "Anko", "Ay", "Mei", "Onoki", "YugitoEdo", "Y
               "Hashirama", "MadaraEMS", "HanJinchuriki", "RoshiEdo"]
 
 class PowerCurveTest(unittest.TestCase):
+    def test_hanzo_poison_counts_once_per_cast(self):
+        self.assertEqual(balance.poison_damage("Hanzo", "skill02"), 300)
+        self.assertEqual(balance.poison_damage("Hanzo", "skill03"), 0)
+        self.assertEqual(balance.hero_stats("Hanzo")["skill02"]["dmg"], 11 * 130 + 300 + 4 * 36)
+
     def test_damage_follows_the_curve_of_the_form_count(self):
         for hero in balance.HEROES:
             bad = [b for b in balance.check(hero)]
@@ -25,7 +30,17 @@ class PowerCurveTest(unittest.TestCase):
         """Ougi 2 is the late-game damage: last forms > stock > one-form heroes."""
         def o2(hero):
             return balance.effective(balance.hero_stats(hero), "skill05")
-        late = min(o2(h) for h, c in balance.HEROES.items() if c == "three_form_final")
+        # Boruto has a separate progression with a lower full-contact cap.
+        late = min(o2(h) for h, c in balance.HEROES.items()
+                   if c == "three_form_final" and h != "BorutoTBV")
+        for slot in ("skill04", "skill05"):
+            chain = []
+            for h in ("Boruto", "Borushiki", "BorutoTBV"):
+                events = balance._actions(balance._hero_root(h))[slot][1]
+                hits = len(list(balance.attack_boxes(events)))
+                chain.append(balance.hero_stats(h)[slot]["dmg"] + hits * balance.MEAN_HIT_BONUS)
+            self.assertLess(chain[0], chain[1])
+            self.assertLess(chain[1], chain[2])
         mid = max(o2(h) for h, c in balance.HEROES.items() if c == "two_form_final")
         early = max(o2(h) for h, c in balance.HEROES.items() if c == "one_form")
         self.assertGreater(late, mid)

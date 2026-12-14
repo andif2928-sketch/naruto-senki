@@ -56,7 +56,7 @@ UNIT_FOLDERS = ["Ninja", "Kuchiyose", "Kugutsu", "Guardian"]
 # Event keys handled in CharacterBase::createAnimation (CharacterBase.cpp ~1022-1230).
 # Anything else is silently ignored by the engine.
 KNOWN_EVENTS = {
-    "setDelay", "setAttackBox", "setSound", "setDSound", "setRandomSound", "setMove",
+    "setDelay", "setAttackBox", "setControlBox", "setSound", "setDSound", "setRandomSound", "setMove",
     "setSkillEffect", "setJump", "setCharge", "setChargeM", "setChargeB", "setChargeMB",
     "setSlideL", "setClone", "setSpawn", "setMon", "setDMon", "setFont", "setBuff", "setCommand",
     "setDetonation", "setBullet", "setMonAttack", "setTrap", "setActionResume",

@@ -1,4 +1,6 @@
 #pragma once
+#include <memory>
+#include <set>
 #include "Core/Utils/Parser.hpp"
 #include "Data/UnitData.h"
 #include "Effect.h"
@@ -116,10 +118,14 @@ public:
 	float				_buffStartTime;
 	unsigned int		_burnTicksLeft = 0;
 	int					_burnAttackerId = -1;
+	unsigned int		_poisonTicksLeft = 0;
+	int					_poisonSourceId = -1;
 	std::vector<ActiveBuff> _activeBuffs;
 	bool				_buffsDirty = false;
 	int					_currentActionSlot = 0;
 	int					_masterSkillSlot = 0;
+	// Shared only by the two transient summons of a Hiruko S1 cast.
+	std::shared_ptr<std::set<unsigned int>> _airborneTargets;
 	VPROP(int, _knockLength, KnockLength);
 	VPROP(bool, _knockDirection, KnockDirection);
 
@@ -350,7 +356,7 @@ public:
 	bool				hurt();
 	bool				hardHurt(int delayTime, bool isHurtAction, bool isCatch, bool isStick, bool isStun);
 	// bool				hardHurt(int delayTime, bool isHurtAction, HardHurtState state);
-	void				absorb(Vec2 position, bool isImmediate);
+	void				absorb(CharacterBase *attacker, bool isImmediate);
 	void				jump() {}; // No reference
 	void				knockDown();
 	virtual void		dead();
@@ -479,7 +485,8 @@ public:
 	void				stopMove(float dt);
 	void				stopJump(int stopTime);
 	void				setCharFlip();
-	void				setAttackBox(const string &effectType);
+	bool                _controlOnly = false;
+	void				setAttackBox(const string &effectType, bool controlOnly);
 	inline void			setDamage(CharacterBase* attacker);
 	void				setDamage(CharacterBase *attacker, const string &effectType, int attackValue, bool isFlipped);
 	void				setDamgeDisplay(int value, const char* font);
@@ -515,6 +522,8 @@ public:
 	void				disableBuff(float dt);
 	void				healBuff(float dt);
 	void				dehealBuff(float dt);
+	void				poisonTick(float dt);
+	void				clearPoison();
 	void				applyBurn(CharacterBase *attacker, uint32_t dps, unsigned int ticks);
 
 	void				upsertActiveBuff(const std::string &key, const std::string &iconFrame, float duration, bool timed = true,

@@ -6,6 +6,7 @@
 #include "Shinobi/Choji.hpp"
 #include "Shinobi/Deidara.hpp"
 #include "Shinobi/Gaara.hpp"
+#include "Shinobi/SasukeHebi.hpp"
 #include "Shinobi/Hidan.hpp"
 #include "Shinobi/Hinata.hpp"
 #include "Shinobi/Hiruzen.hpp"
@@ -243,6 +244,7 @@ public:
 		is("Pakura") ptr = new Pakura();
 		is("Hanzo") ptr = new Hanzo();
 		// V10 sprite pack batch
+		is("SasukeHebi") ptr = new SasukeHebi();
 		is("Urashiki") ptr = new Urashiki();
 		is("PainRoninSamurai") ptr = new PainRoninSamurai();
 		is("TobiramaRoninSamurai") ptr = new TobiramaRoninSamurai();

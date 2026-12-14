@@ -389,6 +389,7 @@ void HudLayer::initHeroInterface()
 	addChild(status_hpbar, 31);
 	_hpFill = makeBar("hud/hpbar", 274, 719, 88.5f, 15);
 	status_hpbar->addChild(_hpFill);
+	_hpFillTarget = _hpFill->getPercentage();
 
 	status_hpMark = Sprite::create(); // the old HP dial mark has no counterpart in the new art
 	addChild(status_hpMark, 45);
@@ -1020,10 +1021,16 @@ void HudLayer::setHPLose(float percent)
 	if (!status_hpbar)
 		return;
 
-	if (_hpFill)
+	const float target = MAX(0.0f, MIN(1.0f, percent)) * 100.0f;
+	if (_hpFill && target != _hpFillTarget)
 	{
+		// CCProgressTo treats 100% as 0% for repeating actions. Health must
+		// start at the visible value, even if a heal interrupts damage.
+		const float visible = _hpFill->getPercentage();
+		_hpFillTarget = target;
 		_hpFill->stopAllActions();
-		_hpFill->runAction(ProgressTo::create(0.2f, MAX(0.0f, MIN(1.0f, percent)) * 100));
+		if (visible != target)
+			_hpFill->runAction(CCProgressFromTo::create(0.2f, visible, target));
 	}
 
 	if (getGameLayer() && getGameLayer()->currentPlayer && hpLabel)

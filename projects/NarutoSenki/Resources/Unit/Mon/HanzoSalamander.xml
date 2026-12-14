@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unit>
+	<action name="Idle">
+		<data>
+			<p type="attackType">HanzoSalamander</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">51</p>
+			<p type="attackRangeY">11</p>
+			<p type="cd">224</p>
+			<p type="behaviour">Effect</p>
+		</data>
+		<frame>
+			<f>Hanzo_Salamander_Move_01</f>
+		</frame>
+	</action>
+	<action name="Walk">
+		<frame>
+			<f>Hanzo_Salamander_Move_01</f>
+		</frame>
+	</action>
+	<action name="Hurt">
+		<frame>
+      </frame>
+	</action>
+	<action name="AirHurt">
+		<frame>
+
+     </frame>
+	</action>
+	<action name="KnockDown">
+		<frame>
+      </frame>
+	</action>
+	<action name="Float">
+		<frame>
+      </frame>
+	</action>
+	<action name="Dead">
+		<frame>
+			<f>Hanzo_Salamander_Move_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Hanzo/Salamander_01.ogg</e>
+			<f>Hanzo_Salamander_Move_02</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_03</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_04</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_05</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_06</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_07</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_08</f>
+			<e type="setSound">Audio/Hanzo/Salamander_02.ogg</e>
+			<f>Hanzo_Salamander_Move_09</f>
+			<f>Hanzo_Salamander_Move_10</f>
+			<f>Hanzo_Salamander_Move_11</f>
+			<f>Hanzo_Salamander_Move_12</f>
+			<f>Hanzo_Salamander_Move_13</f>
+			<f>Hanzo_Salamander_Move_14</f>
+			<e type="setSound">Audio/Hanzo/poof.ogg</e>
+			<f>Hanzo_Salamander_Move_15</f>
+			<f>Hanzo_Salamander_Move_16</f>
+			<f>Hanzo_Salamander_Move_17</f>
+			<f>Hanzo_Salamander_Move_18</f>
+			<f>Hanzo_Salamander_Move_19</f>
+		</frame>
+	</action>
+	<action name="nAttack">
+		<data>
+			<p type="attackType">Summon</p>
+			<p type="attackValue">0</p>
+			<p type="attackRangeX">0</p>
+			<p type="attackRangeY">0</p>
+			<p type="cd">0</p>
+		</data>
+		<frame>
+			<f>Hanzo_Salamander_Move_01</f>
+			<e type="setDelay">-2</e>
+			<e type="setSound">Audio/Hanzo/Salamander_01.ogg</e>
+			<f>Hanzo_Salamander_Move_02</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_03</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_04</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_05</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_06</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_07</f>
+			<e type="setDelay">-2</e>
+			<f>Hanzo_Salamander_Move_08</f>
+			<e type="setSound">Audio/Hanzo/Salamander_02.ogg</e>
+			<f>Hanzo_Salamander_Move_09</f>
+			<f>Hanzo_Salamander_Move_10</f>
+			<f>Hanzo_Salamander_Move_11</f>
+			<f>Hanzo_Salamander_Move_12</f>
+			<f>Hanzo_Salamander_Move_13</f>
+			<f>Hanzo_Salamander_Move_14</f>
+			<e type="setSound">Audio/Hanzo/poof.ogg</e>
+			<f>Hanzo_Salamander_Move_15</f>
+			<f>Hanzo_Salamander_Move_16</f>
+			<f>Hanzo_Salamander_Move_17</f>
+			<f>Hanzo_Salamander_Move_18</f>
+			<f>Hanzo_Salamander_Move_19</f>
+			<e type="setDetonation">0</e>
+		</frame>
+	</action>
+</unit>
