@@ -47,10 +47,10 @@ def cmd_sync(args) -> int:
 
     copied_files = 0
     total_bytes = 0
-    # Every Resources PNG ships as <name>.pvr.ccz (PVR v3 RGBA8888, premultiplied; tools/pvr_ccz.py).
-    # The engine maps "<name>.png" requests to it (CCFileUtils::fullPathForFilename), so sources,
-    # plists, Lua and C++ keep using ".png". NARSEN_KEEP_PNG=1 ships plain PNGs instead.
-    convert_png = os.environ.get("NARSEN_KEEP_PNG") != "1"
+    # By default Resources PNGs ship as plain .png inside the APK (no conversion).
+    # Set NARSEN_CONVERT_PNG=1 to opt in to <name>.pvr.ccz (PVR v3 RGBA8888; tools/pvr_ccz.py);
+    # the engine then maps "<name>.png" requests to it (CCFileUtils::fullPathForFilename).
+    convert_png = os.environ.get("NARSEN_CONVERT_PNG") == "1"
     pvr_jobs = []
 
     # Sync Resources
